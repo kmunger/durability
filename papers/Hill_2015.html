@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hill and Tausanovitch (2015) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
+         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  body.wide { max-width: 1200px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
+  .scroll { overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
+  .small { font-size: 14px; }
+  .sub { font-size: 13px; color: #444; }
+  details { margin-top: 6px; font-size: 15px; }
+  summary { cursor: pointer; }
+  input, select { font-family: inherit; font-size: 16px; }
+  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<p>[ <a href="../papers.html">all papers</a> ]</p>
+<h1>Hill and Tausanovitch (2015)</h1>
+<p>Hill, Seth J.; Tausanovitch, Chris. 2015. &ldquo;A Disconnect in Representation? Comparison of Trends in Congressional and Public Polarization.&rdquo; <i>The Journal of Politics</i>. <a href="https://doi.org/10.1086/682398">doi:10.1086/682398</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (11)</h2>
+<h3 id="Hill_2015-1-1">Hill_2015-1-1</h3>
+<p>Aggregate public opinion on major policy questions did not move toward the extreme response categories from 1984 to 2008.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: survey-weighted (VCF0009) percentage giving each response, by wave, for the ten policy items asked in every release 1984-2008; summary over the items (no movement toward edge categories in any item)</td></tr>
+<tr><th>Source</th><td>Figure 2; p. 1064</td></tr>
+<tr><th>Paper waves</th><td>1984; 1986; 1988; 1990; 1992; 1994; 1996; 2000; 2004; 2008</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Hill_2015-2-1">Hill_2015-2-1</h3>
+<p>The dispersion (standard deviation) of policy ideology in the American public did not increase from 1956 to 2012.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: posterior median and 95% credible interval of the weighted standard deviation of respondents' ideal points by wave; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; OLS fit line through the series shown in Figure 3</td></tr>
+<tr><th>Source</th><td>Figure 4 (left frame); Figure 3; pp. 1058; 1059; 1068; 1069; 1073; 1074</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Hill_2015-3-1">Hill_2015-3-1</h3>
+<p>The share of the public whose ideal points fall outside the middle 95% of the previous wave's distribution does not rise above the no-change benchmark of 5% (no replacement by more extreme citizens).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: posterior median and 95% credible interval of the weighted proportion of respondents in each wave with ideal points below the 2.5th or above the 97.5th percentile of the previous wave's ideal points, compared with 0.05; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave</td></tr>
+<tr><th>Source</th><td>Figure 5 (left frame); pp. 1068; 1069</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Hill_2015-4-1">Hill_2015-4-1</h3>
+<p>Party sorting of policy ideology in the American public has increased since around 1980.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: median ideal point by party group (Democrats, Independents, Republicans) by wave, posterior median and 95% CI; sorting = growing gap between Democratic and Republican medians; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; party groups from 7-point party ID VCF0301 (1-3 Democrats incl. leaners, 5-7 Republicans incl. leaners, all other codes incl. missing = Independents)</td></tr>
+<tr><th>Source</th><td>Figure 6; pp. 1058; 1059; 1069; 1070; 1071; 1072; 1074</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Hill_2015-4-2">Hill_2015-4-2</h3>
+<p>Party sorting of policy ideology in the American public has increased since around 1980.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: weighted standard deviation of ideal points within Democrats and within Republicans by wave, posterior median and 95% CI; sorting = declining within-party SD; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; party groups from 7-point party ID VCF0301 (1-3 Democrats incl. leaners, 5-7 Republicans incl. leaners, all other codes incl. missing = Independents)</td></tr>
+<tr><th>Source</th><td>Figure 7; pp. 1058; 1059; 1069; 1070; 1071; 1072; 1074</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Hill_2015-4-3">Hill_2015-4-3</h3>
+<p>Party sorting of policy ideology in the American public has increased since around 1980.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: weighted proportion of Democrats and of Republicans whose ideal points lie in the overlap region between the 95th percentile of Democrats and the 5th percentile of Republicans, by wave, posterior median and 95% CI; sorting = declining overlap; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; party groups from 7-point party ID VCF0301 (1-3 Democrats incl. leaners, 5-7 Republicans incl. leaners, all other codes incl. missing = Independents)</td></tr>
+<tr><th>Source</th><td>Figure 8; pp. 1058; 1059; 1069; 1070; 1071; 1072; 1074</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Hill_2015-4-4">Hill_2015-4-4</h3>
+<p>Party sorting of policy ideology in the American public has increased since around 1980.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: proportion of total weighted variance of ideal points attributable to between-party-group variance (Democrats, Independents, Republicans) by wave, posterior median and 95% CI; sorting = rising between-party share; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; party groups from 7-point party ID VCF0301 (1-3 Democrats incl. leaners, 5-7 Republicans incl. leaners, all other codes incl. missing = Independents)</td></tr>
+<tr><th>Source</th><td>Figure 9; pp. 1058; 1059; 1069; 1070; 1071; 1072; 1074</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Hill_2015-5-1">Hill_2015-5-1</h3>
+<p>The median policy ideology of Democrats in the public has been more stable over time than that of Republicans.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: posterior median of the weighted median ideal point of Democrats and of Republicans by wave, 95% CI; comparison of the over-time movement of the two series; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; party groups from 7-point party ID VCF0301 (1-3 Democrats incl. leaners, 5-7 Republicans incl. leaners, all other codes incl. missing = Independents)</td></tr>
+<tr><th>Source</th><td>Figure 6; p. 1070</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Hill_2015-6-1">Hill_2015-6-1</h3>
+<p>Independents in the public have become less ideologically diverse over time.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: weighted standard deviation of ideal points among Independents by wave, posterior median and 95% CI; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; party groups from 7-point party ID VCF0301 (1-3 Democrats incl. leaners, 5-7 Republicans incl. leaners, all other codes incl. missing = Independents)</td></tr>
+<tr><th>Source</th><td>Figure 7; p. 1071</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Hill_2015-7-1">Hill_2015-7-1</h3>
+<p>In the public, more than half of Democrats and Republicans have policy ideal points within the region of ideological overlap between the two parties.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: weighted proportion of Democrats and of Republicans in the overlap region (between the Democratic 95th and Republican 5th percentile) by wave, posterior median and 95% CI, compared with 0.5; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; party groups from 7-point party ID VCF0301 (1-3 Democrats incl. leaners, 5-7 Republicans incl. leaners, all other codes incl. missing = Independents)</td></tr>
+<tr><th>Source</th><td>Figure 8; pp. 1059; 1072</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Hill_2015-8-1">Hill_2015-8-1</h3>
+<p>Most of the variance in the policy ideology of the American public lies within parties rather than between them.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: proportion of total weighted variance of ideal points attributable to between-party-group variance by wave, posterior median and 95% CI, compared with 0.5; Bayesian one-dimensional multinomial-logit IRT (JAGS) on ANES policy items (55 CDF items + 19 1956-66 cross-section items; DK set to missing; ideal points normalized to mean 0, SD 1 over all years); statistic computed on each posterior draw with post-stratification weights (VCF0009x; 2012 face-to-face only), summarized by posterior median and 95% credible interval by wave; party groups from 7-point party ID VCF0301 (1-3 Democrats incl. leaners, 5-7 Republicans incl. leaners, all other codes incl. missing = Independents)</td></tr>
+<tr><th>Source</th><td>Figure 9; pp. 1059; 1072; 1074</td></tr>
+<tr><th>Paper waves</th><td>1956-2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<hr>
+<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

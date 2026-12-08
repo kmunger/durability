@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segerberg (2025) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
+         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  body.wide { max-width: 1200px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
+  .scroll { overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
+  .small { font-size: 14px; }
+  .sub { font-size: 13px; color: #444; }
+  details { margin-top: 6px; font-size: 15px; }
+  summary { cursor: pointer; }
+  input, select { font-family: inherit; font-size: 16px; }
+  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<p>[ <a href="../papers.html">all papers</a> ]</p>
+<h1>Segerberg (2025)</h1>
+<p>Segerberg, Tim. 2025. &ldquo;The Personalization of Electoral Participation? The Relationship Between Trait Evaluations of Presidential Candidates and Turnout Decisions in American Presidential Elections 1980–2020.&rdquo; <i>Political Behavior</i>. <a href="https://doi.org/10.1007/s11109-024-09949-3">doi:10.1007/s11109-024-09949-3</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (15)</h2>
+<h3 id="Segerberg_2025-1-1">Segerberg_2025-1-1</h3>
+<p>Positive evaluations of Republican presidential candidates' character are associated with a higher probability of (self-reported) turnout.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; coefficient on Republican character index</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; pp. 241; 252; 255; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-2-1">Segerberg_2025-2-1</h3>
+<p>Positive evaluations of Republican presidential candidates' competence are associated with a lower probability of (self-reported) turnout.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; coefficient on Republican competence index</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; p. 255</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-3-1">Segerberg_2025-3-1</h3>
+<p>Evaluations of Democratic presidential candidates' character are not related to (self-reported) turnout.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; coefficient on Democratic character index (null claim)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; pp. 252; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-4-1">Segerberg_2025-4-1</h3>
+<p>Evaluations of Democratic presidential candidates' competence are not persistently related to (self-reported) turnout across 1980-2020 once all predictors of the full model are controlled.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; coefficient on Democratic competence index (null claim)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; pp. 252; 259; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Segerberg_2025-5-1">Segerberg_2025-5-1</h3>
+<p>Greater differences between evaluations of the Democratic and Republican candidates' traits (individual polarization) are associated with a higher probability of (self-reported) turnout.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; coefficient on absolute difference in competence evaluations</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; Figure 6; pp. 241; 255; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-5-2">Segerberg_2025-5-2</h3>
+<p>Greater differences between evaluations of the Democratic and Republican candidates' traits (individual polarization) are associated with a higher probability of (self-reported) turnout.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; coefficient on absolute difference in character evaluations</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; Figure 7; pp. 241; 255; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-6-1">Segerberg_2025-6-1</h3>
+<p>The relationship between evaluations of Republican candidates' competence and turnout is more positive among dealigned voters (independents or apoliticals) than among voters with stronger partisanship.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; Republican competence x strength of partisanship interaction (OR &lt; 1)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; Figure 8; pp. 257; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-7-1">Segerberg_2025-7-1</h3>
+<p>The relationship between evaluations of Republican candidates' character and turnout is stronger among voters with stronger partisanship than among dealigned voters.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; Republican character x strength of partisanship interaction (OR &gt; 1)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; Figure 9; pp. 257; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-8-1">Segerberg_2025-8-1</h3>
+<p>Strength of partisanship does not moderate the relationship between evaluations of Democratic candidates' traits and turnout.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; Democratic competence x strength of partisanship interaction (null claim)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; pp. 257; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-8-2">Segerberg_2025-8-2</h3>
+<p>Strength of partisanship does not moderate the relationship between evaluations of Democratic candidates' traits and turnout.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; Democratic character x strength of partisanship interaction (null claim)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; pp. 257; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-9-1">Segerberg_2025-9-1</h3>
+<p>The positive relationship between the absolute difference in competence evaluations of the two candidates and turnout is stronger among dealigned voters than among voters with stronger partisanship.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; competence absolute difference x strength of partisanship interaction (OR &lt; 1)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; Figure 10; pp. 241; 258; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-10-1">Segerberg_2025-10-1</h3>
+<p>Strength of partisanship does not moderate the positive relationship between the absolute difference in character evaluations of the two candidates and turnout.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z, model-based SEs; odds ratios with 95% CIs) of self-reported turnout (VCF0703) on mean-centred Democratic and Republican competence and character indexes and absolute competence and character differences, each interacted with mean-centred strength of partisanship (VCF0305, 4 points), controls age (18-30/31-50/51+), female, college degree, election-year dummies (ref. 1980); pooled presidential years; indexes as built in the authors' code; character absolute difference x strength of partisanship interaction (null claim)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; Figure 11; pp. 258; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Segerberg_2025-11-1">Segerberg_2025-11-1</h3>
+<p>The relationship between evaluations of Democratic candidates' competence and turnout is stronger in the recent presidential elections (2008-2020) than in the 1980 election.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z) of self-reported turnout with each of the four trait indexes interacted with election-year dummies (ref. 1980), plus absolute competence and character differences, strength of partisanship, age, female, college degree; indexes as built in the authors' code; Democratic competence x election-year interaction terms for 2008, 2012, 2016, 2020 (OR &gt; 1 vs. 1980)</td></tr>
+<tr><th>Source</th><td>Figure 12; Table A6; pp. 241; 259; 261</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Segerberg_2025-12-1">Segerberg_2025-12-1</h3>
+<p>The relationship between character evaluations of the presidential candidates and turnout has been weaker since the 2012 election than in the 1980 election (a negative trend beginning in 2012).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>By wave</th><td>2024&nbsp;no</td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z) of self-reported turnout with each of the four trait indexes interacted with election-year dummies (ref. 1980), plus absolute competence and character differences, strength of partisanship, age, female, college degree; indexes as built in the authors' code; Democratic character x election-year interaction terms for 2012, 2016, 2020 (OR &lt; 1 vs. 1980)</td></tr>
+<tr><th>Source</th><td>Figure 14; Table A6; pp. 259; 260</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Segerberg_2025-12-2">Segerberg_2025-12-2</h3>
+<p>The relationship between character evaluations of the presidential candidates and turnout has been weaker since the 2012 election than in the 1980 election (a negative trend beginning in 2012).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: weighted logistic regression (glm, weight VCF0009z) of self-reported turnout with each of the four trait indexes interacted with election-year dummies (ref. 1980), plus absolute competence and character differences, strength of partisanship, age, female, college degree; indexes as built in the authors' code; Republican character x election-year interaction terms for 2012, 2016, 2020 (OR &lt; 1 vs. 1980)</td></tr>
+<tr><th>Source</th><td>Figure 15; Table A6; pp. 259; 260</td></tr>
+<tr><th>Paper waves</th><td>1980-2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<hr>
+<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

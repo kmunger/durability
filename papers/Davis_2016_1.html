@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davis and Hitt (2016) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
+         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  body.wide { max-width: 1200px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
+  .scroll { overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
+  .small { font-size: 14px; }
+  .sub { font-size: 13px; color: #444; }
+  details { margin-top: 6px; font-size: 15px; }
+  summary { cursor: pointer; }
+  input, select { font-family: inherit; font-size: 16px; }
+  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<p>[ <a href="../papers.html">all papers</a> ]</p>
+<h1>Davis and Hitt (2016)</h1>
+<p>Davis, Nicholas T.; Hitt, Matthew P.. 2016. &ldquo;Winning, Losing, and the Dynamics of External Political Efficacy.&rdquo; <i>International Journal of Public Opinion Research</i>. <a href="https://doi.org/10.1093/ijpor/edw013">doi:10.1093/ijpor/edw013</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (7)</h2>
+<h3 id="Davis_2016_1-1-1">Davis_2016_1-1-1</h3>
+<p>Voters for the winning presidential candidate report higher external political efficacy than voters for the losing candidate in the period after the election.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear model (ML, Stata xtmixed) on the three stacked post-election panel waves (Nov 2008, May 2009, Jun 2010), random intercept and random slope on winner vote by wave (unstructured covariance), fixed effect of winner vote; controls ideology, political knowledge (6-item panel battery), education, male, Black, household income quintile, age (all 0-1); DV = 0-1 index averaging 'How much can people affect government' and 'How often does government do what most people want'; voters only (winner=1, loser=0; vote intent in pre-election waves); probability weights</td></tr>
+<tr><th>Source</th><td>Table 1 Model 1; pp. 677; 681; 682; 684; 685</td></tr>
+<tr><th>Paper waves</th><td>2008_p; 2009_p; 2010_p</td></tr>
+<tr><th>Extension waves</th><td>2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Davis_2016_1-1-2">Davis_2016_1-1-2</h3>
+<p>Voters for the winning presidential candidate report higher external political efficacy than voters for the losing candidate in the period after the election.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2012&nbsp;yes<br>2016&nbsp;no<br>2020&nbsp;yes<br>2024&nbsp;no</td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: weighted mean of the 0-1 external efficacy index among winner (Obama) and loser (McCain) voters, compared wave by wave in each post-election wave (Nov 2008, May 2009, Jun 2010); holds in a wave if winners' mean exceeds losers'</td></tr>
+<tr><th>Source</th><td>Figure 1; pp. 677; 681; 682; 684; 685</td></tr>
+<tr><th>Paper waves</th><td>2008_p; 2009_p; 2010_p</td></tr>
+<tr><th>Extension waves</th><td>2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Davis_2016_1-2-1">Davis_2016_1-2-1</h3>
+<p>Before the presidential election, intended voters for the eventual winning candidate and intended voters for the losing candidate do not differ in external political efficacy.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>By wave</th><td>2012&nbsp;no</td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: mean of the 0-1 external efficacy index among intended winner (Obama) and intended loser (McCain) voters in each pre-election panel wave (Sep and Oct 2008 per the text; Figure 1 also shows Jan and Feb 2008); null claim: means nearly identical</td></tr>
+<tr><th>Source</th><td>Figure 1; p. 681</td></tr>
+<tr><th>Paper waves</th><td>2008_p</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Davis_2016_1-3-1">Davis_2016_1-3-1</h3>
+<p>The positive effect of voting for the winning presidential candidate on external political efficacy decays toward zero in the months after the election, as the next (midterm) election approaches.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear model (ML, Stata xtmixed) on all five stacked panel waves (Sep 2008-Jun 2010), random intercept and random slope on winner vote by wave (unstructured covariance); quantity = BLUP of the wave-level random slope component with CI (code: BLUP +/- 2 SE); decay = random effect near zero with CI crossing zero by Jun 2010; controls ideology, political knowledge (6-item panel battery), education, male, Black, household income quintile, age (all 0-1); DV = 0-1 index averaging 'How much can people affect government' and 'How often does government do what most people want'; voters only (winner=1, loser=0; vote intent in pre-election waves); probability weights</td></tr>
+<tr><th>Source</th><td>Table 1 Model 2; Figure 2; pp. 677; 681; 682; 683; 684; 685</td></tr>
+<tr><th>Paper waves</th><td>2008_p; 2009_p; 2010_p</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Davis_2016_1-3-2">Davis_2016_1-3-2</h3>
+<p>The positive effect of voting for the winning presidential candidate on external political efficacy decays toward zero in the months after the election, as the next (midterm) election approaches.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: mean of the 0-1 external efficacy index among winner (Obama) voters, and the winner-loser gap, across post-election panel waves (Nov 2008, May 2009, Jun 2010); decay = winners' mean recedes from the post-election high</td></tr>
+<tr><th>Source</th><td>Figure 1; pp. 677; 681; 682; 683; 684; 685</td></tr>
+<tr><th>Paper waves</th><td>2008_p; 2009_p; 2010_p</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Davis_2016_1-4-1">Davis_2016_1-4-1</h3>
+<p>The negative effect of voting for the losing presidential candidate on external political efficacy rebounds toward zero in the months after the election, as the next (midterm) election approaches.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear model (ML, Stata xtmixed) on all five stacked panel waves, random intercept and random slope on loser vote by wave (unstructured covariance); quantity = BLUP of the wave-level random slope on loser vote with CI (code: BLUP +/- 2 SE); rebound = most negative after the election, back to about zero by Jun 2010; controls ideology, political knowledge (6-item panel battery), education, male, Black, household income quintile, age (all 0-1); DV = 0-1 index averaging 'How much can people affect government' and 'How often does government do what most people want'; voters only (winner=1, loser=0; vote intent in pre-election waves); probability weights</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; Figure 2; pp. 677; 681; 683; 684; 685</td></tr>
+<tr><th>Paper waves</th><td>2008_p; 2009_p; 2010_p</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Davis_2016_1-4-2">Davis_2016_1-4-2</h3>
+<p>The negative effect of voting for the losing presidential candidate on external political efficacy rebounds toward zero in the months after the election, as the next (midterm) election approaches.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: mean of the 0-1 external efficacy index among loser (McCain) voters across post-election panel waves (Nov 2008, May 2009, Jun 2010); rebound = losers' mean rises after its post-election low</td></tr>
+<tr><th>Source</th><td>Figure 1; pp. 677; 681; 683; 684; 685</td></tr>
+<tr><th>Paper waves</th><td>2008_p; 2009_p; 2010_p</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<hr>
+<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

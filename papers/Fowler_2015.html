@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fowler (2015) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
+         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  body.wide { max-width: 1200px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
+  .scroll { overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
+  .small { font-size: 14px; }
+  .sub { font-size: 13px; color: #444; }
+  details { margin-top: 6px; font-size: 15px; }
+  summary { cursor: pointer; }
+  input, select { font-family: inherit; font-size: 16px; }
+  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<p>[ <a href="../papers.html">all papers</a> ]</p>
+<h1>Fowler (2015)</h1>
+<p>Fowler, Anthony. 2015. &ldquo;Regular Voters, Marginal Voters and the Electoral Effects of Turnout.&rdquo; <i>Political Science Research and Methods</i>. <a href="https://doi.org/10.1017/psrm.2015.18">doi:10.1017/psrm.2015.18</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (7)</h2>
+<h3 id="Fowler_2015-1-1">Fowler_2015-1-1</h3>
+<p>Among respondents who prefer one of the two major-party presidential candidates, non-voters are more supportive of the Democratic presidential candidate than voters.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: Welch two-sample t-test (unequal variances) of the difference in mean presidential preference (1 = Democratic candidate, 0 = Republican; voters: reported vote VCF0704, non-voters: preferred candidate VCF9023) between reported non-voters and reported voters (VCF0702); two-party preferences only; operationalization of turnout: reported turnout; unweighted</td></tr>
+<tr><th>Source</th><td>Table 3 Row 1; pp. 215; 216</td></tr>
+<tr><th>Paper waves</th><td>1952-2008</td></tr>
+<tr><th>Extension waves</th><td>2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Fowler_2015-1-2">Fowler_2015-1-2</h3>
+<p>Among respondents who prefer one of the two major-party presidential candidates, non-voters are more supportive of the Democratic presidential candidate than voters.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: Welch two-sample t-test (unequal variances) of the difference in mean presidential preference (VCF0704 for voters, VCF9023 for non-voters; 1 = Democratic, 0 = Republican) between validated non-voters and validated voters (VCF9155), validation years only; operationalization of turnout: validated turnout; unweighted</td></tr>
+<tr><th>Source</th><td>Table 3 Row 4; p. 216</td></tr>
+<tr><th>Paper waves</th><td>1964; 1976; 1980; 1984; 1988</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Fowler_2015-1-3">Fowler_2015-1-3</h3>
+<p>Among respondents who prefer one of the two major-party presidential candidates, non-voters are more supportive of the Democratic presidential candidate than voters.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multinomial logit of vote Democratic / vote Republican / abstain (reported turnout VCF0702, vote VCF0704) on age brackets, white, black, Hispanic (VCF0106a), year dummies, education (VCF0110) dummies, income (VCF0114) dummies (missing income as its own category) and male; conditional predicted Democratic probability Pr(D)/[Pr(D)+Pr(R)] compared between reported non-voters and voters with a Welch t-test; operationalization of turnout: reported turnout; unweighted</td></tr>
+<tr><th>Source</th><td>Table 3 Row 2; pp. 215; 216</td></tr>
+<tr><th>Paper waves</th><td>1952-2008</td></tr>
+<tr><th>Extension waves</th><td>2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Fowler_2015-1-4">Fowler_2015-1-4</h3>
+<p>Among respondents who prefer one of the two major-party presidential candidates, non-voters are more supportive of the Democratic presidential candidate than voters.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multinomial logit of vote Democratic / vote Republican / abstain (validated turnout VCF9155) on age brackets, white, black, Hispanic, year, education and income dummies and male, validation years only; conditional predicted Democratic probability compared between validated non-voters and voters with a Welch t-test; operationalization of turnout: validated turnout; unweighted</td></tr>
+<tr><th>Source</th><td>Table 3 Row 5; p. 216</td></tr>
+<tr><th>Paper waves</th><td>1964; 1976; 1980; 1984; 1988</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Fowler_2015-2-1">Fowler_2015-2-1</h3>
+<p>Among respondents who prefer one of the two major-party presidential candidates, those who intended to vote before the election but did not vote are more supportive of the Democratic presidential candidate than voters.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: mean presidential preference (VCF9023; 1 = Democratic, 0 = Republican) of respondents who intended to vote (VCF0713 = 1 or 2) but reported not voting (VCF0702), compared with the mean reported vote (VCF0704) of reported voters (Table 3 row 1 regular-voter mean); difference in means, no test; operationalization of turnout: reported turnout; unweighted</td></tr>
+<tr><th>Source</th><td>Table 3 Row 3; pp. 215; 216</td></tr>
+<tr><th>Paper waves</th><td>1952-2008</td></tr>
+<tr><th>Extension waves</th><td>2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Fowler_2015-2-2">Fowler_2015-2-2</h3>
+<p>Among respondents who prefer one of the two major-party presidential candidates, those who intended to vote before the election but did not vote are more supportive of the Democratic presidential candidate than voters.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: mean presidential preference of respondents who intended to vote but did not, compared with the mean reported vote of validated voters (VCF9155, validation years); operationalization of turnout: validated turnout, authors' coding (non-voters defined by reported turnout in all years 1952-2008, as in the code); unweighted</td></tr>
+<tr><th>Source</th><td>Table 3 Row 6; p. 216</td></tr>
+<tr><th>Paper waves</th><td>1952-2008</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Fowler_2015-2-3">Fowler_2015-2-3</h3>
+<p>Among respondents who prefer one of the two major-party presidential candidates, those who intended to vote before the election but did not vote are more supportive of the Democratic presidential candidate than voters.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>not extended</b></td></tr>
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: mean presidential preference of respondents who intended to vote but were validated non-voters (VCF9155), validation years only, compared with the mean reported vote of validated voters; operationalization of turnout: validated turnout, corrected coding; unweighted</td></tr>
+<tr><th>Source</th><td>Table 3 Row 6; p. 216</td></tr>
+<tr><th>Paper waves</th><td>1964; 1976; 1980; 1984; 1988</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<hr>
+<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

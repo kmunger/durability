@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marble and Tyler (2022) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
+         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  body.wide { max-width: 1200px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
+  .scroll { overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
+  .small { font-size: 14px; }
+  .sub { font-size: 13px; color: #444; }
+  details { margin-top: 6px; font-size: 15px; }
+  summary { cursor: pointer; }
+  input, select { font-family: inherit; font-size: 16px; }
+  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<p>[ <a href="../papers.html">all papers</a> ]</p>
+<h1>Marble and Tyler (2022)</h1>
+<p>Marble, William; Tyler, Matthew. 2022. &ldquo;The Structure of Political Choices: Distinguishing Between Constraint and Multidimensionality.&rdquo; <i>Political Analysis</i>. <a href="https://doi.org/10.1017/pan.2021.3">doi:10.1017/pan.2021.3</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (21)</h2>
+<h3 id="Marble_2022-1-1">Marble_2022-1-1</h3>
+<p>In the US mass public (ANES), ideal point models with more than one dimension do not predict policy preferences out of sample better than a one-dimensional model.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: test-set accuracy of ideal point (probit IRT, MultiScale) models fit with D=0,...,25 dimensions, single random 90/10 cell train/test split, respondent-clustered 95% CIs; claim holds if no model with D&gt;1 has higher test accuracy than D=1</td></tr>
+<tr><th>Source</th><td>Figure 2 Panel b; pp. 337; 338; 340; 343</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Marble_2022-1-2">Marble_2022-1-2</h3>
+<p>In the US mass public (ANES), ideal point models with more than one dimension do not predict policy preferences out of sample better than a one-dimensional model.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;no<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: 10-fold cell cross-validation accuracy of ideal point models with D=0,...,5 dimensions, full 2012 ANES sample, respondent-clustered 95% CIs; claim holds if no model with D=2..5 has higher CV accuracy (or gain over intercept-only) than D=1</td></tr>
+<tr><th>Source</th><td>Figure 3 Panel a; Figure 3 Panel b; pp. 337; 338; 340; 343</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Marble_2022-2-1">Marble_2022-2-1</h3>
+<p>In the US mass public (ANES), a one-dimensional ideal point model classifies held-out policy responses more accurately than an intercept-only model.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: 10-fold cell cross-validation; mean respondent-level increase in holdout classification accuracy of the D=1 model over the D=0 intercept-only model, full 2012 ANES sample, 95% CI clustered by respondent (difference &gt; 0)</td></tr>
+<tr><th>Source</th><td>Figure 3 Panel a; Figure 3 Panel b; pp. 330; 340</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-3-1">Marble_2022-3-1</h3>
+<p>In the US mass public (ANES), a one-dimensional ideal point model makes predictable fewer than half of the policy responses that an intercept-only model misclassifies (idiosyncratic rather than ideological preferences dominate).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: share of responses misclassified by the intercept-only model that the D=1 model classifies correctly, (acc_D1 - acc_D0)/(1 - acc_D0), from 10-fold cross-validation accuracies, full 2012 ANES sample; claim holds if the share is below 0.5</td></tr>
+<tr><th>Source</th><td>Figure 3 Panel a; Figure 3 Panel b; pp. 329; 340; 343; 344</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Marble_2022-4-1">Marble_2022-4-1</h3>
+<p>Self-identified ideologues (1, 2, 6 or 7 on the 7-point liberal-conservative scale) show more constraint, a larger gain in holdout accuracy of a one-dimensional ideal point model over an intercept-only model, than ANES respondents as a whole.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: 10-fold cell cross-validation run separately on the ideologue subset (VCF0803 in 1,2,6,7) and on the full 2012 ANES sample; compare D=1 accuracy and D=1 gain over intercept-only (respondent-clustered 95% CIs) between the two separate fits</td></tr>
+<tr><th>Source</th><td>Figure 3 Panel a; Figure 3 Panel b; p. 340</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Marble_2022-5-1">Marble_2022-5-1</h3>
+<p>Ideological constraint is higher among self-identified conservatives than among self-identified liberals in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;no</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: combined approach: one 10-fold CV of D=0 and D=1 models on all respondents, then mean respondent-level accuracy improvement (D=1 vs intercept-only) by subgroup with 95% CIs; grouping: 7-point liberal-conservative self-placement VCF0803 (Very liberal ... Very conservative; Don't know shown separately); claim holds if the conservative categories (slightly conservative, conservative, very conservative) show larger improvement than their liberal counterparts (slightly liberal, liberal, very liberal)</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Ideology); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-5-2">Marble_2022-5-2</h3>
+<p>Ideological constraint is higher among self-identified conservatives than among self-identified liberals in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;no<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: split-sample approach: separate 10-fold CV of D=0 and D=1 models within each subgroup, mean respondent-level accuracy improvement (D=1 vs intercept-only) per subgroup with 95% CIs; grouping: 7-point liberal-conservative self-placement VCF0803 (Very liberal ... Very conservative; Don't know shown separately); claim holds if the conservative categories (slightly conservative, conservative, very conservative) show larger improvement than their liberal counterparts (slightly liberal, liberal, very liberal)</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Ideology); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Marble_2022-6-1">Marble_2022-6-1</h3>
+<p>Ideological constraint is higher among Republican identifiers than among Democratic identifiers in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: combined approach: one 10-fold CV of D=0 and D=1 models on all respondents, then mean respondent-level accuracy improvement (D=1 vs intercept-only) by subgroup with 95% CIs; grouping: party identification VCF0301 collapsed to Democrat (1-3), Independent (4), Republican (5-7); claim holds if Republicans show larger improvement than Democrats</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Party ID); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Marble_2022-6-2">Marble_2022-6-2</h3>
+<p>Ideological constraint is higher among Republican identifiers than among Democratic identifiers in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: split-sample approach: separate 10-fold CV of D=0 and D=1 models within each subgroup, mean respondent-level accuracy improvement (D=1 vs intercept-only) per subgroup with 95% CIs; grouping: party identification VCF0301 collapsed to Democrat (1-3), Independent (4), Republican (5-7); claim holds if Republicans show larger improvement than Democrats</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Party ID); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-7-1">Marble_2022-7-1</h3>
+<p>Ideological constraint is higher among more politically knowledgeable respondents, those who correctly place the Democratic Party to the left of the Republican Party, than among those who do not, in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: combined approach: one 10-fold CV of D=0 and D=1 models on all respondents, then mean respondent-level accuracy improvement (D=1 vs intercept-only) by subgroup with 95% CIs; grouping: placement knowledge: self-placed on VCF0803 (1-7) and placed Democratic Party (VCF0503) to the left of the Republican Party (VCF0504) vs all others; claim holds if correct placers show larger improvement than incorrect placers</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Placement knowledge); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-7-2">Marble_2022-7-2</h3>
+<p>Ideological constraint is higher among more politically knowledgeable respondents, those who correctly place the Democratic Party to the left of the Republican Party, than among those who do not, in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: split-sample approach: separate 10-fold CV of D=0 and D=1 models within each subgroup, mean respondent-level accuracy improvement (D=1 vs intercept-only) per subgroup with 95% CIs; grouping: placement knowledge: self-placed on VCF0803 (1-7) and placed Democratic Party (VCF0503) to the left of the Republican Party (VCF0504) vs all others; claim holds if correct placers show larger improvement than incorrect placers</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Placement knowledge); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-8-1">Marble_2022-8-1</h3>
+<p>Ideological constraint is higher among respondents more engaged with politics than among less engaged respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: combined approach: one 10-fold CV of D=0 and D=1 models on all respondents, then mean respondent-level accuracy improvement (D=1 vs intercept-only) by subgroup with 95% CIs; operationalization of engagement: campaign donor; grouping: campaign donor VCF0721 (1 non-donor, 2 donor); claim holds if donors show larger improvement than non-donors</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Campaign donor); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-8-2">Marble_2022-8-2</h3>
+<p>Ideological constraint is higher among respondents more engaged with politics than among less engaged respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: split-sample approach: separate 10-fold CV of D=0 and D=1 models within each subgroup, mean respondent-level accuracy improvement (D=1 vs intercept-only) per subgroup with 95% CIs; operationalization of engagement: campaign donor; grouping: campaign donor VCF0721 (1 non-donor, 2 donor); claim holds if donors show larger improvement than non-donors</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Campaign donor); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-8-3">Marble_2022-8-3</h3>
+<p>Ideological constraint is higher among respondents more engaged with politics than among less engaged respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: combined approach: one 10-fold CV of D=0 and D=1 models on all respondents, then mean respondent-level accuracy improvement (D=1 vs intercept-only) by subgroup with 95% CIs; operationalization of engagement: contacted by a party; grouping: contacted by a party VCF9030 (codes &lt;7 contacted vs 7 not contacted); claim holds if contacted respondents show larger improvement than not-contacted respondents</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Campaign contact); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-8-4">Marble_2022-8-4</h3>
+<p>Ideological constraint is higher among respondents more engaged with politics than among less engaged respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: split-sample approach: separate 10-fold CV of D=0 and D=1 models within each subgroup, mean respondent-level accuracy improvement (D=1 vs intercept-only) per subgroup with 95% CIs; operationalization of engagement: contacted by a party; grouping: contacted by a party VCF9030 (codes &lt;7 contacted vs 7 not contacted); claim holds if contacted respondents show larger improvement than not-contacted respondents</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel a (Campaign contact); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-9-1">Marble_2022-9-1</h3>
+<p>Ideological constraint is higher among older respondents than among younger respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;no</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: combined approach: one 10-fold CV of D=0 and D=1 models on all respondents, then mean respondent-level accuracy improvement (D=1 vs intercept-only) by subgroup with 95% CIs; grouping: age VCF0101 in groups: 30 or younger, 30-39, 40-49, 50-60, 60 or older; claim holds if older age groups show larger improvement than younger ones (60 or older vs 30 or younger as the end-point contrast)</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel b (Age); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Marble_2022-9-2">Marble_2022-9-2</h3>
+<p>Ideological constraint is higher among older respondents than among younger respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: split-sample approach: separate 10-fold CV of D=0 and D=1 models within each subgroup, mean respondent-level accuracy improvement (D=1 vs intercept-only) per subgroup with 95% CIs; grouping: age VCF0101 in groups: 30 or younger, 30-39, 40-49, 50-60, 60 or older; claim holds if older age groups show larger improvement than younger ones (60 or older vs 30 or younger as the end-point contrast)</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel b (Age); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Marble_2022-10-1">Marble_2022-10-1</h3>
+<p>Ideological constraint is higher among more highly educated respondents (college degree) than among less educated respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: combined approach: one 10-fold CV of D=0 and D=1 models on all respondents, then mean respondent-level accuracy improvement (D=1 vs intercept-only) by subgroup with 95% CIs; grouping: education VCF0110 collapsed: College degree (4) vs Less than college (1-3); claim holds if college graduates show larger improvement</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel b (Education); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-10-2">Marble_2022-10-2</h3>
+<p>Ideological constraint is higher among more highly educated respondents (college degree) than among less educated respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: split-sample approach: separate 10-fold CV of D=0 and D=1 models within each subgroup, mean respondent-level accuracy improvement (D=1 vs intercept-only) per subgroup with 95% CIs; grouping: education VCF0110 collapsed: College degree (4) vs Less than college (1-3); claim holds if college graduates show larger improvement</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel b (Education); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-11-1">Marble_2022-11-1</h3>
+<p>Ideological constraint is higher among richer respondents than among poorer respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: combined approach: one 10-fold CV of D=0 and D=1 models on all respondents, then mean respondent-level accuracy improvement (D=1 vs intercept-only) by subgroup with 95% CIs; grouping: family income percentile group VCF0114 collapsed: 0-16, 17-33, 34-67, 68-100; claim holds if higher income groups show larger improvement (68-100 vs 0-16 as the end-point contrast)</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel b (Income percentile); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Marble_2022-11-2">Marble_2022-11-2</h3>
+<p>Ideological constraint is higher among richer respondents than among poorer respondents in the US mass public (ANES).</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: split-sample approach: separate 10-fold CV of D=0 and D=1 models within each subgroup, mean respondent-level accuracy improvement (D=1 vs intercept-only) per subgroup with 95% CIs; grouping: family income percentile group VCF0114 collapsed: 0-16, 17-33, 34-67, 68-100; claim holds if higher income groups show larger improvement (68-100 vs 0-16 as the end-point contrast)</td></tr>
+<tr><th>Source</th><td>Figure 4 Panel b (Income percentile); p. 341</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<hr>
+<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

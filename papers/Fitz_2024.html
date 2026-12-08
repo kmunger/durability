@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitz and Saunders (2023) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
+         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  body.wide { max-width: 1200px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
+  .scroll { overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
+  .small { font-size: 14px; }
+  .sub { font-size: 13px; color: #444; }
+  details { margin-top: 6px; font-size: 15px; }
+  summary { cursor: pointer; }
+  input, select { font-family: inherit; font-size: 16px; }
+  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<p>[ <a href="../papers.html">all papers</a> ]</p>
+<h1>Fitz and Saunders (2023)</h1>
+<p>Fitz, Erin B.; Saunders, Kyle L.. 2023. &ldquo;Distrusting the Process: Electoral Trust, Operational Ideology, and Non-Voting Political Participation in the 2020 American Electorate.&rdquo; <i></i>. <a href="https://doi.org/10.31234/osf.io/74p82">doi:10.31234/osf.io/74p82</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (4)</h2>
+<h3 id="Fitz_2024-1-1">Fitz_2024-1-1</h3>
+<p>More liberal operational ideology (aggregate issue positions) is associated with more non-voting political participation.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: Poisson regression of 12-item additive NVP index on Issues (mean of 7 seven-point issue scales, 'haven't thought much' coded 4, border wall reversed; higher = conservative; claim = negative coefficient), with electoral trust in the same model; svy Poisson (Stata svy: poisson), weight V200010b (full-sample post-election weight), strata V200010d, PSU V200010c; controls: trust in government, trust in people, party ID strength, ideological strength, interest, education, income, religiosity, age, sex, race (white), ethnicity (Hispanic), recruited, efficacy, anger, prospective finances; all variables rescaled 0-1; Figure 2 plots predicted NVP counts across Issues from the same model (count DV)</td></tr>
+<tr><th>Source</th><td>Table 2 Model 1; Figure 2; pp. 3; 11; 13</td></tr>
+<tr><th>Paper waves</th><td>2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Fitz_2024-2-1">Fitz_2024-2-1</h3>
+<p>Less electoral trust is associated with more non-voting political participation.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>does not hold</b></td></tr>
+<tr><th>By wave</th><td>2024&nbsp;no</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: Poisson regression of 12-item additive NVP index on Electoral Trust (mean of pre-election items: votes counted accurately, trust in officials who oversee elections; claim = negative coefficient), with Issues in the same model; svy Poisson (Stata svy: poisson), weight V200010b (full-sample post-election weight), strata V200010d, PSU V200010c; controls: trust in government, trust in people, party ID strength, ideological strength, interest, education, income, religiosity, age, sex, race (white), ethnicity (Hispanic), recruited, efficacy, anger, prospective finances; all variables rescaled 0-1; Figure 2 plots predicted NVP counts across Electoral Trust from the same specification (count DV)</td></tr>
+<tr><th>Source</th><td>Table 2 Model 1; Figure 2; pp. 3; 11; 13; 14</td></tr>
+<tr><th>Paper waves</th><td>2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Fitz_2024-3-1">Fitz_2024-3-1</h3>
+<p>Operational ideology moderates the relationship between electoral trust and non-voting political participation, such that the negative relationship between electoral trust and non-voting political participation is stronger among those with conservative operational ideology than among moderates and liberals.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: Poisson regression of 12-item additive NVP index with continuous Electoral Trust x Issues interaction (Issues higher = conservative; claim = negative interaction coefficient); svy Poisson (Stata svy: poisson), weight V200010b (full-sample post-election weight), strata V200010d, PSU V200010c; controls: trust in government, trust in people, party ID strength, ideological strength, interest, education, income, religiosity, age, sex, race (white), ethnicity (Hispanic), recruited, efficacy, anger, prospective finances; all variables rescaled 0-1</td></tr>
+<tr><th>Source</th><td>Table 2 Model 2; pp. 3; 11; 12; 13</td></tr>
+<tr><th>Paper waves</th><td>2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Fitz_2024-3-2">Fitz_2024-3-2</h3>
+<p>Operational ideology moderates the relationship between electoral trust and non-voting political participation, such that the negative relationship between electoral trust and non-voting political participation is stronger among those with conservative operational ideology than among moderates and liberals.</p>
+<table class="kv">
+<tr><th>Holds</th><td><b>holds</b></td></tr>
+<tr><th>By wave</th><td>2024&nbsp;yes</td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: Poisson regression of NVP with Electoral Trust x Issues binned into thirds (sample terciles of Issues, Stata egen cut group(3): liberal/moderate/conservative; claim = negative interaction, slope of Electoral Trust most negative in the conservative third); svy Poisson (Stata svy: poisson), weight V200010b (full-sample post-election weight), strata V200010d, PSU V200010c; controls: trust in government, trust in people, party ID strength, ideological strength, interest, education, income, religiosity, age, sex, race (white), ethnicity (Hispanic), recruited, efficacy, anger, prospective finances; all variables rescaled 0-1; Figure 3 plots predicted NVP counts across Electoral Trust by Issues third from the same specification (count DV, margins dydx(trustelection) at each third)</td></tr>
+<tr><th>Source</th><td>Table SM5 Model 2; Figure 3; pp. 3; 11; 12; 13</td></tr>
+<tr><th>Paper waves</th><td>2020</td></tr>
+<tr><th>Extension waves</th><td>2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<hr>
+<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

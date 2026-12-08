@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
+         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  body.wide { max-width: 1200px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; }
+  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
+  .scroll { overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
+  .small { font-size: 14px; }
+  .sub { font-size: 13px; color: #444; }
+  details { margin-top: 6px; font-size: 15px; }
+  summary { cursor: pointer; }
+  input, select { font-family: inherit; font-size: 16px; }
+  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<h1>Durability of ANES findings</h1>
+<p>Kevin Munger, Mathieu Dubied, Marcos Echevarria, Fabian Pawelczyk, Sebasti&aacute;n Ram&iacute;rez Ruiz</p>
+<p>Working paper: forthcoming.</p>
+<hr>
+<p>[ <a href="index.html">home</a> | <a href="claims.html">claims</a> | <a href="papers.html">papers</a> | <a href="index.html#data">data</a> ]</p>
+<p>Findings published with American National Election Studies data, re-tested on ANES waves released after publication.
+The model, variable coding, weights and standard errors follow the original authors. Only the data are new.</p>
+<p>Each paper is screened for whether its ANES claims can be extended. Each extendable claim is then re-estimated and coded
+for whether it still holds. Extraction, extension and coding were done by an LLM agent pipeline (Claude) following a
+codebook. The team hand-coded a subset of papers to validate it; agreement is reported in the working paper.</p>
+
+<h2 id="counts">Counts</h2>
+<table>
+<tr><td>Papers screened</td><td class=n>101</td></tr>
+<tr><td>Conceptually extendable</td><td class=n>94</td></tr>
+<tr><td>Technically extendable</td><td class=n>77</td></tr>
+<tr><td>Papers with claims</td><td class=n>77</td></tr>
+<tr><td>Claims</td><td class=n>1,460</td></tr>
+<tr><td>Claims extended</td><td class=n>1,219</td></tr>
+</table>
+
+<h2 id="results">Results by claim type</h2>
+<table>
+<tr><th>Claim type</th><th class=n>Claims</th><th class=n>Extended</th><th class=n>Holds</th><th class=n>p&lt;.10 only</th><th class=n>Does not hold</th></tr>
+<tr><td>pooled</td><td class=n>484</td><td class=n>413</td><td class=n>296 (72%)</td><td class=n>18 (4%)</td><td class=n>99 (24%)</td></tr>
+<tr><td>single year</td><td class=n>538</td><td class=n>415</td><td class=n>262 (63%)</td><td class=n>14 (3%)</td><td class=n>139 (33%)</td></tr>
+<tr><td>temporal</td><td class=n>263</td><td class=n>227</td><td class=n>143 (63%)</td><td class=n>3 (1%)</td><td class=n>81 (36%)</td></tr>
+<tr><td>temporal stability</td><td class=n>175</td><td class=n>164</td><td class=n>143 (87%)</td><td class=n>1 (1%)</td><td class=n>20 (12%)</td></tr>
+<tr><td><b>All</b></td><td class=n>1,460</td><td class=n>1,219</td><td class=n>844 (69%)</td><td class=n>36 (3%)</td><td class=n>339 (28%)</td></tr>
+</table>
+<p class="small">Percentages are of extended claims. Claims not extended: an item was dropped or changed in later waves, or the claim was not technically extendable.</p>
+
+<h2 id="codes">Codes</h2>
+<table>
+<tr><th>Test</th><th>Code</th><th>Meaning</th></tr>
+<tr><td>formal</td><td>2</td><td>holds: same sign as claimed, p &lt; .05</td></tr>
+<tr><td>formal</td><td>1</td><td>holds at p &lt; .10 only</td></tr>
+<tr><td>formal</td><td>0</td><td>does not hold: p &ge; .10, or significant in the opposite direction</td></tr>
+<tr><td>descriptive</td><td>1</td><td>holds: the pattern described is in the extended data</td></tr>
+<tr><td>descriptive</td><td>0</td><td>does not hold</td></tr>
+</table>
+<p>Null claims are coded in reverse. What the extension is compared to depends on the claim type:</p>
+<ul>
+<li><b>pooled</b>: the claim on the new pool (paper waves plus extension waves)</li>
+<li><b>single year</b>: the claim on the most recent extension wave</li>
+<li><b>temporal</b>: whether the claimed trend continues through the extended series; by wave, the change from the preceding wave</li>
+<li><b>temporal stability</b>: the claim on each extension wave alone; holds if it holds in at least half of them</li>
+</ul>
+
+
+
+<h2 id="data">Data</h2>
+<ul>
+<li><a href="data/claims.csv">claims.csv</a>: one row per claim, all coded fields (1,460 rows)</li>
+<li><a href="data/screening.csv">screening.csv</a>: one row per screened paper</li>
+</ul>
+<p>Codes are added as new ANES waves are released.</p>
+
+<hr>
+<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

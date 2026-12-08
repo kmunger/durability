@@ -4,46 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bougher (2017) | Durability of ANES findings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
-         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
-  body.wide { max-width: 1200px; }
-  a:link { color: #0000ee; } a:visited { color: #551a8b; }
-  h1 { font-size: 28px; margin-bottom: 4px; }
-  h2 { font-size: 20px; margin-top: 32px; }
-  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
-  hr { border: 0; border-top: 1px solid #000; }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
-  th { background: #c0c0c0; }
-  td.n, th.n { text-align: right; }
-  table.list { font-size: 15px; line-height: 1.3; }
-  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
-  .scroll { overflow-x: auto; }
-  img { max-width: 100%; height: auto; }
+  :root { --paper: #f1e8d0; --card: #f8f2e2; --ink: #1d1b17; --red: #b3261e; --rule: #cbb98c;
+          --faint: #6f6550; --grey: #9b9282; --mono: "IBM Plex Mono", "Courier New", monospace;
+          --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.5; }
+  a { color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  .narrow { max-width: 820px; }
+
+  /* masthead: the printed column numbers along the top of an 80-column card */
+  .strip { font-family: var(--mono); font-size: 10px; letter-spacing: 0.42em; color: var(--red);
+           white-space: nowrap; overflow: hidden; padding: 6px 0 4px; border-bottom: 1px solid var(--red); opacity: .8; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
+         padding: 14px 0; border-bottom: 3px double var(--ink); margin-bottom: 40px; }
+  .brand { font-family: var(--mono); font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+           text-decoration: none; font-size: 14px; }
+  .brand span { color: var(--red); }
+  .nav a { font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; font-size: 13px;
+           margin-left: 22px; text-decoration: none; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.here { border-bottom-color: var(--red); color: var(--ink); }
+
+  h1 { font-weight: 700; font-size: 64px; line-height: 1.0; letter-spacing: -.02em; margin: 0 0 18px; }
+  h1.page { font-size: 44px; }
+  h2 { font-family: var(--mono); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .14em;
+       margin: 64px 0 18px; padding-top: 10px; border-top: 1px solid var(--ink); }
+  h2 .no { color: var(--red); margin-right: 10px; }
+  h3 { font-size: 19px; margin: 36px 0 6px; }
+  .kicker { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--red); margin: 0 0 14px; }
+  .authors { font-style: italic; margin: 0 0 22px; }
+  .lede { font-size: 20px; max-width: 34em; }
+  .mono { font-family: var(--mono); }
   .small { font-size: 14px; }
-  .sub { font-size: 13px; color: #444; }
-  details { margin-top: 6px; font-size: 15px; }
-  summary { cursor: pointer; }
-  input, select { font-family: inherit; font-size: 16px; }
-  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+  .faint { color: var(--faint); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 56px; align-items: start; }
+  .wp-link { display: inline-block; margin-top: 18px; background: var(--ink); color: var(--card); text-decoration: none;
+             font-family: var(--mono); font-weight: 600; font-size: 21px; letter-spacing: .04em; text-transform: uppercase;
+             padding: 20px 28px; box-shadow: 7px 7px 0 var(--red); transition: transform .08s, box-shadow .08s; }
+  .wp-link:hover { color: var(--card); transform: translate(3px, 3px); box-shadow: 4px 4px 0 var(--red); }
+  .wp-link .arrow { color: var(--red); margin-left: 12px; }
+  .wp-note { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 16px; }
+  .thumb { display: block; transform: rotate(1.6deg); border: 1px solid var(--ink); background: #fffdf7;
+           box-shadow: 12px 12px 0 var(--ink); transition: transform .15s; text-decoration: none; }
+  .thumb:hover { transform: rotate(0deg); }
+  .thumb img { display: block; width: 100%; height: auto; }
+  /* placeholder first page until the PDF exists */
+  .ph { aspect-ratio: 8.5 / 11; padding: 34px 30px; position: relative; overflow: hidden; color: var(--ink); }
+  .ph .t { font-weight: 700; font-size: 17px; text-align: center; line-height: 1.2; margin-top: 18px; }
+  .ph .a { font-size: 9px; text-align: center; margin: 8px 0 18px; font-style: italic; }
+  .ph .ab { font-family: var(--mono); font-size: 8px; text-transform: uppercase; letter-spacing: .1em; text-align: center; margin-bottom: 6px; }
+  .ph i { display: block; height: 5px; background: #d8d0bd; margin: 0 6px 6px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 14px; }
+  .ph .st { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 3px solid var(--red); color: var(--red); font-family: var(--mono); font-weight: 600; font-size: 15px;
+            letter-spacing: .12em; padding: 6px 12px; background: rgba(255, 253, 247, .85); white-space: nowrap; }
+
+  /* big numbers */
+  .figs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-top: 64px; }
+  .figs div { padding: 18px 18px 16px; border-left: 1px solid var(--rule); }
+  .figs div:first-child { border-left: 0; padding-left: 0; }
+  .figs b { display: block; font-size: 54px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+  .figs b.red { color: var(--red); }
+  .figs span { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); }
+
+  /* the register as a punch card: one mark per claim */
+  .key { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 16px; }
+  .key span { margin-right: 18px; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--rule); padding: 18px 20px 14px;
+          clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px); }
+  .row { display: grid; grid-template-columns: 240px 1fr; gap: 14px; align-items: start; padding: 2px 0; }
+  .row:hover { background: #efe5c9; }
+  .row .lab { font-family: var(--mono); font-size: 11.5px; text-align: right; white-space: nowrap; overflow: hidden;
+              text-overflow: ellipsis; text-decoration: none; line-height: 16px; }
+  .holes { display: flex; flex-wrap: wrap; gap: 3px; padding-top: 2px; }
+  .h { display: block; width: 8px; height: 12px; }
+  .h.yes { background: var(--ink); } .h.p10 { background: var(--grey); } .h.no { background: var(--red); }
+  .h.na { border: 1px solid var(--rule); }
+  .h:hover { outline: 2px solid var(--red); outline-offset: 1px; }
+  .caption { font-size: 14px; color: var(--faint); margin-top: 12px; }
+
+  /* tables */
+  table { border-collapse: collapse; width: 100%; }
+  th { font-family: var(--mono); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+       text-align: left; vertical-align: bottom; padding: 8px 10px; border-bottom: 2px solid var(--ink); }
+  td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  td.n, th.n { text-align: right; font-family: var(--mono); font-size: 15px; }
+  tr.total td { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 600; }
+  table.list { font-size: 15px; line-height: 1.35; }
+  table.list tbody tr:hover { background: var(--card); }
+  table.kv th { width: 12em; vertical-align: top; border-bottom: 1px solid var(--rule); color: var(--faint); font-weight: 400; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 4px; }
+  .wave { font-family: var(--mono); font-size: 12px; margin-right: 6px; }
+
+  /* results as rubber stamps */
+  .stamp { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase;
+           letter-spacing: .06em; padding: 1px 6px; border: 1.5px solid currentColor; white-space: nowrap; line-height: 1.5; }
+  .stamp.yes { color: var(--ink); } .stamp.p10 { color: var(--faint); } .stamp.no { color: var(--red); }
+  .stamp.na { color: var(--grey); border-style: dashed; }
+  .claim-head { display: flex; gap: 14px; align-items: baseline; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 18px; font-family: var(--mono); font-size: 13px; }
+  input, select { font-family: var(--mono); font-size: 14px; background: var(--card); color: var(--ink);
+                  border: 1.5px solid var(--ink); border-radius: 0; padding: 7px 10px; }
+  input:focus, select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+
+  footer.wrap { margin-top: 80px; padding: 16px 0 40px; border-top: 3px double var(--ink); font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  footer a { color: var(--faint); }
+
+  @media (max-width: 820px) {
+    h1 { font-size: 42px; }
+    .hero { grid-template-columns: 1fr; }
+    .thumb { max-width: 280px; }
+    .figs { grid-template-columns: repeat(2, 1fr); }
+    .figs div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .row { grid-template-columns: 120px 1fr; }
+    .nav a { margin: 0 16px 0 0; }
+  }
 </style>
 </head>
 <body>
-<p>[ <a href="../papers.html">all papers</a> ]</p>
-<h1>Bougher (2017)</h1>
-<p>Bougher, Lori D.. 2017. &ldquo;The Correlates of Discord: Identity, Issue Alignment, and Political Hostility in Polarized America.&rdquo; <i>Political Behavior</i>. <a href="https://doi.org/10.1007/s11109-016-9377-1">doi:10.1007/s11109-016-9377-1</a></p>
-<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<div class="strip">1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0</div>
+<div class="wrap"><div class="bar"><a class="brand" href="../index.html">Durability <span>/</span> ANES</a><nav class="nav"><a href="../claims.html">Claims</a><a href="../papers.html">Papers</a><a href="../paper/durability.pdf">Working paper</a></nav></div></div>
+<main class="wrap narrow">
+<p class="kicker"><a href="../papers.html">Papers</a> / Political Behavior</p><h1 class="page">Bougher (2017)</h1>
+<p class="lede">&ldquo;The Correlates of Discord: Identity, Issue Alignment, and Political Hostility in Polarized America.&rdquo;</p><p class="authors">Bougher, Lori D.. 2017. <i>Political Behavior</i>. <a href="https://doi.org/10.1007/s11109-016-9377-1">doi:10.1007/s11109-016-9377-1</a></p>
 <table class="kv">
 <tr><th>Conceptually extendable</th><td>yes</td></tr>
 <tr><th>Technically extendable</th><td>yes</td></tr>
 </table>
 <h2>Claims (34)</h2>
-<h3 id="Bougher_2017-1-1">Bougher_2017-1-1</h3>
+<h3 id="Bougher_2017-1-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-1-1</span></h3>
 <p>Partisans' ratings of the out-party on the feeling thermometer declined over time (1984-2012).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: weighted kernel-weighted local polynomial smoothing (lpolyci) of the out-party thermometer (0-1) on survey year, 95% CI</td></tr>
 <tr><th>Source</th><td>Figure 1; p. 741</td></tr>
@@ -51,11 +152,10 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-2-1">Bougher_2017-2-1</h3>
+<h3 id="Bougher_2017-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-2-1</span></h3>
 <p>Issue alignment (consistency of issue positions with one's own party) increased over time (1984-2012).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: weighted kernel-weighted local polynomial smoothing (lpolyci) of mean issue alignment (0-1) on survey year, 95% CI; issue alignment = sum over six issues (defense spending, aid to blacks, jobs/standard of living, health insurance, abortion, services/spending) of +1 aligned with own party, -1 aligned with other party, 0 neutral</td></tr>
 <tr><th>Source</th><td>Figure 1; pp. 741; 743</td></tr>
@@ -63,11 +163,10 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-2-2">Bougher_2017-2-2</h3>
+<h3 id="Bougher_2017-2-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-2-2</span></h3>
 <p>Issue alignment (consistency of issue positions with one's own party) increased over time (1984-2012).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: weighted share of respondents in the 'aligned' category (issue alignment &gt; 2) by survey year</td></tr>
 <tr><th>Source</th><td>Figure 2 Panel b; pp. 741; 743</td></tr>
@@ -75,11 +174,10 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-3-1">Bougher_2017-3-1</h3>
+<h3 id="Bougher_2017-3-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-3-1</span></h3>
 <p>Partisans' ratings of their own party on the feeling thermometer remained stable over time (1984-2012).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: weighted kernel-weighted local polynomial smoothing (lpolyci) of the in-party thermometer (0-1) on survey year, 95% CI</td></tr>
 <tr><th>Source</th><td>Figure 1; p. 741</td></tr>
@@ -87,11 +185,10 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-4-1">Bougher_2017-4-1</h3>
+<h3 id="Bougher_2017-4-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-4-1</span></h3>
 <p>The average strength of partisan identity remained stable over time (1984-2012).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: weighted kernel-weighted local polynomial smoothing (lpolyci) of mean partisan strength (0-1) on survey year, 95% CI</td></tr>
 <tr><th>Source</th><td>Figure 1; p. 741</td></tr>
@@ -99,11 +196,10 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-5-1">Bougher_2017-5-1</h3>
+<h3 id="Bougher_2017-5-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-5-1</span></h3>
 <p>The share of respondents holding aligned issue positions rose more over time than the share of strong partisans (1984-2012).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes<br>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: comparison of the change in the weighted share 'aligned' (issue alignment &gt; 2) with the change in the weighted share of strong partisans, by survey year</td></tr>
 <tr><th>Source</th><td>Figure 2 Panel a; Figure 2 Panel b; pp. 741; 743</td></tr>
@@ -111,10 +207,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-6-1">Bougher_2017-6-1</h3>
+<h3 id="Bougher_2017-6-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-6-1</span></h3>
 <p>Issue alignment is negatively associated with partisans' out-party thermometer ratings (more out-party dislike), controlling for partisan and ideological strength, attitude extremity, political knowledge, political interest and demographics.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; DV out-party thermometer; issue alignment = sum over six issues (defense spending, aid to blacks, jobs/standard of living, health insurance, abortion, services/spending) of +1 aligned with own party, -1 aligned with other party, 0 neutral</td></tr>
 <tr><th>Source</th><td>Table 1 Outgroup affect; pp. 731; 743; 747</td></tr>
@@ -122,10 +217,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-7-1">Bougher_2017-7-1</h3>
+<h3 id="Bougher_2017-7-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Bougher_2017-7-1</span></h3>
 <p>Issue alignment is not associated with partisans' in-party thermometer ratings.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; DV in-party thermometer; issue alignment = sum over six issues (defense spending, aid to blacks, jobs/standard of living, health insurance, abortion, services/spending) of +1 aligned with own party, -1 aligned with other party, 0 neutral</td></tr>
 <tr><th>Source</th><td>Table 1 Ingroup affect; pp. 743; 744</td></tr>
@@ -133,10 +227,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-7-2">Bougher_2017-7-2</h3>
+<h3 id="Bougher_2017-7-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-7-2</span></h3>
 <p>Issue alignment is not associated with partisans' in-party thermometer ratings.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel model (xtmixed, year random intercepts, year dummies, pweight) of the raw in-party thermometer with categorical partisan strength, ideological strength, interest, knowledge, education, male, white, Republican, continuous attitude extremity and age; issue alignment entered as a dummy for the 75th vs. 25th percentile (issue2575; percentiles defined within each partisan-strength category and survey year, other cases missing); predicted values by partisan strength x issue2575 (margins), no interaction term; t tests of the 25th vs 75th percentile difference within each partisan-strength category (footnote 10); holds only if not significant in every category</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel b; Footnote 10; pp. 743; 744</td></tr>
@@ -144,10 +237,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-8-1">Bougher_2017-8-1</h3>
+<h3 id="Bougher_2017-8-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-8-1</span></h3>
 <p>Partisan strength is negatively associated with partisans' out-party thermometer ratings (more out-party dislike).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: issue alignment, ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; DV out-party thermometer; IV partisan strength (3-point: leaner, weak, strong)</td></tr>
 <tr><th>Source</th><td>Table 1 Outgroup affect; pp. 743; 747</td></tr>
@@ -155,10 +247,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-9-1">Bougher_2017-9-1</h3>
+<h3 id="Bougher_2017-9-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-9-1</span></h3>
 <p>Partisan strength is positively associated with partisans' in-party thermometer ratings.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: issue alignment, ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; DV in-party thermometer; IV partisan strength (3-point)</td></tr>
 <tr><th>Source</th><td>Table 1 Ingroup affect; p. 743</td></tr>
@@ -166,10 +257,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-10-1">Bougher_2017-10-1</h3>
+<h3 id="Bougher_2017-10-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-10-1</span></h3>
 <p>Issue alignment is positively associated with affective polarization (absolute difference between the two party thermometers).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; DV affective polarization (|Rep - Dem thermometer|); issue alignment = sum over six issues (defense spending, aid to blacks, jobs/standard of living, health insurance, abortion, services/spending) of +1 aligned with own party, -1 aligned with other party, 0 neutral</td></tr>
 <tr><th>Source</th><td>Table 1 Affective polarization; p. 743</td></tr>
@@ -177,10 +267,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-11-1">Bougher_2017-11-1</h3>
+<h3 id="Bougher_2017-11-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-11-1</span></h3>
 <p>Partisan strength is positively associated with affective polarization (absolute difference between the two party thermometers).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: issue alignment, ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; DV affective polarization; IV partisan strength (3-point)</td></tr>
 <tr><th>Source</th><td>Table 1 Affective polarization; p. 743</td></tr>
@@ -188,10 +277,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-12-1">Bougher_2017-12-1</h3>
+<h3 id="Bougher_2017-12-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-12-1</span></h3>
 <p>Partisan strength does not mediate the association between issue alignment and out-party affect: the issue alignment coefficient changes little when partisan strength is dropped from the out-party model.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>descriptive: comparison, without a formal test, of the issue alignment coefficient in the full out-party multilevel model (Table 1 specification) and in the same model excluding partisan strength</td></tr>
 <tr><th>Source</th><td>Table 7 Excluding strength of PID; Table 7 Including strength of PID; pp. 731; 743; 744</td></tr>
@@ -199,10 +287,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-13-1">Bougher_2017-13-1</h3>
+<h3 id="Bougher_2017-13-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-13-1</span></h3>
 <p>Issue alignment does not mediate the association between partisan strength and out-party affect: the partisan strength coefficient changes little when issue alignment is dropped from the out-party model.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>descriptive: comparison, without a formal test, of the partisan strength coefficient in the full out-party multilevel model and in the same model excluding issue alignment</td></tr>
 <tr><th>Source</th><td>Table 7 Excluding issue alignment; Table 7 Including strength of PID; p. 743</td></tr>
@@ -210,10 +297,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-14-1">Bougher_2017-14-1</h3>
+<h3 id="Bougher_2017-14-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-14-1</span></h3>
 <p>Partisan strength does not moderate the association between issue alignment and out-party affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; DV out-party thermometer; issue alignment x partisan strength interaction (pidissue)</td></tr>
 <tr><th>Source</th><td>Table 7 Interaction term; pp. 731; 743; 744</td></tr>
@@ -221,10 +307,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-14-2">Bougher_2017-14-2</h3>
+<h3 id="Bougher_2017-14-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-14-2</span></h3>
 <p>Partisan strength does not moderate the association between issue alignment and out-party affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>descriptive: comparison, without a formal test, of the issue alignment coefficient across separate multilevel out-party models for independent leaners, weak partisans and strong partisans (Table 1 specification without partisan strength)</td></tr>
 <tr><th>Source</th><td>Table 2; pp. 731; 743; 744</td></tr>
@@ -232,10 +317,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-15-1">Bougher_2017-15-1</h3>
+<h3 id="Bougher_2017-15-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-15-1</span></h3>
 <p>Issue alignment is negatively associated with out-party affect within each category of partisan strength (independent leaners, weak partisans, strong partisans), including leaners who do not identify with a party.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; DV out-party thermometer; separate models for independent leaners, weak partisans and strong partisans; holds only if negative and significant in all three</td></tr>
 <tr><th>Source</th><td>Table 2; pp. 743; 744</td></tr>
@@ -243,10 +327,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-15-2">Bougher_2017-15-2</h3>
+<h3 id="Bougher_2017-15-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-15-2</span></h3>
 <p>Issue alignment is negatively associated with out-party affect within each category of partisan strength (independent leaners, weak partisans, strong partisans), including leaners who do not identify with a party.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel model (xtmixed, year random intercepts, year dummies, pweight) of the raw out-party thermometer with categorical partisan strength, ideological strength, interest, knowledge, education, male, white, Republican, continuous attitude extremity and age; issue alignment entered as a dummy for the 75th vs. 25th percentile (issue2575; percentiles defined within each partisan-strength category and survey year, other cases missing); predicted values by partisan strength x issue2575 (margins), no interaction term; claim tested by the 75th vs 25th percentile difference in each partisan-strength category</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel a; pp. 743; 744</td></tr>
@@ -254,10 +337,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-16-1">Bougher_2017-16-1</h3>
+<h3 id="Bougher_2017-16-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-16-1</span></h3>
 <p>Independent leaners and weak partisans do not differ in out-party affect, holding issue alignment constant.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>descriptive: comparison, without a formal test, of predicted out-party thermometer ratings for independent leaners vs weak partisans at the same issue-alignment percentile, from the Figure 3a model (multilevel model (xtmixed, year random intercepts, year dummies, pweight) of the raw party thermometer with categorical partisan strength, ideological strength, interest, knowledge, education, male, white, Republican, continuous attitude extremity and age; issue alignment entered as a dummy for the 75th vs. 25th percentile (issue2575; percentiles defined within each partisan-strength category and survey year, other cases missing); predicted values by partisan strength x issue2575 (margins), no interaction term)</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel a; p. 744</td></tr>
@@ -265,10 +347,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-17-1">Bougher_2017-17-1</h3>
+<h3 id="Bougher_2017-17-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-17-1</span></h3>
 <p>The negative association between issue alignment and out-party affect is stronger among respondents aware of the parties' relative ideological positions than among unaware respondents.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: partisan strength, ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; adds awareness dummy (Republican Party placed to the right of the Democratic Party on the liberal-conservative scale), issue alignment x awareness and partisan strength x awareness; DV out-party thermometer; issue alignment x awareness coefficient</td></tr>
 <tr><th>Source</th><td>Table 3 Outgroup affect; pp. 745; 746</td></tr>
@@ -276,10 +357,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-18-1">Bougher_2017-18-1</h3>
+<h3 id="Bougher_2017-18-1" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Bougher_2017-18-1</span></h3>
 <p>Among respondents unaware of the parties' relative ideological positions, issue alignment is not associated with out-party affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>p&lt;.10 only</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: partisan strength, ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; adds awareness dummy (Republican Party placed to the right of the Democratic Party on the liberal-conservative scale), issue alignment x awareness and partisan strength x awareness; DV out-party thermometer; issue alignment main effect (slope when awareness = 0)</td></tr>
 <tr><th>Source</th><td>Table 3 Outgroup affect; pp. 745; 746</td></tr>
@@ -287,10 +367,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-19-1">Bougher_2017-19-1</h3>
+<h3 id="Bougher_2017-19-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-19-1</span></h3>
 <p>Awareness of the parties' relative ideological positions does not moderate the association between partisan strength and partisan affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: partisan strength, ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; adds awareness dummy (Republican Party placed to the right of the Democratic Party on the liberal-conservative scale), issue alignment x awareness and partisan strength x awareness; DV out-party thermometer; partisan strength x awareness coefficient</td></tr>
 <tr><th>Source</th><td>Table 3 Outgroup affect; pp. 745; 746</td></tr>
@@ -298,10 +377,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-19-2">Bougher_2017-19-2</h3>
+<h3 id="Bougher_2017-19-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-19-2</span></h3>
 <p>Awareness of the parties' relative ideological positions does not moderate the association between partisan strength and partisan affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: partisan strength, ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; adds awareness dummy (Republican Party placed to the right of the Democratic Party on the liberal-conservative scale), issue alignment x awareness and partisan strength x awareness; DV in-party thermometer; partisan strength x awareness coefficient</td></tr>
 <tr><th>Source</th><td>Table 3 Ingroup affect; pp. 745; 746</td></tr>
@@ -309,10 +387,9 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-19-3">Bougher_2017-19-3</h3>
+<h3 id="Bougher_2017-19-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-19-3</span></h3>
 <p>Awareness of the parties' relative ideological positions does not moderate the association between partisan strength and partisan affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: multilevel linear model (Stata xtmixed, ML) with year random intercepts, ANES weights (pweight), all variables rescaled 0-1, partisans and independent leaners only, face-to-face respondents; controls: partisan strength, ideological strength, attitude extremity (sum of six issue extremity scores), political interest, political knowledge, college graduate, age, male, white, Republican dummy; adds awareness dummy (Republican Party placed to the right of the Democratic Party on the liberal-conservative scale), issue alignment x awareness and partisan strength x awareness; DV affective polarization; partisan strength x awareness coefficient</td></tr>
 <tr><th>Source</th><td>Table 3 Affective polarization; pp. 745; 746</td></tr>
@@ -320,41 +397,37 @@
 <tr><th>Extension waves</th><td>2016; 2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-20-1">Bougher_2017-20-1</h3>
+<h3 id="Bougher_2017-20-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Bougher_2017-20-1</span></h3>
 <p>Issue alignment is positively associated with perceived distance between oneself and the out-party on issues.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>descriptive: weighted kernel-weighted local polynomial smoothing (lpolyci) of perceived self-to-out-party distance on issue alignment, 95% CI; perceived self-to-party distance = sum of squared differences between own and party placements on five 7-point issue scales (defense, aid to blacks, jobs, health insurance, services/spending), rescaled 0-1</td></tr>
 <tr><th>Source</th><td>Figure 4; pp. 746; 747</td></tr>
 <tr><th>Paper waves</th><td>1988</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-21-1">Bougher_2017-21-1</h3>
+<h3 id="Bougher_2017-21-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Bougher_2017-21-1</span></h3>
 <p>Issue alignment is more strongly associated with perceived distance from the out-party than with perceived distance from the in-party.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>descriptive: comparison, without a formal test, of the bivariate correlations of issue alignment with perceived self-to-out-party distance and with perceived self-to-in-party distance (magnitudes), shown in Fig. 4; perceived self-to-party distance = sum of squared differences between own and party placements on five 7-point issue scales (defense, aid to blacks, jobs, health insurance, services/spending), rescaled 0-1</td></tr>
 <tr><th>Source</th><td>p. 747; Figure 4; p. 747</td></tr>
 <tr><th>Paper waves</th><td>1988</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-22-1">Bougher_2017-22-1</h3>
+<h3 id="Bougher_2017-22-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Bougher_2017-22-1</span></h3>
 <p>Issue alignment is more strongly correlated with perceived distance from the out-party than partisan strength is.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>descriptive: comparison, without a formal test, of the bivariate correlation of perceived self-to-out-party distance with issue alignment and with partisan strength; perceived self-to-party distance = sum of squared differences between own and party placements on five 7-point issue scales (defense, aid to blacks, jobs, health insurance, services/spending), rescaled 0-1</td></tr>
 <tr><th>Source</th><td>p. 747; p. 747</td></tr>
 <tr><th>Paper waves</th><td>1988</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-23-1">Bougher_2017-23-1</h3>
+<h3 id="Bougher_2017-23-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-23-1</span></h3>
 <p>Within individuals, an increase in issue alignment is associated with a decrease in out-party affect (more out-party dislike).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>formal: first-difference OLS without constant (Stata reg D.(...), nocons), ANES weights (aweight), SEs clustered by case ID; change in out-party thermometer on changes in partisan strength, ideological strength, issue alignment (six issues), attitude extremity, political interest and political knowledge; three-wave panelists (1992, 1994, 1996), variables rescaled 0-1</td></tr>
 <tr><th>Source</th><td>Table 4 1992-1994-1996 panel Outgroup affect; pp. 731; 748</td></tr>
@@ -362,21 +435,19 @@
 <tr><th>Extension waves</th><td>2016_p-2024_p</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-23-2">Bougher_2017-23-2</h3>
+<h3 id="Bougher_2017-23-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Bougher_2017-23-2</span></h3>
 <p>Within individuals, an increase in issue alignment is associated with a decrease in out-party affect (more out-party dislike).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>formal: first-difference OLS without constant, ANES weights (aweight), SEs clustered by case ID; change in out-party affect (7-point like/dislike rating of the party, 0-1) on changes in partisan strength, ideological strength, issue alignment (eight favor/oppose issues), attitude extremity and political interest (no knowledge control); waves 1 and 10</td></tr>
 <tr><th>Source</th><td>Table 4 2008-2009 panel Outgroup affect; pp. 731; 748</td></tr>
 <tr><th>Paper waves</th><td>2008_p-2009_p</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-24-1">Bougher_2017-24-1</h3>
+<h3 id="Bougher_2017-24-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Bougher_2017-24-1</span></h3>
 <p>Within individuals, an increase in partisan strength is associated with an increase in in-party affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>formal: first-difference OLS without constant (Stata reg D.(...), nocons), ANES weights (aweight), SEs clustered by case ID; change in in-party thermometer on changes in partisan strength, ideological strength, issue alignment (six issues), attitude extremity, political interest and political knowledge; three-wave panelists (1992, 1994, 1996), variables rescaled 0-1</td></tr>
 <tr><th>Source</th><td>Table 4 1992-1994-1996 panel Ingroup affect; pp. 731; 748</td></tr>
@@ -384,21 +455,19 @@
 <tr><th>Extension waves</th><td>2016_p-2024_p</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-24-2">Bougher_2017-24-2</h3>
+<h3 id="Bougher_2017-24-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Bougher_2017-24-2</span></h3>
 <p>Within individuals, an increase in partisan strength is associated with an increase in in-party affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>formal: first-difference OLS without constant, ANES weights (aweight), SEs clustered by case ID; change in in-party affect (7-point like/dislike rating of the party, 0-1) on changes in partisan strength, ideological strength, issue alignment (eight favor/oppose issues), attitude extremity and political interest (no knowledge control); waves 1 and 10</td></tr>
 <tr><th>Source</th><td>Table 4 2008-2009 panel Ingroup affect; pp. 731; 748</td></tr>
 <tr><th>Paper waves</th><td>2008_p-2009_p</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Bougher_2017-25-1">Bougher_2017-25-1</h3>
+<h3 id="Bougher_2017-25-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Bougher_2017-25-1</span></h3>
 <p>Within individuals, change in partisan strength is not associated with change in out-party affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>formal: first-difference OLS without constant (Stata reg D.(...), nocons), ANES weights (aweight), SEs clustered by case ID; change in out-party thermometer on changes in partisan strength, ideological strength, issue alignment (six issues), attitude extremity, political interest and political knowledge; three-wave panelists (1992, 1994, 1996), variables rescaled 0-1</td></tr>
 <tr><th>Source</th><td>Table 4 1992-1994-1996 panel Outgroup affect; pp. 748; 749</td></tr>
@@ -406,18 +475,17 @@
 <tr><th>Extension waves</th><td>2016_p-2024_p</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Bougher_2017-25-2">Bougher_2017-25-2</h3>
+<h3 id="Bougher_2017-25-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Bougher_2017-25-2</span></h3>
 <p>Within individuals, change in partisan strength is not associated with change in out-party affect.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>formal: first-difference OLS without constant, ANES weights (aweight), SEs clustered by case ID; change in out-party affect (7-point like/dislike rating of the party, 0-1) on changes in partisan strength, ideological strength, issue alignment (eight favor/oppose issues), attitude extremity and political interest (no knowledge control); waves 1 and 10</td></tr>
 <tr><th>Source</th><td>Table 4 2008-2009 panel Outgroup affect; pp. 748; 749</td></tr>
 <tr><th>Paper waves</th><td>2008_p-2009_p</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<hr>
-<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</main>
+<footer class="wrap">Built 08 December 2026 &middot; <a href="https://github.com/kmunger/durability">source</a></footer>
 </body>
 </html>
 

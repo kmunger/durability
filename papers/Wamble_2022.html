@@ -4,46 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wamble et al. (2022) | Durability of ANES findings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
-         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
-  body.wide { max-width: 1200px; }
-  a:link { color: #0000ee; } a:visited { color: #551a8b; }
-  h1 { font-size: 28px; margin-bottom: 4px; }
-  h2 { font-size: 20px; margin-top: 32px; }
-  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
-  hr { border: 0; border-top: 1px solid #000; }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
-  th { background: #c0c0c0; }
-  td.n, th.n { text-align: right; }
-  table.list { font-size: 15px; line-height: 1.3; }
-  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
-  .scroll { overflow-x: auto; }
-  img { max-width: 100%; height: auto; }
+  :root { --paper: #f1e8d0; --card: #f8f2e2; --ink: #1d1b17; --red: #b3261e; --rule: #cbb98c;
+          --faint: #6f6550; --grey: #9b9282; --mono: "IBM Plex Mono", "Courier New", monospace;
+          --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.5; }
+  a { color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  .narrow { max-width: 820px; }
+
+  /* masthead: the printed column numbers along the top of an 80-column card */
+  .strip { font-family: var(--mono); font-size: 10px; letter-spacing: 0.42em; color: var(--red);
+           white-space: nowrap; overflow: hidden; padding: 6px 0 4px; border-bottom: 1px solid var(--red); opacity: .8; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
+         padding: 14px 0; border-bottom: 3px double var(--ink); margin-bottom: 40px; }
+  .brand { font-family: var(--mono); font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+           text-decoration: none; font-size: 14px; }
+  .brand span { color: var(--red); }
+  .nav a { font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; font-size: 13px;
+           margin-left: 22px; text-decoration: none; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.here { border-bottom-color: var(--red); color: var(--ink); }
+
+  h1 { font-weight: 700; font-size: 64px; line-height: 1.0; letter-spacing: -.02em; margin: 0 0 18px; }
+  h1.page { font-size: 44px; }
+  h2 { font-family: var(--mono); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .14em;
+       margin: 64px 0 18px; padding-top: 10px; border-top: 1px solid var(--ink); }
+  h2 .no { color: var(--red); margin-right: 10px; }
+  h3 { font-size: 19px; margin: 36px 0 6px; }
+  .kicker { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--red); margin: 0 0 14px; }
+  .authors { font-style: italic; margin: 0 0 22px; }
+  .lede { font-size: 20px; max-width: 34em; }
+  .mono { font-family: var(--mono); }
   .small { font-size: 14px; }
-  .sub { font-size: 13px; color: #444; }
-  details { margin-top: 6px; font-size: 15px; }
-  summary { cursor: pointer; }
-  input, select { font-family: inherit; font-size: 16px; }
-  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+  .faint { color: var(--faint); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 56px; align-items: start; }
+  .wp-link { display: inline-block; margin-top: 18px; background: var(--ink); color: var(--card); text-decoration: none;
+             font-family: var(--mono); font-weight: 600; font-size: 21px; letter-spacing: .04em; text-transform: uppercase;
+             padding: 20px 28px; box-shadow: 7px 7px 0 var(--red); transition: transform .08s, box-shadow .08s; }
+  .wp-link:hover { color: var(--card); transform: translate(3px, 3px); box-shadow: 4px 4px 0 var(--red); }
+  .wp-link .arrow { color: var(--red); margin-left: 12px; }
+  .wp-note { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 16px; }
+  .thumb { display: block; transform: rotate(1.6deg); border: 1px solid var(--ink); background: #fffdf7;
+           box-shadow: 12px 12px 0 var(--ink); transition: transform .15s; text-decoration: none; }
+  .thumb:hover { transform: rotate(0deg); }
+  .thumb img { display: block; width: 100%; height: auto; }
+  /* placeholder first page until the PDF exists */
+  .ph { aspect-ratio: 8.5 / 11; padding: 34px 30px; position: relative; overflow: hidden; color: var(--ink); }
+  .ph .t { font-weight: 700; font-size: 17px; text-align: center; line-height: 1.2; margin-top: 18px; }
+  .ph .a { font-size: 9px; text-align: center; margin: 8px 0 18px; font-style: italic; }
+  .ph .ab { font-family: var(--mono); font-size: 8px; text-transform: uppercase; letter-spacing: .1em; text-align: center; margin-bottom: 6px; }
+  .ph i { display: block; height: 5px; background: #d8d0bd; margin: 0 6px 6px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 14px; }
+  .ph .st { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 3px solid var(--red); color: var(--red); font-family: var(--mono); font-weight: 600; font-size: 15px;
+            letter-spacing: .12em; padding: 6px 12px; background: rgba(255, 253, 247, .85); white-space: nowrap; }
+
+  /* big numbers */
+  .figs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-top: 64px; }
+  .figs div { padding: 18px 18px 16px; border-left: 1px solid var(--rule); }
+  .figs div:first-child { border-left: 0; padding-left: 0; }
+  .figs b { display: block; font-size: 54px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+  .figs b.red { color: var(--red); }
+  .figs span { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); }
+
+  /* the register as a punch card: one mark per claim */
+  .key { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 16px; }
+  .key span { margin-right: 18px; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--rule); padding: 18px 20px 14px;
+          clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px); }
+  .row { display: grid; grid-template-columns: 240px 1fr; gap: 14px; align-items: start; padding: 2px 0; }
+  .row:hover { background: #efe5c9; }
+  .row .lab { font-family: var(--mono); font-size: 11.5px; text-align: right; white-space: nowrap; overflow: hidden;
+              text-overflow: ellipsis; text-decoration: none; line-height: 16px; }
+  .holes { display: flex; flex-wrap: wrap; gap: 3px; padding-top: 2px; }
+  .h { display: block; width: 8px; height: 12px; }
+  .h.yes { background: var(--ink); } .h.p10 { background: var(--grey); } .h.no { background: var(--red); }
+  .h.na { border: 1px solid var(--rule); }
+  .h:hover { outline: 2px solid var(--red); outline-offset: 1px; }
+  .caption { font-size: 14px; color: var(--faint); margin-top: 12px; }
+
+  /* tables */
+  table { border-collapse: collapse; width: 100%; }
+  th { font-family: var(--mono); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+       text-align: left; vertical-align: bottom; padding: 8px 10px; border-bottom: 2px solid var(--ink); }
+  td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  td.n, th.n { text-align: right; font-family: var(--mono); font-size: 15px; }
+  tr.total td { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 600; }
+  table.list { font-size: 15px; line-height: 1.35; }
+  table.list tbody tr:hover { background: var(--card); }
+  table.kv th { width: 12em; vertical-align: top; border-bottom: 1px solid var(--rule); color: var(--faint); font-weight: 400; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 4px; }
+  .wave { font-family: var(--mono); font-size: 12px; margin-right: 6px; }
+
+  /* results as rubber stamps */
+  .stamp { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase;
+           letter-spacing: .06em; padding: 1px 6px; border: 1.5px solid currentColor; white-space: nowrap; line-height: 1.5; }
+  .stamp.yes { color: var(--ink); } .stamp.p10 { color: var(--faint); } .stamp.no { color: var(--red); }
+  .stamp.na { color: var(--grey); border-style: dashed; }
+  .claim-head { display: flex; gap: 14px; align-items: baseline; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 18px; font-family: var(--mono); font-size: 13px; }
+  input, select { font-family: var(--mono); font-size: 14px; background: var(--card); color: var(--ink);
+                  border: 1.5px solid var(--ink); border-radius: 0; padding: 7px 10px; }
+  input:focus, select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+
+  footer.wrap { margin-top: 80px; padding: 16px 0 40px; border-top: 3px double var(--ink); font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  footer a { color: var(--faint); }
+
+  @media (max-width: 820px) {
+    h1 { font-size: 42px; }
+    .hero { grid-template-columns: 1fr; }
+    .thumb { max-width: 280px; }
+    .figs { grid-template-columns: repeat(2, 1fr); }
+    .figs div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .row { grid-template-columns: 120px 1fr; }
+    .nav a { margin: 0 16px 0 0; }
+  }
 </style>
 </head>
 <body>
-<p>[ <a href="../papers.html">all papers</a> ]</p>
-<h1>Wamble et al. (2022)</h1>
-<p>Wamble, Julian J.; Laird, Chryl N.; McConnaughy, Corrine M.; White, Ismail K.. 2022. &ldquo;We Are One: The Social Maintenance of Black Democratic Party Loyalty.&rdquo; <i>The Journal of Politics</i>. <a href="https://doi.org/10.1086/716300">doi:10.1086/716300</a></p>
-<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<div class="strip">1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0</div>
+<div class="wrap"><div class="bar"><a class="brand" href="../index.html">Durability <span>/</span> ANES</a><nav class="nav"><a href="../claims.html">Claims</a><a href="../papers.html">Papers</a><a href="../paper/durability.pdf">Working paper</a></nav></div></div>
+<main class="wrap narrow">
+<p class="kicker"><a href="../papers.html">Papers</a> / The Journal of Politics</p><h1 class="page">Wamble et al. (2022)</h1>
+<p class="lede">&ldquo;We Are One: The Social Maintenance of Black Democratic Party Loyalty.&rdquo;</p><p class="authors">Wamble, Julian J.; Laird, Chryl N.; McConnaughy, Corrine M.; White, Ismail K.. 2022. <i>The Journal of Politics</i>. <a href="https://doi.org/10.1086/716300">doi:10.1086/716300</a></p>
 <table class="kv">
 <tr><th>Conceptually extendable</th><td>yes</td></tr>
 <tr><th>Technically extendable</th><td>yes</td></tr>
 </table>
 <h2>Claims (37)</h2>
-<h3 id="Wamble_2022-1-1">Wamble_2022-1-1</h3>
+<h3 id="Wamble_2022-1-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-1-1</span></h3>
 <p>Among white and Hispanic respondents, a more conservative liberal-conservative self-placement is associated with a lower probability of identifying as a Democrat.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>temporal stability</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners (demind) on respondent race (white/Black/Hispanic) x 7-point liberal-conservative self-placement, controls age, female, South (2012 only), married; unweighted (no weights in the authors' code); predicted probabilities by race across ideology; estimated separately in 2012 and 2016; ideology slope for white and for Hispanic respondents (claim holds only if it holds in both groups)</td></tr>
 <tr><th>Source</th><td>Figure 1 Panel A; Figure 1 Panel B; p. 682</td></tr>
@@ -51,11 +152,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-2-1">Wamble_2022-2-1</h3>
+<h3 id="Wamble_2022-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-2-1</span></h3>
 <p>The association between conservative ideology and Democratic identification is weaker among Black respondents than among white and Hispanic respondents.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>temporal stability</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners (demind) on respondent race (white/Black/Hispanic) x 7-point liberal-conservative self-placement, controls age, female, South (2012 only), married; unweighted (no weights in the authors' code); predicted probabilities by race across ideology; estimated separately in 2012 and 2016; race x ideology interaction terms (Black vs white, Black vs Hispanic)</td></tr>
 <tr><th>Source</th><td>Figure 1 Panel A; Figure 1 Panel B; p. 682</td></tr>
@@ -63,11 +163,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-3-1">Wamble_2022-3-1</h3>
+<h3 id="Wamble_2022-3-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-3-1</span></h3>
 <p>A majority of self-identified Black conservatives identify as Democrats (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>temporal stability</td></tr>
 <tr><th>Test</th><td>descriptive: share identifying as Democrat incl. leaners among Black respondents who place themselves as conservative on the 7-point scale; 2012 and 2016 FTF samples (source of the figure not stated)</td></tr>
 <tr><th>Source</th><td>p. 683; Footnote 1; p. 683</td></tr>
@@ -75,11 +174,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-4-1">Wamble_2022-4-1</h3>
+<h3 id="Wamble_2022-4-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-4-1</span></h3>
 <p>Among Black respondents, linked fate is not related to identifying as a Democrat.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>temporal stability</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on linked fate (4 categories scaled 0-1), Black respondents; 2012 (code): ideology as only control; 2016 (code): age, ideology, female, education, FTF only (V160501==1); unweighted (no weights in the authors' code); linked fate coefficient / predicted probabilities across linked fate; estimated separately in 2012 and 2016</td></tr>
 <tr><th>Source</th><td>Figure 2 Panel C; Figure 2 Panel D; pp. 684; 695</td></tr>
@@ -87,11 +185,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-5-1">Wamble_2022-5-1</h3>
+<h3 id="Wamble_2022-5-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-5-1</span></h3>
 <p>Among Black respondents with the lowest level of linked fate, the predicted probability of identifying as a Democrat does not fall below .80.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>temporal stability</td></tr>
 <tr><th>Test</th><td>descriptive: predicted probability of Democratic identification incl. leaners at the lowest linked fate value from the Figure 2 logit (2012 (code): ideology as only control; 2016 (code): age, ideology, female, education, FTF only (V160501==1); unweighted (no weights in the authors' code)), compared with .80</td></tr>
 <tr><th>Source</th><td>Figure 2 Panel C; Figure 2 Panel D; p. 684</td></tr>
@@ -99,10 +196,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-6-1">Wamble_2022-6-1</h3>
+<h3 id="Wamble_2022-6-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-6-1</span></h3>
 <p>Black respondents are more likely to identify as Democrats (including leaners) when interviewed by a Black interviewer than when interviewed by a nonblack interviewer.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: difference in shares (two-sample t-test) of Democrats incl. leaners (VCF0303) between Black and nonblack interviewers; non-Hispanic Black respondents; face-to-face pre-election interviews; ANES cumulative file with interviewer race merged from the year files; unweighted (no weights in the authors' code)</td></tr>
 <tr><th>Source</th><td>Table 1 (ANES, Democrats row); Table 2 (Unadjusted row); pp. 682; 683; 688; 689; 692; 696</td></tr>
@@ -110,10 +206,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-6-2">Wamble_2022-6-2</h3>
+<h3 id="Wamble_2022-6-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-6-2</span></h3>
 <p>Black respondents are more likely to identify as Democrats (including leaners) when interviewed by a Black interviewer than when interviewed by a nonblack interviewer.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: authors' 'propensity score matching (via logistic regression)': psmatch2 with Democratic identification as first argument, i.e. a logit of Democratic identification on Black interviewer + age, female, South, married, interviewer gender, year fixed effects (common support); mean fitted probability by interviewer race, difference tested by t-test on the fitted values; non-Hispanic Black respondents, FTF pre-election; unweighted (no weights in the authors' code)</td></tr>
 <tr><th>Source</th><td>Table 2 (Adjusted row); pp. 682; 683; 688; 689; 692; 696</td></tr>
@@ -121,11 +216,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-6-3">Wamble_2022-6-3</h3>
+<h3 id="Wamble_2022-6-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-6-3</span></h3>
 <p>Black respondents are more likely to identify as Democrats (including leaners) when interviewed by a Black interviewer than when interviewed by a nonblack interviewer.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: difference in shares (t-test) of Democrats incl. leaners, Black vs nonblack interviewer; all self-identified Black respondents (2012 Time Series race, incl. Hispanic Black); 2012 FTF pre-election interviews; unweighted (no weights in the authors' code)</td></tr>
 <tr><th>Source</th><td>Table 4 (B - C column, Democrats); pp. 682; 683; 688; 689; 692; 696</td></tr>
@@ -133,10 +227,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-7-1">Wamble_2022-7-1</h3>
+<h3 id="Wamble_2022-7-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-7-1</span></h3>
 <p>Among white respondents, Democratic identification (including leaners) does not differ between those interviewed by a Black interviewer and those interviewed by a nonblack interviewer.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: difference in shares (two-sample t-test) of Democrats incl. leaners between Black and nonblack interviewers; white respondents; FTF pre-election; ANES cumulative file; unweighted (no weights in the authors' code)</td></tr>
 <tr><th>Source</th><td>Table 1 (ANES, Democrats row, white respondents); p. 688</td></tr>
@@ -144,10 +237,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-8-1">Wamble_2022-8-1</h3>
+<h3 id="Wamble_2022-8-1" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Wamble_2022-8-1</span></h3>
 <p>The increase in Democratic identification (including leaners) associated with a Black interviewer is larger among Black respondents than among white respondents.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>p&lt;.10 only</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: difference-in-differences: linear probability model of Democratic identification incl. leaners on Black interviewer x Black respondent (vs white) (Stata diff / reg); FTF pre-election; ANES cumulative file; unweighted (no weights in the authors' code); interaction coefficient</td></tr>
 <tr><th>Source</th><td>Table 1 (ANES, DID column, Democrats row); Table 2 (Unadjusted DID); pp. 689; 696</td></tr>
@@ -155,10 +247,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-8-2">Wamble_2022-8-2</h3>
+<h3 id="Wamble_2022-8-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-8-2</span></h3>
 <p>The increase in Democratic identification (including leaners) associated with a Black interviewer is larger among Black respondents than among white respondents.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on Black interviewer x Black respondent (vs white) + age, female, South, married, interviewer gender, year fixed effects (psmatch2, common support); FTF pre-election; ANES cumulative file; unweighted (no weights in the authors' code); authors' inference: OLS of the fitted probabilities on the interaction (diff on _pscore), i.e. inference on fitted values; authors' coding kept</td></tr>
 <tr><th>Source</th><td>Table 2 (Adjusted DID); pp. 689; 696</td></tr>
@@ -166,10 +257,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-8-3">Wamble_2022-8-3</h3>
+<h3 id="Wamble_2022-8-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-8-3</span></h3>
 <p>The increase in Democratic identification (including leaners) associated with a Black interviewer is larger among Black respondents than among white respondents.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on Black interviewer x Black respondent (vs white) + age, female, South, married, interviewer gender, year fixed effects (psmatch2, common support); FTF pre-election; ANES cumulative file; unweighted (no weights in the authors' code); corrected inference: DID in average predicted probabilities with model-based (delta-method) standard errors; authors' coding corrected</td></tr>
 <tr><th>Source</th><td>Table 2 (Adjusted DID); pp. 689; 696</td></tr>
@@ -177,11 +267,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-9-1">Wamble_2022-9-1</h3>
+<h3 id="Wamble_2022-9-1" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Wamble_2022-9-1</span></h3>
 <p>Black respondents interviewed by a Black interviewer identify as Democrats (including leaners) more often than Black respondents who complete the survey online without an interviewer.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>p&lt;.10 only</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;p&lt;.10 only</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp p10">p&lt;.10</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: difference in shares (t-test) of Democrats incl. leaners; all self-identified Black respondents (2012 Time Series race, incl. Hispanic Black); 2012 FTF pre-election interviews and web (self-administered) interviews; unweighted (no weights in the authors' code); Black interviewer vs online</td></tr>
 <tr><th>Source</th><td>Table 4 (C - A column, Democrats); pp. 691; 696</td></tr>
@@ -189,11 +278,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-10-1">Wamble_2022-10-1</h3>
+<h3 id="Wamble_2022-10-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-10-1</span></h3>
 <p>Black respondents interviewed by a nonblack interviewer do not differ in Democratic identification (including leaners) from Black respondents who complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: difference in shares (t-test) of Democrats incl. leaners; all self-identified Black respondents (2012 Time Series race, incl. Hispanic Black); 2012 FTF pre-election interviews and web (self-administered) interviews; unweighted (no weights in the authors' code); nonblack interviewer vs online</td></tr>
 <tr><th>Source</th><td>Table 4 (B - A column, Democrats); pp. 691; 696</td></tr>
@@ -201,11 +289,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-11-1">Wamble_2022-11-1</h3>
+<h3 id="Wamble_2022-11-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-11-1</span></h3>
 <p>Black respondents interviewed by a nonblack interviewer express less support for racial policies that benefit Black Americans than Black respondents who complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: differences in shares (t-tests) on three items: support for affirmative action in university admissions, support for affirmative action/preferential hiring at work, agreement that government should help Black Americans (aid to Blacks 1-3 on the 7-point scale); all self-identified Black respondents; 2012 FTF pre-election and web; unweighted (no weights in the authors' code); summary claim, holds if the difference holds for most (2 of 3) items; nonblack interviewer vs online; government-help item with the authors' coding (scale point 1 set to missing)</td></tr>
 <tr><th>Source</th><td>Table 5; p. 693</td></tr>
@@ -213,11 +300,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-11-2">Wamble_2022-11-2</h3>
+<h3 id="Wamble_2022-11-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-11-2</span></h3>
 <p>Black respondents interviewed by a nonblack interviewer express less support for racial policies that benefit Black Americans than Black respondents who complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: differences in shares (t-tests) on three items: support for affirmative action in university admissions, support for affirmative action/preferential hiring at work, agreement that government should help Black Americans (aid to Blacks 1-3 on the 7-point scale); all self-identified Black respondents; 2012 FTF pre-election and web; unweighted (no weights in the authors' code); summary claim, holds if the difference holds for most (2 of 3) items; nonblack interviewer vs online; government-help item with corrected coding (scale point 1 counted as agreement)</td></tr>
 <tr><th>Source</th><td>Table 5; p. 693</td></tr>
@@ -225,11 +311,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-12-1">Wamble_2022-12-1</h3>
+<h3 id="Wamble_2022-12-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-12-1</span></h3>
 <p>Black respondents interviewed by a nonblack interviewer express less support for racial policies that benefit Black Americans than Black respondents interviewed by a Black interviewer.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: differences in shares (t-tests) on three items: support for affirmative action in university admissions, support for affirmative action/preferential hiring at work, agreement that government should help Black Americans (aid to Blacks 1-3 on the 7-point scale); all self-identified Black respondents; 2012 FTF pre-election and web; unweighted (no weights in the authors' code); summary claim, holds if the difference holds for most (2 of 3) items; nonblack vs Black interviewer; government-help item with the authors' coding (scale point 1 set to missing)</td></tr>
 <tr><th>Source</th><td>Table 5; p. 693</td></tr>
@@ -237,11 +322,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-12-2">Wamble_2022-12-2</h3>
+<h3 id="Wamble_2022-12-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-12-2</span></h3>
 <p>Black respondents interviewed by a nonblack interviewer express less support for racial policies that benefit Black Americans than Black respondents interviewed by a Black interviewer.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: differences in shares (t-tests) on three items: support for affirmative action in university admissions, support for affirmative action/preferential hiring at work, agreement that government should help Black Americans (aid to Blacks 1-3 on the 7-point scale); all self-identified Black respondents; 2012 FTF pre-election and web; unweighted (no weights in the authors' code); summary claim, holds if the difference holds for most (2 of 3) items; nonblack vs Black interviewer; government-help item with corrected coding (scale point 1 counted as agreement)</td></tr>
 <tr><th>Source</th><td>Table 5; p. 693</td></tr>
@@ -249,11 +333,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-13-1">Wamble_2022-13-1</h3>
+<h3 id="Wamble_2022-13-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-13-1</span></h3>
 <p>Black respondents interviewed by a Black interviewer do not differ in support for racial policies that benefit Black Americans from Black respondents who complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: differences in shares (t-tests) on three items: support for affirmative action in university admissions, support for affirmative action/preferential hiring at work, agreement that government should help Black Americans (aid to Blacks 1-3 on the 7-point scale); all self-identified Black respondents; 2012 FTF pre-election and web; unweighted (no weights in the authors' code); summary claim, holds if the difference holds for most (2 of 3) items; Black interviewer vs online; government-help item with the authors' coding (scale point 1 set to missing)</td></tr>
 <tr><th>Source</th><td>Table 5; p. 693</td></tr>
@@ -261,11 +344,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-13-2">Wamble_2022-13-2</h3>
+<h3 id="Wamble_2022-13-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-13-2</span></h3>
 <p>Black respondents interviewed by a Black interviewer do not differ in support for racial policies that benefit Black Americans from Black respondents who complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: differences in shares (t-tests) on three items: support for affirmative action in university admissions, support for affirmative action/preferential hiring at work, agreement that government should help Black Americans (aid to Blacks 1-3 on the 7-point scale); all self-identified Black respondents; 2012 FTF pre-election and web; unweighted (no weights in the authors' code); summary claim, holds if the difference holds for most (2 of 3) items; Black interviewer vs online; government-help item with corrected coding (scale point 1 counted as agreement)</td></tr>
 <tr><th>Source</th><td>Table 5; p. 693</td></tr>
@@ -273,10 +355,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-14-1">Wamble_2022-14-1</h3>
+<h3 id="Wamble_2022-14-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-14-1</span></h3>
 <p>Among Black respondents interviewed by a nonblack interviewer, more conservative positions are associated with a lower probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on Black interviewer x 7-point liberal-conservative self-placement (VCF0803), controls age, female, South, married, interviewer gender, year fixed effects; non-Hispanic Black respondents, ANES cumulative file (all observations FTF); unweighted (no weights in the authors' code); predicted probabilities across ideology; ideology slope for nonblack-interviewer respondents</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel A; pp. 693; 695</td></tr>
@@ -284,11 +365,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-14-2">Wamble_2022-14-2</h3>
+<h3 id="Wamble_2022-14-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-14-2</span></h3>
 <p>Among Black respondents interviewed by a nonblack interviewer, more conservative positions are associated with a lower probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x 7-point liberal-conservative self-placement (libcpre_self; leaners folded in, don't know set to moderate), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across ideology; slope for nonblack-interviewer respondents; conservatism operationalized as 7-point liberal-conservative self-placement</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel B; pp. 693; 695</td></tr>
@@ -296,11 +376,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-14-3">Wamble_2022-14-3</h3>
+<h3 id="Wamble_2022-14-3" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-14-3</span></h3>
 <p>Among Black respondents interviewed by a nonblack interviewer, more conservative positions are associated with a lower probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x economic/free-market conservatism index (mean of 2 items: government regulation of business; free market vs government, 0-1), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across the index; slope for nonblack-interviewer respondents; conservatism operationalized as economic/free-market conservatism index</td></tr>
 <tr><th>Source</th><td>Figure 4 Panel A; pp. 693; 695</td></tr>
@@ -308,11 +387,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-14-4">Wamble_2022-14-4</h3>
+<h3 id="Wamble_2022-14-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-14-4</span></h3>
 <p>Among Black respondents interviewed by a nonblack interviewer, more conservative positions are associated with a lower probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x moral traditionalism index (mean of 4 items: adjusting to changing morals, newer lifestyles, tolerance of different moral standards, traditional family ties, 0-1), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across the index; slope for nonblack-interviewer respondents; conservatism operationalized as moral traditionalism index</td></tr>
 <tr><th>Source</th><td>Figure 4 Panel B; pp. 693; 695</td></tr>
@@ -320,11 +398,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-15-1">Wamble_2022-15-1</h3>
+<h3 id="Wamble_2022-15-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-15-1</span></h3>
 <p>Among Black respondents who complete the survey online without an interviewer, more conservative positions are associated with a lower probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x 7-point liberal-conservative self-placement (libcpre_self; leaners folded in, don't know set to moderate), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across ideology; slope for online respondents; conservatism operationalized as 7-point liberal-conservative self-placement</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel B; pp. 693; 694; 695</td></tr>
@@ -332,11 +409,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-15-2">Wamble_2022-15-2</h3>
+<h3 id="Wamble_2022-15-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-15-2</span></h3>
 <p>Among Black respondents who complete the survey online without an interviewer, more conservative positions are associated with a lower probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x economic/free-market conservatism index (mean of 2 items: government regulation of business; free market vs government, 0-1), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across the index; slope for online respondents; conservatism operationalized as economic/free-market conservatism index</td></tr>
 <tr><th>Source</th><td>Figure 4 Panel A; pp. 693; 694; 695</td></tr>
@@ -344,11 +420,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-15-3">Wamble_2022-15-3</h3>
+<h3 id="Wamble_2022-15-3" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-15-3</span></h3>
 <p>Among Black respondents who complete the survey online without an interviewer, more conservative positions are associated with a lower probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x moral traditionalism index (mean of 4 items: adjusting to changing morals, newer lifestyles, tolerance of different moral standards, traditional family ties, 0-1), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across the index; slope for online respondents; conservatism operationalized as moral traditionalism index</td></tr>
 <tr><th>Source</th><td>Figure 4 Panel B; pp. 693; 694; 695</td></tr>
@@ -356,10 +431,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-16-1">Wamble_2022-16-1</h3>
+<h3 id="Wamble_2022-16-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-16-1</span></h3>
 <p>Among Black respondents interviewed by a Black interviewer, conservative positions are not associated with the probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on Black interviewer x 7-point liberal-conservative self-placement (VCF0803), controls age, female, South, married, interviewer gender, year fixed effects; non-Hispanic Black respondents, ANES cumulative file (all observations FTF); unweighted (no weights in the authors' code); predicted probabilities across ideology; ideology slope for Black-interviewer respondents</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel A; pp. 694; 695</td></tr>
@@ -367,11 +441,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-16-2">Wamble_2022-16-2</h3>
+<h3 id="Wamble_2022-16-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-16-2</span></h3>
 <p>Among Black respondents interviewed by a Black interviewer, conservative positions are not associated with the probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;p&lt;.10 only<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp p10">p&lt;.10</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x 7-point liberal-conservative self-placement (libcpre_self; leaners folded in, don't know set to moderate), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across ideology; slope for Black-interviewer respondents; conservatism operationalized as 7-point liberal-conservative self-placement</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel B; pp. 694; 695</td></tr>
@@ -379,11 +452,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-16-3">Wamble_2022-16-3</h3>
+<h3 id="Wamble_2022-16-3" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Wamble_2022-16-3</span></h3>
 <p>Among Black respondents interviewed by a Black interviewer, conservative positions are not associated with the probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>p&lt;.10 only</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;p&lt;.10 only</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp p10">p&lt;.10</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x economic/free-market conservatism index (mean of 2 items: government regulation of business; free market vs government, 0-1), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across the index; slope for Black-interviewer respondents; conservatism operationalized as economic/free-market conservatism index</td></tr>
 <tr><th>Source</th><td>Figure 4 Panel A; pp. 694; 695</td></tr>
@@ -391,11 +463,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-16-4">Wamble_2022-16-4</h3>
+<h3 id="Wamble_2022-16-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-16-4</span></h3>
 <p>Among Black respondents interviewed by a Black interviewer, conservative positions are not associated with the probability of identifying as a Democrat (including leaners).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x moral traditionalism index (mean of 4 items: adjusting to changing morals, newer lifestyles, tolerance of different moral standards, traditional family ties, 0-1), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across the index; slope for Black-interviewer respondents; conservatism operationalized as moral traditionalism index</td></tr>
 <tr><th>Source</th><td>Figure 4 Panel B; pp. 694; 695</td></tr>
@@ -403,10 +474,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-17-1">Wamble_2022-17-1</h3>
+<h3 id="Wamble_2022-17-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Wamble_2022-17-1</span></h3>
 <p>Among Black respondents interviewed by a Black interviewer, the predicted probability of identifying as a Democrat (including leaners) does not fall below .90 at any ideological position.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>descriptive: logit of Democratic identification incl. leaners on Black interviewer x 7-point liberal-conservative self-placement (VCF0803), controls age, female, South, married, interviewer gender, year fixed effects; non-Hispanic Black respondents, ANES cumulative file (all observations FTF); unweighted (no weights in the authors' code); predicted probabilities across ideology; predicted probability for Black-interviewer respondents at each ideology value compared with .90 (descriptive)</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel A; p. 694</td></tr>
@@ -414,11 +484,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-17-2">Wamble_2022-17-2</h3>
+<h3 id="Wamble_2022-17-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-17-2</span></h3>
 <p>Among Black respondents interviewed by a Black interviewer, the predicted probability of identifying as a Democrat (including leaners) does not fall below .90 at any ideological position.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>descriptive: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x 7-point liberal-conservative self-placement (libcpre_self; leaners folded in, don't know set to moderate), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across ideology; predicted probability for Black-interviewer respondents at each ideology value compared with .90 (descriptive); conservatism operationalized as 7-point liberal-conservative self-placement</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel B; p. 694</td></tr>
@@ -426,10 +495,9 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-18-1">Wamble_2022-18-1</h3>
+<h3 id="Wamble_2022-18-1" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Wamble_2022-18-1</span></h3>
 <p>The negative association between conservatism and Democratic identification (including leaners) among Black respondents is weaker when they are interviewed by a Black interviewer than when they are interviewed by a nonblack interviewer or complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>p&lt;.10 only</b></td></tr>
 <tr><th>Claim type</th><td>pooled</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on Black interviewer x 7-point liberal-conservative self-placement (VCF0803), controls age, female, South, married, interviewer gender, year fixed effects; non-Hispanic Black respondents, ANES cumulative file (all observations FTF); unweighted (no weights in the authors' code); predicted probabilities across ideology; Black interviewer x ideology interaction term (vs nonblack interviewer; no online group in the cumulative file)</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel A; pp. 682; 683; 694; 695</td></tr>
@@ -437,11 +505,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Wamble_2022-18-2">Wamble_2022-18-2</h3>
+<h3 id="Wamble_2022-18-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-18-2</span></h3>
 <p>The negative association between conservatism and Democratic identification (including leaners) among Black respondents is weaker when they are interviewed by a Black interviewer than when they are interviewed by a nonblack interviewer or complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x 7-point liberal-conservative self-placement (libcpre_self; leaners folded in, don't know set to moderate), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across ideology; interaction terms of the Black-interviewer condition with conservatism, against the nonblack-interviewer and online conditions (both must hold); conservatism operationalized as 7-point liberal-conservative self-placement</td></tr>
 <tr><th>Source</th><td>Figure 3 Panel B; pp. 682; 683; 694; 695</td></tr>
@@ -449,11 +516,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-18-3">Wamble_2022-18-3</h3>
+<h3 id="Wamble_2022-18-3" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-18-3</span></h3>
 <p>The negative association between conservatism and Democratic identification (including leaners) among Black respondents is weaker when they are interviewed by a Black interviewer than when they are interviewed by a nonblack interviewer or complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x economic/free-market conservatism index (mean of 2 items: government regulation of business; free market vs government, 0-1), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across the index; interaction terms of the Black-interviewer condition with conservatism, against the nonblack-interviewer and online conditions (both must hold); conservatism operationalized as economic/free-market conservatism index</td></tr>
 <tr><th>Source</th><td>Figure 4 Panel A; pp. 682; 683; 694; 695</td></tr>
@@ -461,11 +527,10 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Wamble_2022-18-4">Wamble_2022-18-4</h3>
+<h3 id="Wamble_2022-18-4" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Wamble_2022-18-4</span></h3>
 <p>The negative association between conservatism and Democratic identification (including leaners) among Black respondents is weaker when they are interviewed by a Black interviewer than when they are interviewed by a nonblack interviewer or complete the survey online.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;no<br>2024&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: logit of Democratic identification incl. leaners on interviewer condition (online / nonblack interviewer / Black interviewer) x moral traditionalism index (mean of 4 items: adjusting to changing morals, newer lifestyles, tolerance of different moral standards, traditional family ties, 0-1), controls age, female, South, married; all self-identified Black respondents, 2012 FTF pre-election and web; unweighted (no weights in the authors' code); predicted probabilities across the index; interaction terms of the Black-interviewer condition with conservatism, against the nonblack-interviewer and online conditions (both must hold); conservatism operationalized as moral traditionalism index</td></tr>
 <tr><th>Source</th><td>Figure 4 Panel B; pp. 682; 683; 694; 695</td></tr>
@@ -473,8 +538,8 @@
 <tr><th>Extension waves</th><td>2020; 2024</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<hr>
-<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</main>
+<footer class="wrap">Built 08 December 2026 &middot; <a href="https://github.com/kmunger/durability">source</a></footer>
 </body>
 </html>
 

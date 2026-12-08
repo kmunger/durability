@@ -4,46 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Macdonald (2020) | Durability of ANES findings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
-         font-size: 18px; line-height: 1.4; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
-  body.wide { max-width: 1200px; }
-  a:link { color: #0000ee; } a:visited { color: #551a8b; }
-  h1 { font-size: 28px; margin-bottom: 4px; }
-  h2 { font-size: 20px; margin-top: 32px; }
-  h3 { font-size: 18px; margin-top: 28px; margin-bottom: 4px; }
-  hr { border: 0; border-top: 1px solid #000; }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
-  th { background: #c0c0c0; }
-  td.n, th.n { text-align: right; }
-  table.list { font-size: 15px; line-height: 1.3; }
-  table.kv th { width: 11em; background: #e6e6e6; font-weight: normal; }
-  .scroll { overflow-x: auto; }
-  img { max-width: 100%; height: auto; }
+  :root { --paper: #f1e8d0; --card: #f8f2e2; --ink: #1d1b17; --red: #b3261e; --rule: #cbb98c;
+          --faint: #6f6550; --grey: #9b9282; --mono: "IBM Plex Mono", "Courier New", monospace;
+          --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.5; }
+  a { color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+  .narrow { max-width: 820px; }
+
+  /* masthead: the printed column numbers along the top of an 80-column card */
+  .strip { font-family: var(--mono); font-size: 10px; letter-spacing: 0.42em; color: var(--red);
+           white-space: nowrap; overflow: hidden; padding: 6px 0 4px; border-bottom: 1px solid var(--red); opacity: .8; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap;
+         padding: 14px 0; border-bottom: 3px double var(--ink); margin-bottom: 40px; }
+  .brand { font-family: var(--mono); font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+           text-decoration: none; font-size: 14px; }
+  .brand span { color: var(--red); }
+  .nav a { font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; font-size: 13px;
+           margin-left: 22px; text-decoration: none; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a.here { border-bottom-color: var(--red); color: var(--ink); }
+
+  h1 { font-weight: 700; font-size: 64px; line-height: 1.0; letter-spacing: -.02em; margin: 0 0 18px; }
+  h1.page { font-size: 44px; }
+  h2 { font-family: var(--mono); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .14em;
+       margin: 64px 0 18px; padding-top: 10px; border-top: 1px solid var(--ink); }
+  h2 .no { color: var(--red); margin-right: 10px; }
+  h3 { font-size: 19px; margin: 36px 0 6px; }
+  .kicker { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--red); margin: 0 0 14px; }
+  .authors { font-style: italic; margin: 0 0 22px; }
+  .lede { font-size: 20px; max-width: 34em; }
+  .mono { font-family: var(--mono); }
   .small { font-size: 14px; }
-  .sub { font-size: 13px; color: #444; }
-  details { margin-top: 6px; font-size: 15px; }
-  summary { cursor: pointer; }
-  input, select { font-family: inherit; font-size: 16px; }
-  @media (max-width: 600px) { th, td { padding: 3px 4px; font-size: 14px; } }
+  .faint { color: var(--faint); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 56px; align-items: start; }
+  .wp-link { display: inline-block; margin-top: 18px; background: var(--ink); color: var(--card); text-decoration: none;
+             font-family: var(--mono); font-weight: 600; font-size: 21px; letter-spacing: .04em; text-transform: uppercase;
+             padding: 20px 28px; box-shadow: 7px 7px 0 var(--red); transition: transform .08s, box-shadow .08s; }
+  .wp-link:hover { color: var(--card); transform: translate(3px, 3px); box-shadow: 4px 4px 0 var(--red); }
+  .wp-link .arrow { color: var(--red); margin-left: 12px; }
+  .wp-note { font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 16px; }
+  .thumb { display: block; transform: rotate(1.6deg); border: 1px solid var(--ink); background: #fffdf7;
+           box-shadow: 12px 12px 0 var(--ink); transition: transform .15s; text-decoration: none; }
+  .thumb:hover { transform: rotate(0deg); }
+  .thumb img { display: block; width: 100%; height: auto; }
+  /* placeholder first page until the PDF exists */
+  .ph { aspect-ratio: 8.5 / 11; padding: 34px 30px; position: relative; overflow: hidden; color: var(--ink); }
+  .ph .t { font-weight: 700; font-size: 17px; text-align: center; line-height: 1.2; margin-top: 18px; }
+  .ph .a { font-size: 9px; text-align: center; margin: 8px 0 18px; font-style: italic; }
+  .ph .ab { font-family: var(--mono); font-size: 8px; text-transform: uppercase; letter-spacing: .1em; text-align: center; margin-bottom: 6px; }
+  .ph i { display: block; height: 5px; background: #d8d0bd; margin: 0 6px 6px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 14px; }
+  .ph .st { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 3px solid var(--red); color: var(--red); font-family: var(--mono); font-weight: 600; font-size: 15px;
+            letter-spacing: .12em; padding: 6px 12px; background: rgba(255, 253, 247, .85); white-space: nowrap; }
+
+  /* big numbers */
+  .figs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-top: 64px; }
+  .figs div { padding: 18px 18px 16px; border-left: 1px solid var(--rule); }
+  .figs div:first-child { border-left: 0; padding-left: 0; }
+  .figs b { display: block; font-size: 54px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+  .figs b.red { color: var(--red); }
+  .figs span { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); }
+
+  /* the register as a punch card: one mark per claim */
+  .key { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 16px; }
+  .key span { margin-right: 18px; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--rule); padding: 18px 20px 14px;
+          clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px); }
+  .row { display: grid; grid-template-columns: 240px 1fr; gap: 14px; align-items: start; padding: 2px 0; }
+  .row:hover { background: #efe5c9; }
+  .row .lab { font-family: var(--mono); font-size: 11.5px; text-align: right; white-space: nowrap; overflow: hidden;
+              text-overflow: ellipsis; text-decoration: none; line-height: 16px; }
+  .holes { display: flex; flex-wrap: wrap; gap: 3px; padding-top: 2px; }
+  .h { display: block; width: 8px; height: 12px; }
+  .h.yes { background: var(--ink); } .h.p10 { background: var(--grey); } .h.no { background: var(--red); }
+  .h.na { border: 1px solid var(--rule); }
+  .h:hover { outline: 2px solid var(--red); outline-offset: 1px; }
+  .caption { font-size: 14px; color: var(--faint); margin-top: 12px; }
+
+  /* tables */
+  table { border-collapse: collapse; width: 100%; }
+  th { font-family: var(--mono); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+       text-align: left; vertical-align: bottom; padding: 8px 10px; border-bottom: 2px solid var(--ink); }
+  td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  td.n, th.n { text-align: right; font-family: var(--mono); font-size: 15px; }
+  tr.total td { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 600; }
+  table.list { font-size: 15px; line-height: 1.35; }
+  table.list tbody tr:hover { background: var(--card); }
+  table.kv th { width: 12em; vertical-align: top; border-bottom: 1px solid var(--rule); color: var(--faint); font-weight: 400; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 4px; }
+  .wave { font-family: var(--mono); font-size: 12px; margin-right: 6px; }
+
+  /* results as rubber stamps */
+  .stamp { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase;
+           letter-spacing: .06em; padding: 1px 6px; border: 1.5px solid currentColor; white-space: nowrap; line-height: 1.5; }
+  .stamp.yes { color: var(--ink); } .stamp.p10 { color: var(--faint); } .stamp.no { color: var(--red); }
+  .stamp.na { color: var(--grey); border-style: dashed; }
+  .claim-head { display: flex; gap: 14px; align-items: baseline; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 18px; font-family: var(--mono); font-size: 13px; }
+  input, select { font-family: var(--mono); font-size: 14px; background: var(--card); color: var(--ink);
+                  border: 1.5px solid var(--ink); border-radius: 0; padding: 7px 10px; }
+  input:focus, select:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+
+  footer.wrap { margin-top: 80px; padding: 16px 0 40px; border-top: 3px double var(--ink); font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  footer a { color: var(--faint); }
+
+  @media (max-width: 820px) {
+    h1 { font-size: 42px; }
+    .hero { grid-template-columns: 1fr; }
+    .thumb { max-width: 280px; }
+    .figs { grid-template-columns: repeat(2, 1fr); }
+    .figs div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .row { grid-template-columns: 120px 1fr; }
+    .nav a { margin: 0 16px 0 0; }
+  }
 </style>
 </head>
 <body>
-<p>[ <a href="../papers.html">all papers</a> ]</p>
-<h1>Macdonald (2020)</h1>
-<p>Macdonald, David. 2020. &ldquo;Class Attitudes, Political Knowledge, and Support for Redistribution in an Era of Inequality.&rdquo; <i>Social Science Quarterly</i>. <a href="https://doi.org/10.1111/ssqu.12767">doi:10.1111/ssqu.12767</a></p>
-<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../index.html#data">data</a> ]</p><h2>Screening</h2>
+<div class="strip">1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0</div>
+<div class="wrap"><div class="bar"><a class="brand" href="../index.html">Durability <span>/</span> ANES</a><nav class="nav"><a href="../claims.html">Claims</a><a href="../papers.html">Papers</a><a href="../paper/durability.pdf">Working paper</a></nav></div></div>
+<main class="wrap narrow">
+<p class="kicker"><a href="../papers.html">Papers</a> / Social Science Quarterly</p><h1 class="page">Macdonald (2020)</h1>
+<p class="lede">&ldquo;Class Attitudes, Political Knowledge, and Support for Redistribution in an Era of Inequality.&rdquo;</p><p class="authors">Macdonald, David. 2020. <i>Social Science Quarterly</i>. <a href="https://doi.org/10.1111/ssqu.12767">doi:10.1111/ssqu.12767</a></p>
 <table class="kv">
 <tr><th>Conceptually extendable</th><td>yes</td></tr>
 <tr><th>Technically extendable</th><td>yes</td></tr>
 </table>
 <h2>Claims (29)</h2>
-<h3 id="Macdonald_2020_4-1-1">Macdonald_2020_4-1-1</h3>
+<h3 id="Macdonald_2020_4-1-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-1-1</span></h3>
 <p>Political knowledge strengthens the positive relationship between economic class group feelings (warmer feelings toward the poor and working class relative to the rich and big business) and support for redistributive spending, progressive taxation and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: ordered probit, class group feelings index ((FT poor + FT working class) - (FT rich + FT big business))/100, range -2 to 2 x political knowledge = principal-components factor score of 26 factual items, rescaled 0-1; coefficient on class attitudes x knowledge interaction (positive); controls party ID (7-pt), age, female, white, income (5 cat.), college degree, married, homeowner, online mode; survey-weighted (svy: weight_full with strata_full/psu_full, Taylor-linearized SEs); DV: welfare spending (cses_expwelf, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Table 1 Model 1; Figure 3A Panel A; pp. 960; 961; 966; 969</td></tr>
@@ -51,11 +152,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-1-2">Macdonald_2020_4-1-2</h3>
+<h3 id="Macdonald_2020_4-1-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-1-2</span></h3>
 <p>Political knowledge strengthens the positive relationship between economic class group feelings (warmer feelings toward the poor and working class relative to the rich and big business) and support for redistributive spending, progressive taxation and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: ordered probit, class group feelings index ((FT poor + FT working class) - (FT rich + FT big business))/100, range -2 to 2 x political knowledge = principal-components factor score of 26 factual items, rescaled 0-1; coefficient on class attitudes x knowledge interaction (positive); controls party ID (7-pt), age, female, white, income (5 cat.), college degree, married, homeowner, online mode; survey-weighted (svy: weight_full with strata_full/psu_full, Taylor-linearized SEs); DV: education spending (cses_expeduc, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Table 1 Model 2; Figure 3A Panel B; pp. 960; 961; 966; 969</td></tr>
@@ -63,11 +163,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-1-3">Macdonald_2020_4-1-3</h3>
+<h3 id="Macdonald_2020_4-1-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-1-3</span></h3>
 <p>Political knowledge strengthens the positive relationship between economic class group feelings (warmer feelings toward the poor and working class relative to the rich and big business) and support for redistributive spending, progressive taxation and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: ordered probit, class group feelings index ((FT poor + FT working class) - (FT rich + FT big business))/100, range -2 to 2 x political knowledge = principal-components factor score of 26 factual items, rescaled 0-1; coefficient on class attitudes x knowledge interaction (positive); controls party ID (7-pt), age, female, white, income (5 cat.), college degree, married, homeowner, online mode; survey-weighted (svy: weight_full with strata_full/psu_full, Taylor-linearized SEs); DV: health spending (cses_exphlth, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Table 1 Model 3; Figure 3A Panel C; pp. 960; 961; 966; 969</td></tr>
@@ -75,11 +174,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-1-4">Macdonald_2020_4-1-4</h3>
+<h3 id="Macdonald_2020_4-1-4" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Macdonald_2020_4-1-4</span></h3>
 <p>Political knowledge strengthens the positive relationship between economic class group feelings (warmer feelings toward the poor and working class relative to the rich and big business) and support for redistributive spending, progressive taxation and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: ordered probit, class group feelings index ((FT poor + FT working class) - (FT rich + FT big business))/100, range -2 to 2 x political knowledge = principal-components factor score of 26 factual items, rescaled 0-1; coefficient on class attitudes x knowledge interaction (positive); controls party ID (7-pt), age, female, white, income (5 cat.), college degree, married, homeowner, online mode; survey-weighted (svy: weight_full with strata_full/psu_full, Taylor-linearized SEs); DV: Social Security spending (cses_expss, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Table 1 Model 4; Figure 3A Panel D; pp. 960; 961; 966; 969</td></tr>
@@ -87,11 +185,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-1-5">Macdonald_2020_4-1-5</h3>
+<h3 id="Macdonald_2020_4-1-5" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-1-5</span></h3>
 <p>Political knowledge strengthens the positive relationship between economic class group feelings (warmer feelings toward the poor and working class relative to the rich and big business) and support for redistributive spending, progressive taxation and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: probit, class group feelings index ((FT poor + FT working class) - (FT rich + FT big business))/100, range -2 to 2 x political knowledge = principal-components factor score of 26 factual items, rescaled 0-1; coefficient on class attitudes x knowledge interaction (positive); controls party ID (7-pt), age, female, white, income (5 cat.), college degree, married, homeowner, online mode; survey-weighted (svy: weight_full with strata_full/psu_full, Taylor-linearized SEs); DV: increase taxes on millionaires (milln_milltax_x, 0/1)</td></tr>
 <tr><th>Source</th><td>Table 1 Model 5; Figure 3B Panel E; pp. 960; 961; 966; 969</td></tr>
@@ -99,31 +196,28 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-1-6">Macdonald_2020_4-1-6</h3>
+<h3 id="Macdonald_2020_4-1-6" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-1-6</span></h3>
 <p>Political knowledge strengthens the positive relationship between economic class group feelings (warmer feelings toward the poor and working class relative to the rich and big business) and support for redistributive spending, progressive taxation and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: probit, class group feelings index ((FT poor + FT working class) - (FT rich + FT big business))/100, range -2 to 2 x political knowledge = principal-components factor score of 26 factual items, rescaled 0-1; coefficient on class attitudes x knowledge interaction (positive); controls party ID (7-pt), age, female, white, income (5 cat.), college degree, married, homeowner, online mode; survey-weighted (svy: weight_full with strata_full/psu_full, Taylor-linearized SEs); DV: reduce deficit by raising taxes on incomes over $250,000 (budget_rdef250k, 0/1)</td></tr>
 <tr><th>Source</th><td>Table 1 Model 6; Figure 3B Panel F; pp. 960; 961; 966; 969</td></tr>
 <tr><th>Paper waves</th><td>2012</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-1-7">Macdonald_2020_4-1-7</h3>
+<h3 id="Macdonald_2020_4-1-7" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-1-7</span></h3>
 <p>Political knowledge strengthens the positive relationship between economic class group feelings (warmer feelings toward the poor and working class relative to the rich and big business) and support for redistributive spending, progressive taxation and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: probit, class group feelings index ((FT poor + FT working class) - (FT rich + FT big business))/100, range -2 to 2 x political knowledge = principal-components factor score of 26 factual items, rescaled 0-1; coefficient on class attitudes x knowledge interaction (positive); controls party ID (7-pt), age, female, white, income (5 cat.), college degree, married, homeowner, online mode; survey-weighted (svy: weight_full with strata_full/psu_full, Taylor-linearized SEs); DV: reduce deficit by raising taxes on corporations (budget_rdefctax, 0/1)</td></tr>
 <tr><th>Source</th><td>Table 1 Model 7; Figure 3B Panel G; pp. 960; 961; 966; 969</td></tr>
 <tr><th>Paper waves</th><td>2012</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-1-8">Macdonald_2020_4-1-8</h3>
+<h3 id="Macdonald_2020_4-1-8" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-1-8</span></h3>
 <p>Political knowledge strengthens the positive relationship between economic class group feelings (warmer feelings toward the poor and working class relative to the rich and big business) and support for redistributive spending, progressive taxation and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: OLS, class group feelings index ((FT poor + FT working class) - (FT rich + FT big business))/100, range -2 to 2 x political knowledge = principal-components factor score of 26 factual items, rescaled 0-1; coefficient on class attitudes x knowledge interaction (positive); controls party ID (7-pt), age, female, white, income (5 cat.), college degree, married, homeowner, online mode; survey-weighted (svy: weight_full with strata_full/psu_full, Taylor-linearized SEs); DV: latent government activism factor score, 0-1 (services/spending, guaranteed jobs, govt reduce inequality, CSES govt action on inequality)</td></tr>
 <tr><th>Source</th><td>Table 1 Model 8; Figure 3B Panel H; pp. 960; 961; 966; 969</td></tr>
@@ -131,11 +225,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-2-1">Macdonald_2020_4-2-1</h3>
+<h3 id="Macdonald_2020_4-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-2-1</span></h3>
 <p>Among citizens with low political knowledge, economic class group feelings are not significantly associated with support for increased welfare, education and health spending.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor increased spending) at political knowledge = 0.30 (about 1 SD below the mean), from the survey-weighted ordered probit of Table 1 Model 1 (class feelings x knowledge, full controls); null claim (AME not significant); DV: welfare spending (cses_expwelf, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Figure 3A Panel A; Table 1 Model 1; p. 969; pp. 960; 961; 969</td></tr>
@@ -143,11 +236,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-2-2">Macdonald_2020_4-2-2</h3>
+<h3 id="Macdonald_2020_4-2-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-2-2</span></h3>
 <p>Among citizens with low political knowledge, economic class group feelings are not significantly associated with support for increased welfare, education and health spending.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor increased spending) at political knowledge = 0.30 (about 1 SD below the mean), from the survey-weighted ordered probit of Table 1 Model 2 (class feelings x knowledge, full controls); null claim (AME not significant); DV: education spending (cses_expeduc, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Figure 3A Panel B; Table 1 Model 2; p. 969; pp. 960; 961; 969</td></tr>
@@ -155,11 +247,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-2-3">Macdonald_2020_4-2-3</h3>
+<h3 id="Macdonald_2020_4-2-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-2-3</span></h3>
 <p>Among citizens with low political knowledge, economic class group feelings are not significantly associated with support for increased welfare, education and health spending.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor increased spending) at political knowledge = 0.30 (about 1 SD below the mean), from the survey-weighted ordered probit of Table 1 Model 3 (class feelings x knowledge, full controls); null claim (AME not significant); DV: health spending (cses_exphlth, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Figure 3A Panel C; Table 1 Model 3; p. 969; pp. 960; 961; 969</td></tr>
@@ -167,11 +258,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-3-1">Macdonald_2020_4-3-1</h3>
+<h3 id="Macdonald_2020_4-3-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-3-1</span></h3>
 <p>Even among citizens with low political knowledge, warmer feelings toward the lower relative to the upper classes are associated with greater support for Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor increased spending) at political knowledge = 0.30 (about 1 SD below the mean), from the survey-weighted ordered probit of Table 1 Model 4 (class feelings x knowledge, full controls); positive AME; DV: Social Security spending (cses_expss, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Figure 3A Panel D; Table 1 Model 4; p. 969; Footnote 9; p. 969</td></tr>
@@ -179,11 +269,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-3-2">Macdonald_2020_4-3-2</h3>
+<h3 id="Macdonald_2020_4-3-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Macdonald_2020_4-3-2</span></h3>
 <p>Even among citizens with low political knowledge, warmer feelings toward the lower relative to the upper classes are associated with greater support for Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor tax increase) at political knowledge = 0.30 (about 1 SD below the mean), from the survey-weighted probit of Table 1 Model 5 (class feelings x knowledge, full controls); positive AME; DV: increase taxes on millionaires (milln_milltax_x, 0/1)</td></tr>
 <tr><th>Source</th><td>Figure 3B Panel E; Table 1 Model 5; p. 969; p. 969</td></tr>
@@ -191,31 +280,28 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-3-3">Macdonald_2020_4-3-3</h3>
+<h3 id="Macdonald_2020_4-3-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-3-3</span></h3>
 <p>Even among citizens with low political knowledge, warmer feelings toward the lower relative to the upper classes are associated with greater support for Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor tax increase) at political knowledge = 0.30 (about 1 SD below the mean), from the survey-weighted probit of Table 1 Model 6 (class feelings x knowledge, full controls); positive AME; DV: reduce deficit by raising taxes on incomes over $250,000 (budget_rdef250k, 0/1)</td></tr>
 <tr><th>Source</th><td>Figure 3B Panel F; Table 1 Model 6; p. 969; p. 969</td></tr>
 <tr><th>Paper waves</th><td>2012</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-3-4">Macdonald_2020_4-3-4</h3>
+<h3 id="Macdonald_2020_4-3-4" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-3-4</span></h3>
 <p>Even among citizens with low political knowledge, warmer feelings toward the lower relative to the upper classes are associated with greater support for Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor tax increase) at political knowledge = 0.30 (about 1 SD below the mean), from the survey-weighted probit of Table 1 Model 7 (class feelings x knowledge, full controls); positive AME; DV: reduce deficit by raising taxes on corporations (budget_rdefctax, 0/1)</td></tr>
 <tr><th>Source</th><td>Figure 3B Panel G; Table 1 Model 7; p. 969; p. 969</td></tr>
 <tr><th>Paper waves</th><td>2012</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-3-5">Macdonald_2020_4-3-5</h3>
+<h3 id="Macdonald_2020_4-3-5" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Macdonald_2020_4-3-5</span></h3>
 <p>Even among citizens with low political knowledge, warmer feelings toward the lower relative to the upper classes are associated with greater support for Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>does not hold</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;no</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on predicted activism score at political knowledge = 0.30 (about 1 SD below the mean), from the survey-weighted OLS of Table 1 Model 8 (class feelings x knowledge, full controls); positive AME; DV: latent government activism factor score, 0-1 (services/spending, guaranteed jobs, govt reduce inequality, CSES govt action on inequality)</td></tr>
 <tr><th>Source</th><td>Figure 3B Panel H; Table 1 Model 8; p. 969; Footnote 9; p. 969</td></tr>
@@ -223,11 +309,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-4-1">Macdonald_2020_4-4-1</h3>
+<h3 id="Macdonald_2020_4-4-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-4-1</span></h3>
 <p>At the mean level of political knowledge, warmer feelings toward the lower relative to the upper classes significantly increase support for more welfare, education, health and Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor increased spending) at political knowledge = 0.60 (sample mean), from the survey-weighted ordered probit of Table 1 Model 1 (class feelings x knowledge, full controls); positive significant AME; DV: welfare spending (cses_expwelf, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Figure 3A Panel A; Table 1 Model 1; p. 970; pp. 969; 970</td></tr>
@@ -235,11 +320,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-4-2">Macdonald_2020_4-4-2</h3>
+<h3 id="Macdonald_2020_4-4-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-4-2</span></h3>
 <p>At the mean level of political knowledge, warmer feelings toward the lower relative to the upper classes significantly increase support for more welfare, education, health and Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor increased spending) at political knowledge = 0.60 (sample mean), from the survey-weighted ordered probit of Table 1 Model 2 (class feelings x knowledge, full controls); positive significant AME; DV: education spending (cses_expeduc, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Figure 3A Panel B; Table 1 Model 2; p. 970; pp. 969; 970</td></tr>
@@ -247,11 +331,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-4-3">Macdonald_2020_4-4-3</h3>
+<h3 id="Macdonald_2020_4-4-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-4-3</span></h3>
 <p>At the mean level of political knowledge, warmer feelings toward the lower relative to the upper classes significantly increase support for more welfare, education, health and Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor increased spending) at political knowledge = 0.60 (sample mean), from the survey-weighted ordered probit of Table 1 Model 3 (class feelings x knowledge, full controls); positive significant AME; DV: health spending (cses_exphlth, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Figure 3A Panel C; Table 1 Model 3; p. 970; pp. 969; 970</td></tr>
@@ -259,11 +342,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-4-4">Macdonald_2020_4-4-4</h3>
+<h3 id="Macdonald_2020_4-4-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-4-4</span></h3>
 <p>At the mean level of political knowledge, warmer feelings toward the lower relative to the upper classes significantly increase support for more welfare, education, health and Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor increased spending) at political knowledge = 0.60 (sample mean), from the survey-weighted ordered probit of Table 1 Model 4 (class feelings x knowledge, full controls); positive significant AME; DV: Social Security spending (cses_expss, recoded 1-3)</td></tr>
 <tr><th>Source</th><td>Figure 3A Panel D; Table 1 Model 4; p. 970; pp. 969; 970</td></tr>
@@ -271,11 +353,10 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-4-5">Macdonald_2020_4-4-5</h3>
+<h3 id="Macdonald_2020_4-4-5" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-4-5</span></h3>
 <p>At the mean level of political knowledge, warmer feelings toward the lower relative to the upper classes significantly increase support for more welfare, education, health and Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor tax increase) at political knowledge = 0.60 (sample mean), from the survey-weighted probit of Table 1 Model 5 (class feelings x knowledge, full controls); positive significant AME; DV: increase taxes on millionaires (milln_milltax_x, 0/1)</td></tr>
 <tr><th>Source</th><td>Figure 3B Panel E; Table 1 Model 5; p. 970; pp. 969; 970</td></tr>
@@ -283,31 +364,28 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-4-6">Macdonald_2020_4-4-6</h3>
+<h3 id="Macdonald_2020_4-4-6" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-4-6</span></h3>
 <p>At the mean level of political knowledge, warmer feelings toward the lower relative to the upper classes significantly increase support for more welfare, education, health and Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor tax increase) at political knowledge = 0.60 (sample mean), from the survey-weighted probit of Table 1 Model 6 (class feelings x knowledge, full controls); positive significant AME; DV: reduce deficit by raising taxes on incomes over $250,000 (budget_rdef250k, 0/1)</td></tr>
 <tr><th>Source</th><td>Figure 3B Panel F; Table 1 Model 6; p. 970; pp. 969; 970</td></tr>
 <tr><th>Paper waves</th><td>2012</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-4-7">Macdonald_2020_4-4-7</h3>
+<h3 id="Macdonald_2020_4-4-7" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-4-7</span></h3>
 <p>At the mean level of political knowledge, warmer feelings toward the lower relative to the upper classes significantly increase support for more welfare, education, health and Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on Pr(favor tax increase) at political knowledge = 0.60 (sample mean), from the survey-weighted probit of Table 1 Model 7 (class feelings x knowledge, full controls); positive significant AME; DV: reduce deficit by raising taxes on corporations (budget_rdefctax, 0/1)</td></tr>
 <tr><th>Source</th><td>Figure 3B Panel G; Table 1 Model 7; p. 970; pp. 969; 970</td></tr>
 <tr><th>Paper waves</th><td>2012</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-4-8">Macdonald_2020_4-4-8</h3>
+<h3 id="Macdonald_2020_4-4-8" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-4-8</span></h3>
 <p>At the mean level of political knowledge, warmer feelings toward the lower relative to the upper classes significantly increase support for more welfare, education, health and Social Security spending, higher taxes on millionaires, on incomes over $250,000 and on corporations, and government activism.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>formal: average marginal effect of class group feelings on predicted activism score at political knowledge = 0.60 (sample mean), from the survey-weighted OLS of Table 1 Model 8 (class feelings x knowledge, full controls); positive significant AME; DV: latent government activism factor score, 0-1 (services/spending, guaranteed jobs, govt reduce inequality, CSES govt action on inequality)</td></tr>
 <tr><th>Source</th><td>Figure 3B Panel H; Table 1 Model 8; p. 970; pp. 969; 970</td></tr>
@@ -315,21 +393,19 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-5-1">Macdonald_2020_4-5-1</h3>
+<h3 id="Macdonald_2020_4-5-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-5-1</span></h3>
 <p>Attitudes toward economic class groups are stable over time among citizens at every level of political knowledge, so less knowledgeable citizens do not hold markedly less stable class group attitudes than more knowledgeable citizens.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: two-wave (two-year) correlation of the FT poor people rating between consecutive panel waves, by below vs. above average interviewer-rated political knowledge (rating averaged over three panel waves), six wave pairs and their mean; operationalization: FT poor people</td></tr>
 <tr><th>Source</th><td>Table 2; pp. 960; 961; 971; 972</td></tr>
 <tr><th>Paper waves</th><td>1972_p; 1974_p; 1976_p; 1992_p; 1994_p; 1996_p; 2000_p; 2002_p; 2004_p</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-5-2">Macdonald_2020_4-5-2</h3>
+<h3 id="Macdonald_2020_4-5-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-5-2</span></h3>
 <p>Attitudes toward economic class groups are stable over time among citizens at every level of political knowledge, so less knowledgeable citizens do not hold markedly less stable class group attitudes than more knowledgeable citizens.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2020&nbsp;yes<br>2024&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: two-wave (two-year) correlation of the FT big business rating between consecutive panel waves, by below vs. above average interviewer-rated political knowledge (rating averaged over three panel waves), six wave pairs and their mean; operationalization: FT big business</td></tr>
 <tr><th>Source</th><td>Table 2; pp. 960; 961; 971; 972</td></tr>
@@ -337,31 +413,28 @@
 <tr><th>Extension waves</th><td>2016_p-2024_p</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-5-3">Macdonald_2020_4-5-3</h3>
+<h3 id="Macdonald_2020_4-5-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-5-3</span></h3>
 <p>Attitudes toward economic class groups are stable over time among citizens at every level of political knowledge, so less knowledgeable citizens do not hold markedly less stable class group attitudes than more knowledgeable citizens.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: one-year correlation of the FT poor people rating between the 2012 Time Series and the 2013 Internet Recontact Study (ftgr_poor (2012) and C5_N7 (2013)), by low/middle/high terciles of the 26-item 2012 factual knowledge score; operationalization: FT poor people</td></tr>
 <tr><th>Source</th><td>Table 3; pp. 960; 961; 971; 972</td></tr>
 <tr><th>Paper waves</th><td>2012_p; 2013_p</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-5-4">Macdonald_2020_4-5-4</h3>
+<h3 id="Macdonald_2020_4-5-4" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2020_4-5-4</span></h3>
 <p>Attitudes toward economic class groups are stable over time among citizens at every level of political knowledge, so less knowledgeable citizens do not hold markedly less stable class group attitudes than more knowledgeable citizens.</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>not extended</b></td></tr>
 <tr><th>Claim type</th><td>temporal</td></tr>
 <tr><th>Test</th><td>descriptive: one-year correlation of the FT rich people rating between the 2012 Time Series and the 2013 Internet Recontact Study (ftgr_rich (2012) and C5_N8 (2013)), by low/middle/high terciles of the 26-item 2012 factual knowledge score; operationalization: FT rich people</td></tr>
 <tr><th>Source</th><td>Table 3; pp. 960; 961; 971; 972</td></tr>
 <tr><th>Paper waves</th><td>2012_p; 2013_p</td></tr>
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
-<h3 id="Macdonald_2020_4-6-1">Macdonald_2020_4-6-1</h3>
+<h3 id="Macdonald_2020_4-6-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2020_4-6-1</span></h3>
 <p>A majority of Americans feel warmer toward the economic lower classes (the poor and working class) than toward the upper classes (the rich and big business).</p>
 <table class="kv">
-<tr><th>Holds</th><td><b>holds</b></td></tr>
-<tr><th>By wave</th><td>2016&nbsp;yes</td></tr>
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span></td></tr>
 <tr><th>Claim type</th><td>single year</td></tr>
 <tr><th>Test</th><td>descriptive: distribution (histogram, percent) of the class group feelings index (-2 to 2); share of respondents with index &gt; 0; do-file histogram is unweighted</td></tr>
 <tr><th>Source</th><td>Figure 1; pp. 960; 964</td></tr>
@@ -369,8 +442,8 @@
 <tr><th>Extension waves</th><td>2016</td></tr>
 <tr><th>Coder confidence</th><td>low</td></tr>
 </table>
-<hr>
-<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</main>
+<footer class="wrap">Built 08 December 2026 &middot; <a href="https://github.com/kmunger/durability">source</a></footer>
 </body>
 </html>
 

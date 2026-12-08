@@ -17,7 +17,8 @@ in `anes-durability-cleanroom_PRIVATE/results/`.
 The working paper goes at `paper/durability.pdf` (export from Overleaf, overwrite, rebuild). The front page links to it
 once the file exists. If it is also on a preprint server, put the link in `PREPRINT_URL`.
 
-Figures in `figures/` are not shown for now; `FIGURES_OFF` in `build/build.R` holds the captions to bring them back.
+Not published: the codebook, the data files and the agents' free text. The build writes local copies of the data to `local/` (gitignored).
+If the `pdftools` and `png` packages are installed, the build turns the PDF's first page into `paper/frontpage.png` for the front page; otherwise the front page shows a placeholder.
 
 ## One-time setup
 

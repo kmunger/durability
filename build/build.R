@@ -14,7 +14,7 @@ STUDY_LIST <- file.path(GITHUB, "anes-durability-cleanroom/01_study_list/study_l
 # The combined agent codes for all 148 papers (five A0min runs, codebook 1.3)
 CLAIMS_FILE    <- file.path(RESULTS, "p148_combined/claims_all.csv")
 SCREENING_FILE <- file.path(RESULTS, "p148_combined/screening_all.csv")
-# Header figure, copied into assets/ on each build
+# Example figure (shown in the durability section), copied into assets/ on each build
 HEADER_SRC <- file.path(RESULTS, "wp_running_examples/fowler_nonvoter_gap.png")
 HEADER_CAPTION <- paste("Fowler (2015). Democratic share among non-voters minus voters, by ANES wave, unweighted, with 95% intervals.",
   "Grey: waves in the paper. Blue: extension waves. Dashed: published pooled estimate (1952&ndash;2008) and pooled extension waves (2012&ndash;2024).",
@@ -115,7 +115,7 @@ CSS <- r"---(
   .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
   .lede { font-size: 19px; }
   .authors { margin: 0 0 10px; }
-  .banner { display: block; width: 70%; height: auto; margin: 0 auto; border: 1px solid #000; }
+  .banner { display: block; width: 70%; height: auto; margin: 22px auto 0; border: 1px solid #000; }
   .headcap { width: 70%; margin: 6px auto 0; }
 
   table { border-collapse: collapse; width: 100%; }
@@ -272,9 +272,7 @@ card_rows <- vapply(ord$paper_id, function(id) {
   paste0('<div class="row"><a class="lab" href="', paper_url(id), '">', short_cite(id), '</a><div class="holes">', holes, '</div></div>')
 }, "")
 
-index <- paste0('<a href="', paper_url(HEADER_PAPER), '"><img class="banner" src="assets/header.png" alt="', esc(gsub("&ndash;", "-", HEADER_CAPTION)), '"></a>
-<p class="caption headcap">', HEADER_CAPTION, '</p>
-<center>
+index <- paste0('<center>
 <h1>', TITLE, '</h1>
 <p class="authors">', AUTHORS, '</p>
 </center>
@@ -310,6 +308,8 @@ authors describe is still present. We do not require the estimate to match the o
 broadband internet in the 2000s. It must also be <i>technically extendable</i>: later ANES waves must still carry the items its test needs.
 The durability of a claim that is not conceptually extendable is intrinsically undefined. For a claim that is not technically extendable it is
 contingently undefined, since the ANES could add the items back.</p>
+<a href="', paper_url(HEADER_PAPER), '"><img class="banner" src="assets/header.png" alt="', esc(gsub("&ndash;", "-", HEADER_CAPTION)), '"></a>
+<p class="caption headcap">', HEADER_CAPTION, '</p>
 <p>The figure above is one claim. <a href="', paper_url(HEADER_PAPER), '">Fowler (2015)</a> reports that, pooling the ANES from 1952 to 2008,
 non-voters were more Democratic than voters. The gap was still positive in 2012. It has been negative since 2016, and in 2024 it is the most
 negative in the series. Pooled through 2024 it is indistinguishable from zero, so the claim is coded as not holding. Each analysis would have

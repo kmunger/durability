@@ -108,13 +108,15 @@ CSS <- r"---(
   h2 { font-size: 21px; margin-top: 36px; }
   h3 { font-size: 18px; margin: 28px 0 4px; }
   hr { border: 0; border-top: 1px solid #000; }
+  blockquote { margin: 0 0 16px 32px; }
   tt, .mono { font-family: "Courier New", Courier, monospace; }
   .small { font-size: 14px; }
   .faint { color: #555; }
   .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
   .lede { font-size: 19px; }
   .authors { margin: 0 0 10px; }
-  .banner { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #000; }
+  .banner { display: block; width: 70%; height: auto; margin: 0 auto; border: 1px solid #000; }
+  .headcap { width: 70%; margin: 6px auto 0; }
 
   table { border-collapse: collapse; width: 100%; }
   th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
@@ -170,6 +172,7 @@ CSS <- r"---(
   input, select { font-family: inherit; font-size: 16px; }
 
   @media (max-width: 600px) {
+    .banner, .headcap { width: 100%; }
     body { font-size: 17px; padding: 14px 12px 40px; }
     h1 { font-size: 25px; }
     th, td { padding: 3px 5px; font-size: 14px; }
@@ -270,7 +273,7 @@ card_rows <- vapply(ord$paper_id, function(id) {
 }, "")
 
 index <- paste0('<a href="', paper_url(HEADER_PAPER), '"><img class="banner" src="assets/header.png" alt="', esc(gsub("&ndash;", "-", HEADER_CAPTION)), '"></a>
-<p class="caption">', HEADER_CAPTION, '</p>
+<p class="caption headcap">', HEADER_CAPTION, '</p>
 <center>
 <h1>', TITLE, '</h1>
 <p class="authors">', AUTHORS, '</p>
@@ -289,21 +292,34 @@ Same model, same coding, same weights as the original authors. Only the data are
 </div>
 
 <h2 id="durability">What durability is</h2>
-<p>Put another way: replication is just the special case of durability in which the world is assumed not to move.
-This is a very strong assumption, one that cuts against the &ldquo;agnostic impulse&rdquo; of the causal revolution (Munger, 2023).
+<blockquote><i>Generalizations decay. At one time a conclusion describes the existing situation well, at a later time it accounts for rather
+little variance, and ultimately it is valid only as history.</i> &mdash;Cronbach (1975)</blockquote>
+<p>A central tenet of the &ldquo;replication crisis&rdquo; is that published findings are only credible if they can be replicated.
+Replication cannot distinguish between claims that were never true and claims that are no longer true unless we assume temporal validity
+between the original and replication contexts (Munger, 2023). Put another way: replication is just the special case of durability in which
+the world is assumed not to move. This is a very strong assumption, one that cuts against the &ldquo;agnostic impulse&rdquo; of the causal revolution.
 If we prefer not to make this assumption, then finding that a claim is not durable tells us little about the quality or validity of the original study.</p>
-<p>A claim is published on ANES data from a window of waves ending in some year. Its durability at a horizon of <i>h</i> years is the result of
-re-running the published test on the ANES waves released in the <i>h</i> years after, with as much as possible the same population, instrument
-and specification, and comparing the result to the original. The standard is the one the authors set for themselves: a formal claim holds if the
-re-run estimate has the claimed sign and is statistically significant, and a descriptive claim holds if the pattern the authors describe is still there.
-The estimate does not have to match the original in magnitude.</p>
-<p>Durability is defined only for claims that are <i>conceptually extendable</i>, not tied to a one-time event, and <i>technically extendable</i>:
-the later ANES waves still carry the items the test needs. A claim that fails the second test could become extendable again if the ANES brought the items back.</p>
+<p>Durability is generalization along one dimension of context, calendar time, with the others held fixed by the survey institution rather than
+by the researcher. A claim is published on ANES data from a window of waves ending in some year. Its durability at a horizon of <i>h</i> years
+is the result of re-running the published operationalization of its test on the ANES waves released in the following <i>h</i> years, with as much
+as possible the same population, instrument and specification, and comparing the result to the original. We keep every analytical choice the
+original authors made. The standard is the one the authors set for themselves. A formal claim holds if the re-run estimate has the claimed sign
+and is statistically significant, and a claim of no relationship holds if it is not significant. A descriptive claim holds if the pattern the
+authors describe is still present. We do not require the estimate to match the original in magnitude.</p>
+<p>There are two preconditions. A claim must be <i>conceptually extendable</i>: not specific to something that happened once, like the spread of
+broadband internet in the 2000s. It must also be <i>technically extendable</i>: later ANES waves must still carry the items its test needs.
+The durability of a claim that is not conceptually extendable is intrinsically undefined. For a claim that is not technically extendable it is
+contingently undefined, since the ANES could add the items back.</p>
+<p>The figure above is one claim. <a href="', paper_url(HEADER_PAPER), '">Fowler (2015)</a> reports that, pooling the ANES from 1952 to 2008,
+non-voters were more Democratic than voters. The gap was still positive in 2012. It has been negative since 2016, and in 2024 it is the most
+negative in the series. Pooled through 2024 it is indistinguishable from zero, so the claim is coded as not holding. Each analysis would have
+been right about the world at the time, with zero implications for the quality or validity of the original study. The useful information
+generated by studying durability is when a claim held true, for theory-building, or whether it is true now, for informing policy.</p>
 
 <div class="big">
-<div><b>', n_screened, '</b><span>papers screened</span></div>
-<div><b>', n_tech, '</b><span>papers extendable</span></div>
-<div><b>', fmt(n_claims), '</b><span>claims coded</span></div>
+<div><b><a href="papers.html">', n_screened, '</a></b><span>papers screened</span></div>
+<div><b><a href="papers.html">', n_tech, '</a></b><span>papers extendable</span></div>
+<div><b><a href="claims.html">', fmt(n_claims), '</a></b><span>claims coded</span></div>
 <div><b style="color:#b3261e">', pct(n_yes, n_ext), '</b><span>of extended claims hold</span></div>
 </div>
 
@@ -313,6 +329,7 @@ the later ANES waves still carry the items the test needs. A claim that fails th
 ', paste(card_rows, collapse = "\n"), '
 </div>
 <p class="caption">One mark per claim, one row per paper. Papers ordered by the share of their extended claims that hold. Each mark links to the claim.</p>
+<p><a href="claims.html">All ', fmt(n_claims), ' claims, with search &raquo;</a></p>
 
 <h2 id="results">Results by claim type</h2>
 ', results_tbl, '

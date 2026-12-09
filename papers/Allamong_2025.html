@@ -12,13 +12,15 @@
   h2 { font-size: 21px; margin-top: 36px; }
   h3 { font-size: 18px; margin: 28px 0 4px; }
   hr { border: 0; border-top: 1px solid #000; }
+  blockquote { margin: 0 0 16px 32px; }
   tt, .mono { font-family: "Courier New", Courier, monospace; }
   .small { font-size: 14px; }
   .faint { color: #555; }
   .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
   .lede { font-size: 19px; }
   .authors { margin: 0 0 10px; }
-  .banner { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #000; }
+  .banner { display: block; width: 70%; height: auto; margin: 0 auto; border: 1px solid #000; }
+  .headcap { width: 70%; margin: 6px auto 0; }
 
   table { border-collapse: collapse; width: 100%; }
   th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
@@ -74,6 +76,7 @@
   input, select { font-family: inherit; font-size: 16px; }
 
   @media (max-width: 600px) {
+    .banner, .headcap { width: 100%; }
     body { font-size: 17px; padding: 14px 12px 40px; }
     h1 { font-size: 25px; }
     th, td { padding: 3px 5px; font-size: 14px; }

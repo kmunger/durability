@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roy (2016) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
+         max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 30px; margin: 10px 0 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  h3 { font-size: 18px; margin: 28px 0 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  tt, .mono { font-family: "Courier New", Courier, monospace; }
+  .small { font-size: 14px; }
+  .faint { color: #555; }
+  .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
+  .lede { font-size: 19px; }
+  .authors { margin: 0 0 10px; }
+  .banner { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #000; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  tr.total td { font-weight: bold; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
+  .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
+
+  /* working paper box */
+  .wp { display: grid; grid-template-columns: 170px 1fr; gap: 22px; border: 1px solid #000; padding: 14px; margin: 22px 0; }
+  .wp .big { font-size: 28px; font-weight: bold; line-height: 1.2; }
+  .wp .thumb { display: block; border: 1px solid #000; color: #000; text-decoration: none; }
+  .wp .thumb img { display: block; width: 100%; height: auto; }
+  .ph { aspect-ratio: 8.5 / 11; padding: 16px 14px; position: relative; overflow: hidden; background: #fff; }
+  .ph .t { font-weight: bold; font-size: 11px; text-align: center; line-height: 1.2; margin-top: 8px; }
+  .ph .a { font-size: 6px; text-align: center; margin: 4px 0 10px; }
+  .ph i { display: block; height: 3px; background: #ccc; margin: 0 2px 4px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 9px; }
+  .ph .st { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 2px solid #b3261e; color: #b3261e; font-family: "Courier New", Courier, monospace; font-weight: bold;
+            font-size: 11px; padding: 2px 6px; background: #fff; white-space: nowrap; }
+
+  /* the register, drawn on a card */
+  .key { font-size: 15px; }
+  .key span { margin-right: 16px; white-space: nowrap; }
+  .card { background: #f3e6c4; border: 1px solid #000; padding: 12px 14px 10px;
+          clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px); }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: start; }
+  .row .lab { font-family: "Courier New", Courier, monospace; font-size: 12px; text-align: right; white-space: nowrap;
+              overflow: hidden; text-overflow: ellipsis; line-height: 15px; text-decoration: none; }
+  .row .lab:hover { text-decoration: underline; }
+  .holes { display: flex; flex-wrap: wrap; gap: 2px; padding-top: 1px; }
+  .h { display: inline-block; width: 6px; height: 12px; }
+  .h.yes { background: #000; } .h.p10 { background: #888; } .h.no { background: #b3261e; }
+  .h.na { border: 1px solid #b9a77a; box-sizing: border-box; }
+  .caption { font-size: 14px; color: #444; }
+
+  .stamp { display: inline-block; font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: bold;
+           text-transform: uppercase; padding: 0 4px; border: 1px solid currentColor; white-space: nowrap; }
+  .stamp.yes { color: #000; } .stamp.p10 { color: #666; } .stamp.no { color: #b3261e; } .stamp.na { color: #888; border-style: dashed; }
+  .claim-head { display: flex; gap: 10px; align-items: baseline; }
+  .controls { margin: 0 0 14px; }
+  input, select { font-family: inherit; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
+  }
+</style>
+</head>
+<body>
+<p class="kicker"><a href="../index.html">Durability of ANES findings</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../paper/durability.pdf">working paper</a> ]</p><p class="kicker"><a href="../papers.html">Papers</a> / Foreign Policy Analysis</p><h1 class="page">Roy (2016)</h1>
+<p class="lede">&ldquo;Religious Roots of War Attitudes in the United States: Insights from Iraq, Afghanistan, and the Persian Gulf.&rdquo;</p><p class="authors">Roy, Oindrila. 2016. <i>Foreign Policy Analysis</i>. <a href="https://doi.org/10.1093/fpa/orw017">doi:10.1093/fpa/orw017</a></p>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (40)</h2>
+<h3 id="Roy_2016-1-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-1-1</span></h3>
+<p>Without controls for political predispositions and demographics, evangelical Protestants are more likely than mainline Protestants to think the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); pweight V040101, robust SEs; quantity: evangelical dummy</td></tr>
+<tr><th>Source</th><td>Table 1 (Iraq column); p. 265</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-2-1</span></h3>
+<p>Without controls for political predispositions and demographics, black Protestants are less likely than mainline Protestants to think the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); pweight V040101, robust SEs; quantity: black Protestant dummy</td></tr>
+<tr><th>Source</th><td>Table 1 (Iraq column); p. 265</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-3-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-3-1</span></h3>
+<p>Without controls for political predispositions and demographics, belief in a higher authority of the Bible is positively related to thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); pweight V040101, robust SEs; quantity: Bible authority</td></tr>
+<tr><th>Source</th><td>Table 1 (Iraq column); p. 265</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-4-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-4-1</span></h3>
+<p>Without controls for political predispositions and demographics, religious behavior (frequency of worship attendance and personal prayer) is positively related to thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); pweight V040101, robust SEs; quantity: behavior index (attendance + prayer)</td></tr>
+<tr><th>Source</th><td>Table 1 (Iraq column); p. 265</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-5-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-5-1</span></h3>
+<p>Without controls for political predispositions and demographics, black Protestants are less likely than mainline Protestants to think the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); pweight V040101, robust SEs; quantity: black Protestant dummy</td></tr>
+<tr><th>Source</th><td>Table 1 (Afghanistan column); p. 266</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-6-1" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Roy_2016-6-1</span></h3>
+<p>Without controls for political predispositions and demographics, no religious measure other than black Protestant identity (evangelical, Catholic, Jewish, other tradition, nonreligious, religious behavior, Bible authority) is significantly related to thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp p10">p&lt;.10</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); pweight V040101, robust SEs; quantity: evangelical, Catholic, Jewish, other, none, behavior and Bible authority coefficients (null)</td></tr>
+<tr><th>Source</th><td>Table 1 (Afghanistan column); p. 266</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Roy_2016-7-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-7-1</span></h3>
+<p>Without controls for political predispositions and demographics, black Protestants are less likely than mainline Protestants to think the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: ordered logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: black Protestant dummy</td></tr>
+<tr><th>Source</th><td>Table 1 (Persian Gulf column); p. 266</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-8-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-8-1</span></h3>
+<p>Without controls for political predispositions and demographics, nonreligious respondents are more likely than mainline Protestants to think the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: ordered logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: nonreligious dummy</td></tr>
+<tr><th>Source</th><td>Table 1 (Persian Gulf column); p. 266</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-9-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-9-1</span></h3>
+<p>Without controls for political predispositions and demographics, belief in a higher authority of the Bible is negatively related to thinking the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: ordered logit, KHB reduced ('restricted') model with religious measures only (KHB adds the controls as residuals so the reduced model is on the full model's scale); DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: Bible authority (combined literalism/inerrancy measure)</td></tr>
+<tr><th>Source</th><td>Table 1 (Persian Gulf column); p. 266</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-10-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-10-1</span></h3>
+<p>After controlling for party ID, ideology and demographics, no religious measure other than nonreligious identity (evangelical, black Protestant, Catholic, Jewish, other tradition, religious behavior, Bible authority) has a significant effect on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB full model; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: evangelical, black Protestant, Catholic, Jewish, other, behavior and Bible authority coefficients (null)</td></tr>
+<tr><th>Source</th><td>Table 2 (Iraq column); pp. 266; 268; 270</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-11-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-11-1</span></h3>
+<p>After controlling for party ID, ideology and demographics, nonreligious respondents are more likely than mainline Protestants to think the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB full model; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: nonreligious dummy</td></tr>
+<tr><th>Source</th><td>Table 2 (Iraq column); pp. 266-267</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-12-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-12-1</span></h3>
+<p>Controlling for religious measures and demographics, Republican party identification is positively related to thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB full model; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: party ID (7-pt, strong Democrat to strong Republican)</td></tr>
+<tr><th>Source</th><td>Table 2 (Iraq column); p. 267</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-13-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-13-1</span></h3>
+<p>Controlling for religious measures and demographics, conservative ideology is positively related to thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB full model; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: ideology (7-pt liberal-conservative)</td></tr>
+<tr><th>Source</th><td>Table 2 (Iraq column); pp. 267; 271</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-14-1" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Roy_2016-14-1</span></h3>
+<p>After controlling for party ID, ideology and demographics, no religious measure (evangelical, black Protestant, Catholic, Jewish, other tradition, nonreligious, religious behavior, Bible authority) has a significant effect on thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp p10">p&lt;.10</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB full model; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: all eight religious coefficients (null)</td></tr>
+<tr><th>Source</th><td>Table 2 (Afghanistan column); pp. 267; 270</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Roy_2016-15-1" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Roy_2016-15-1</span></h3>
+<p>Controlling for religious measures and demographics, Republican party identification is positively related to thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp p10">p&lt;.10</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB full model; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: party ID</td></tr>
+<tr><th>Source</th><td>Table 2 (Afghanistan column); p. 267</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Roy_2016-16-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-16-1</span></h3>
+<p>Controlling for religious measures and demographics, ideology is not related to thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: logit, KHB full model; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: ideology (null)</td></tr>
+<tr><th>Source</th><td>Table 2 (Afghanistan column); pp. 267; 271</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Roy_2016-17-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-17-1</span></h3>
+<p>After controlling for party ID, ideology and demographics, no religious measure (evangelical, black Protestant, Catholic, Jewish, other tradition, nonreligious, religious behavior, Bible authority) has a significant effect on thinking the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: ordered logit, KHB full model; DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: all eight religious coefficients (null)</td></tr>
+<tr><th>Source</th><td>Table 2 (Persian Gulf column); pp. 267; 270</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-18-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-18-1</span></h3>
+<p>Controlling for religious measures and demographics, Republican party identification is positively related to thinking the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: ordered logit, KHB full model; DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: party ID</td></tr>
+<tr><th>Source</th><td>Table 2 (Persian Gulf column); p. 267</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-19-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-19-1</span></h3>
+<p>Controlling for religious measures and demographics, ideology is not related to thinking the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: ordered logit, KHB full model; DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: ideology (null)</td></tr>
+<tr><th>Source</th><td>Table 2 (Persian Gulf column); pp. 267; 271</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-20-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-20-1</span></h3>
+<p>Black Protestant identity (relative to mainline Protestant) has a negative indirect effect via ideology on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via ideology; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: black Protestant dummy</td></tr>
+<tr><th>Source</th><td>Table 3 (Iraq column); p. 268</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-21-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-21-1</span></h3>
+<p>Catholic identity (relative to mainline Protestant) has a negative indirect effect via ideology on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via ideology; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: Catholic dummy</td></tr>
+<tr><th>Source</th><td>Table 3 (Iraq column); p. 268</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-22-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-22-1</span></h3>
+<p>Evangelical, Jewish, other-tradition and nonreligious identity (relative to mainline Protestant) have no significant indirect effect via ideology on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via ideology; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: evangelical, Jewish, other and none dummies (null)</td></tr>
+<tr><th>Source</th><td>Table 3 (Iraq column); p. 268</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-23-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-23-1</span></h3>
+<p>Religious behavior (worship attendance and personal prayer) has a positive indirect effect via ideology on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via ideology; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: behavior index</td></tr>
+<tr><th>Source</th><td>Table 3 (Iraq column); pp. 268; 271</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-24-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-24-1</span></h3>
+<p>Belief in a higher authority of the Bible has a positive indirect effect via ideology on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via ideology; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: Bible authority</td></tr>
+<tr><th>Source</th><td>Table 3 (Iraq column); pp. 268; 271</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-25-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-25-1</span></h3>
+<p>No religious measure (affiliation, religious behavior, Bible authority) has a significant indirect effect via ideology on thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via ideology; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: all eight religious indirect effects (null)</td></tr>
+<tr><th>Source</th><td>Table 3 (Afghanistan column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Roy_2016-26-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-26-1</span></h3>
+<p>No religious measure (affiliation, religious behavior, Bible authority) has a significant indirect effect via ideology on thinking the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (ordered logit, full vs reduced model, disentangle): indirect effect via ideology; DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: all eight religious indirect effects (null)</td></tr>
+<tr><th>Source</th><td>Table 3 (Persian Gulf column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-27-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-27-1</span></h3>
+<p>Religious behavior and belief in the authority of the Bible have no significant indirect effect via party ID on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: behavior index and Bible authority (null)</td></tr>
+<tr><th>Source</th><td>Table 4 (Iraq column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-28-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-28-1</span></h3>
+<p>Black Protestant identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: black protestant dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Iraq column); pp. 269; 270</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-29-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-29-1</span></h3>
+<p>Catholic identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: catholic dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Iraq column); pp. 269; 270</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-30-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-30-1</span></h3>
+<p>Jewish identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the Iraq War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: jewish dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Iraq column); pp. 269; 270</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-31-1" class="claim-head"><span class="stamp p10">p&lt;.10 only</span><span class="mono small faint">Roy_2016-31-1</span></h3>
+<p>Black Protestant identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp p10">p&lt;.10</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: black protestant dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Afghanistan column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Roy_2016-32-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-32-1</span></h3>
+<p>Catholic identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: catholic dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Afghanistan column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-33-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-33-1</span></h3>
+<p>Jewish identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: jewish dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Afghanistan column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-34-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Roy_2016-34-1</span></h3>
+<p>Other-tradition identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the Afghanistan War was worth the cost.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: other-tradition dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Afghanistan column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-35-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-35-1</span></h3>
+<p>Black Protestant identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (ordered logit, full vs reduced model, disentangle): indirect effect via party ID; DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: black protestant dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Persian Gulf column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-36-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-36-1</span></h3>
+<p>Catholic identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (ordered logit, full vs reduced model, disentangle): indirect effect via party ID; DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: catholic dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Persian Gulf column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-37-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-37-1</span></h3>
+<p>Jewish identity (relative to mainline Protestant) has a negative indirect effect via party ID on thinking the US did the right thing in sending military forces to the Persian Gulf.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (ordered logit, full vs reduced model, disentangle): indirect effect via party ID; DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: jewish dummy</td></tr>
+<tr><th>Source</th><td>Table 4 (Persian Gulf column); p. 269</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-38-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-38-1</span></h3>
+<p>Evangelical identity (relative to mainline Protestant) has no significant indirect effect via party ID on war support.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Iraq War worth the cost (1 = worth it, 0 = not; 2004 TS V043134); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: evangelical dummy (null); war-support operationalization: Iraq</td></tr>
+<tr><th>Source</th><td>Table 4 (Iraq column); pp. 269; 270</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-38-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Roy_2016-38-2</span></h3>
+<p>Evangelical identity (relative to mainline Protestant) has no significant indirect effect via party ID on war support.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2012</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (logit, full vs reduced model, disentangle): indirect effect via party ID; DV Afghanistan War worth the cost (1 = worth it, 0 = not; 2004 TS V043131); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); pweight V040101, robust SEs; quantity: evangelical dummy (null); war-support operationalization: Afghanistan</td></tr>
+<tr><th>Source</th><td>Table 4 (Afghanistan column); pp. 269; 270</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Roy_2016-38-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Roy_2016-38-3</span></h3>
+<p>Evangelical identity (relative to mainline Protestant) has no significant indirect effect via party ID on war support.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: KHB decomposition (ordered logit, full vs reduced model, disentangle): indirect effect via party ID; DV did the right thing sending US forces to the Persian Gulf (3 = right thing, 2 = depends, 1 = stayed out; 1991 Pilot V900357); religious measures: 6 tradition dummies (evangelical, black Protestant, Catholic, Jewish, other, none; Steensland/Brooks-Manza scheme, mainline Protestant reference), behavior index (attendance + prayer, 2-10), Bible authority (3-pt, single-imputed); controls: party ID (7-pt), ideology (7-pt), female, age, income, education, South, Black, other race (ideology, party ID, income single-imputed); unweighted (no weight in 1991 Pilot), robust SEs; quantity: evangelical dummy (null); war-support operationalization: Persian Gulf</td></tr>
+<tr><th>Source</th><td>Table 4 (Persian Gulf column); pp. 269; 270</td></tr>
+<tr><th>Paper waves</th><td>1991</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<hr>
+<p class="small">Built 09 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

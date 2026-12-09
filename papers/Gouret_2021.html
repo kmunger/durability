@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gouret (2021) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
+         max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 30px; margin: 10px 0 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  h3 { font-size: 18px; margin: 28px 0 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  tt, .mono { font-family: "Courier New", Courier, monospace; }
+  .small { font-size: 14px; }
+  .faint { color: #555; }
+  .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
+  .lede { font-size: 19px; }
+  .authors { margin: 0 0 10px; }
+  .banner { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #000; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  tr.total td { font-weight: bold; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
+  .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
+
+  /* working paper box */
+  .wp { display: grid; grid-template-columns: 170px 1fr; gap: 22px; border: 1px solid #000; padding: 14px; margin: 22px 0; }
+  .wp .big { font-size: 28px; font-weight: bold; line-height: 1.2; }
+  .wp .thumb { display: block; border: 1px solid #000; color: #000; text-decoration: none; }
+  .wp .thumb img { display: block; width: 100%; height: auto; }
+  .ph { aspect-ratio: 8.5 / 11; padding: 16px 14px; position: relative; overflow: hidden; background: #fff; }
+  .ph .t { font-weight: bold; font-size: 11px; text-align: center; line-height: 1.2; margin-top: 8px; }
+  .ph .a { font-size: 6px; text-align: center; margin: 4px 0 10px; }
+  .ph i { display: block; height: 3px; background: #ccc; margin: 0 2px 4px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 9px; }
+  .ph .st { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 2px solid #b3261e; color: #b3261e; font-family: "Courier New", Courier, monospace; font-weight: bold;
+            font-size: 11px; padding: 2px 6px; background: #fff; white-space: nowrap; }
+
+  /* the register, drawn on a card */
+  .key { font-size: 15px; }
+  .key span { margin-right: 16px; white-space: nowrap; }
+  .card { background: #f3e6c4; border: 1px solid #000; padding: 12px 14px 10px;
+          clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px); }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: start; }
+  .row .lab { font-family: "Courier New", Courier, monospace; font-size: 12px; text-align: right; white-space: nowrap;
+              overflow: hidden; text-overflow: ellipsis; line-height: 15px; text-decoration: none; }
+  .row .lab:hover { text-decoration: underline; }
+  .holes { display: flex; flex-wrap: wrap; gap: 2px; padding-top: 1px; }
+  .h { display: inline-block; width: 6px; height: 12px; }
+  .h.yes { background: #000; } .h.p10 { background: #888; } .h.no { background: #b3261e; }
+  .h.na { border: 1px solid #b9a77a; box-sizing: border-box; }
+  .caption { font-size: 14px; color: #444; }
+
+  .stamp { display: inline-block; font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: bold;
+           text-transform: uppercase; padding: 0 4px; border: 1px solid currentColor; white-space: nowrap; }
+  .stamp.yes { color: #000; } .stamp.p10 { color: #666; } .stamp.no { color: #b3261e; } .stamp.na { color: #888; border-style: dashed; }
+  .claim-head { display: flex; gap: 10px; align-items: baseline; }
+  .controls { margin: 0 0 14px; }
+  input, select { font-family: inherit; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
+  }
+</style>
+</head>
+<body>
+<p class="kicker"><a href="../index.html">Durability of ANES findings</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../paper/durability.pdf">working paper</a> ]</p><p class="kicker"><a href="../papers.html">Papers</a> / Review of Economic Design</p><h1 class="page">Gouret (2021)</h1>
+<p class="lede">&ldquo;Empirical foundation of valence using Aldrich–McKelvey scaling.&rdquo;</p><p class="authors">Gouret, Fabian. 2021. <i>Review of Economic Design</i>. <a href="https://doi.org/10.1007/s10058-021-00243-w">doi:10.1007/s10058-021-00243-w</a></p>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (10)</h2>
+<h3 id="Gouret_2021-1-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Gouret_2021-1-1</span></h3>
+<p>Respondents' placement of the Democratic presidential candidate on the 7-point liberal-conservative scale depends on their own self-placement: conservative respondents place the Democratic candidate further to the left than liberal respondents do (interpersonal incomparability of lib-con responses).</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span><br><span class="wave">2012</span><span class="stamp yes">yes</span><br><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: conditional mean (and quartiles, box plots) of the Democratic candidate's lib-con placement by respondent lib-con self-placement (1-7); claim read as mean placement lower (further left) among conservatives (6-7) than among liberals (1-2); unweighted as far as stated; 2004 Final sample</td></tr>
+<tr><th>Source</th><td>Figure 2 Panel A; pp. 189; 190</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-1-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Gouret_2021-1-2</span></h3>
+<p>Respondents' placement of the Democratic presidential candidate on the 7-point liberal-conservative scale depends on their own self-placement: conservative respondents place the Democratic candidate further to the left than liberal respondents do (interpersonal incomparability of lib-con responses).</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span><br><span class="wave">2012</span><span class="stamp yes">yes</span><br><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS of the Democratic candidate's lib-con placement on respondent lib-con self-placement (bivariate, heteroskedasticity-robust SEs); claim holds if slope beta_1 is negative and significant; 2004 Final sample</td></tr>
+<tr><th>Source</th><td>Table 2 Panel A Column 1; pp. 189; 190</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Gouret_2021-2-1</span></h3>
+<p>Respondents' placement of the Republican presidential candidate on the 7-point liberal-conservative scale depends on their own self-placement: liberal respondents place the Republican candidate further to the right than conservative respondents do (interpersonal incomparability of lib-con responses).</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span><br><span class="wave">2012</span><span class="stamp yes">yes</span><br><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: conditional mean (and quartiles, box plots) of the Republican candidate's lib-con placement by respondent lib-con self-placement (1-7); claim read as mean placement higher (further right) among liberals (1-2) than among conservatives (6-7); unweighted as far as stated; 2004 Final sample</td></tr>
+<tr><th>Source</th><td>Figure 2 Panel C; pp. 189; 190</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-2-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Gouret_2021-2-2</span></h3>
+<p>Respondents' placement of the Republican presidential candidate on the 7-point liberal-conservative scale depends on their own self-placement: liberal respondents place the Republican candidate further to the right than conservative respondents do (interpersonal incomparability of lib-con responses).</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span><br><span class="wave">2012</span><span class="stamp yes">yes</span><br><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS of the Republican candidate's lib-con placement on respondent lib-con self-placement (bivariate, heteroskedasticity-robust SEs); claim holds if slope beta_1 is negative and significant; 2004 Final sample</td></tr>
+<tr><th>Source</th><td>Table 2 Panel A Column 3; pp. 189; 190</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-3-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Gouret_2021-3-1</span></h3>
+<p>The Downsian utility function (common intercept and common slope on Aldrich-McKelvey-corrected ideological distance across candidates) is rejected by voters' candidate feeling thermometers.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp no">no</span><br><span class="wave">2012</span><span class="stamp yes">yes</span><br><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: SUR (iterated Zellner ML) of candidate feeling thermometers on |x_j - a_i|^gamma with AM-corrected candidate locations and bliss points (gamma estimated); likelihood ratio test of the Downsian restrictions (delta_j = delta and lambda_j = lambda for all j) against the unconstrained model, with bootstrapped LR achieved significance level (B=999, AM scaling re-estimated in each draw); claim holds if the restrictions are rejected</td></tr>
+<tr><th>Source</th><td>Table 4 Column 2; pp. 194; 195; 197</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-4-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Gouret_2021-4-1</span></h3>
+<p>The additive valence utility function (candidate-specific intercepts but a common slope on Aldrich-McKelvey-corrected ideological distance) is rejected by voters' candidate feeling thermometers.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp no">no</span><br><span class="wave">2012</span><span class="stamp p10">p&lt;.10</span><br><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: SUR (iterated Zellner ML) of candidate feeling thermometers on |x_j - a_i|^gamma with AM-corrected candidate locations and bliss points (gamma estimated); likelihood ratio test of the additive valence restriction (lambda_j = lambda for all j) against the unconstrained model, with bootstrapped LR achieved significance level (B=999); claim holds if the restriction is rejected</td></tr>
+<tr><th>Source</th><td>Table 4 Column 3; pp. 194; 197</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-5-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Gouret_2021-5-1</span></h3>
+<p>The intensity valence utility function (utility = lambda_j (K - distance), with candidate-specific intensity lambda_j) is not rejected by voters' candidate feeling thermometers.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: SUR (iterated Zellner ML) of candidate feeling thermometers on |x_j - a_i|^gamma with AM-corrected locations (gamma estimated); likelihood ratio test of the intensity valence restriction (delta_j = K lambda_j + c) against the unconstrained model, with bootstrapped LR achieved significance level (B=999); null claim: holds if the restriction is not rejected</td></tr>
+<tr><th>Source</th><td>Table 4 Column 4; pp. 179; 195; 197; 210</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-6-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Gouret_2021-6-1</span></h3>
+<p>Voters' utility over candidates is not linear in Aldrich-McKelvey-corrected ideological distance: the estimated power gamma of distance is significantly below one (concave).</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span><br><span class="wave">2012</span><span class="stamp yes">yes</span><br><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: SUR (iterated Zellner ML) intensity valence model of candidate feeling thermometers on |x_j - a_i|^gamma with AM-corrected locations; test of H0: gamma = 1 via 99% CI from asymptotic SE (bootstrap percentile 99% CI, B=999, also reported); claim holds if gamma &lt; 1 and H0 rejected</td></tr>
+<tr><th>Source</th><td>Table 4 Column 4; p. 197</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-7-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Gouret_2021-7-1</span></h3>
+<p>Voters' utility over candidates is not quadratic in Aldrich-McKelvey-corrected ideological distance: the estimated power gamma of distance is significantly below two.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span><br><span class="wave">2012</span><span class="stamp yes">yes</span><br><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: SUR (iterated Zellner ML) intensity valence model of candidate feeling thermometers on |x_j - a_i|^gamma with AM-corrected locations; test of H0: gamma = 2 via 99% CI from asymptotic SE (bootstrap percentile 99% CI also reported); claim holds if gamma &lt; 2 and H0 rejected</td></tr>
+<tr><th>Source</th><td>Table 4 Column 4; p. 197</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Gouret_2021-8-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Gouret_2021-8-1</span></h3>
+<p>When liberal-conservative placements are taken at face value (distance = |self-placement - perceived candidate placement|), voters' utility over candidates is linear in distance: the estimated power gamma is not significantly different from one.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2008</span><span class="stamp yes">yes</span><br><span class="wave">2012</span><span class="stamp no">no</span><br><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: SUR (iterated Zellner ML) intensity valence model of candidate feeling thermometers on |a_i - x_ij|^gamma with respondent-specific placements taken at face value; test of H0: gamma = 1 via 95% CI from asymptotic SE; null claim: holds if gamma = 1 is not rejected</td></tr>
+<tr><th>Source</th><td>Table 7 Column 4; pp. 197; 211</td></tr>
+<tr><th>Paper waves</th><td>2004</td></tr>
+<tr><th>Extension waves</th><td>2008; 2012; 2016; 2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<hr>
+<p class="small">Built 09 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

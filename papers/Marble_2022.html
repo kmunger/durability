@@ -18,7 +18,7 @@
   .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
   .lede { font-size: 19px; }
   .authors { margin: 0 0 10px; }
-  .banner { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+  .banner { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #000; }
 
   table { border-collapse: collapse; width: 100%; }
   th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
@@ -27,8 +27,12 @@
   tr.total td { font-weight: bold; }
   table.list { font-size: 15px; line-height: 1.3; }
   table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
-  table.big td { font-size: 30px; font-weight: bold; text-align: center; }
-  table.big th { text-align: center; font-size: 15px; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
   .scroll { overflow-x: auto; }
   .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
   .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
@@ -70,10 +74,26 @@
   input, select { font-family: inherit; font-size: 16px; }
 
   @media (max-width: 600px) {
-    th, td { padding: 3px 4px; font-size: 14px; }
-    .wp { grid-template-columns: 1fr; } .wp .thumb { max-width: 180px; }
-    .row { grid-template-columns: 110px 1fr; }
-    table.big td { font-size: 22px; }
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
   }
 </style>
 </head>
@@ -318,7 +338,7 @@
 <tr><th>Coder confidence</th><td>high</td></tr>
 </table>
 <hr>
-<p class="small">Built 08 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+<p class="small">Built 09 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
 </body>
 </html>
 

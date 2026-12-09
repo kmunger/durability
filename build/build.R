@@ -11,11 +11,18 @@ if (Sys.getenv("DURABILITY_GITHUB") != "") GITHUB <- Sys.getenv("DURABILITY_GITH
 RESULTS <- file.path(GITHUB, "anes-durability-cleanroom_PRIVATE/results")
 STUDY_LIST <- file.path(GITHUB, "anes-durability-cleanroom/01_study_list/study_list.csv")
 
-# One folder per run, each with claims.csv and screening.csv. Add the p2rest folder once it is collected.
-RUNS <- c("scoring_p1all", "A0min_p2b1", "A0min_p2b2")
+# The combined agent codes for all 148 papers (five A0min runs, codebook 1.3)
+CLAIMS_FILE    <- file.path(RESULTS, "p148_combined/claims_all.csv")
+SCREENING_FILE <- file.path(RESULTS, "p148_combined/screening_all.csv")
+# Header figure, copied into assets/ on each build
+HEADER_SRC <- file.path(RESULTS, "wp_running_examples/fowler_nonvoter_gap.png")
+HEADER_CAPTION <- paste("Fowler (2015). Democratic share among non-voters minus voters, by ANES wave, unweighted, with 95% intervals.",
+  "Grey: waves in the paper. Blue: extension waves. Dashed: published pooled estimate (1952&ndash;2008) and pooled extension waves (2012&ndash;2024).",
+  "Dotted: new pool, 1952&ndash;2024.")
+HEADER_PAPER <- "Fowler_2015"
 
 TITLE   <- "Durability of ANES findings"
-AUTHORS <- "Kevin Munger, Mathieu Dubied, Marcos Echevarria, Fabian Pawelczyk, Sebasti&aacute;n Ram&iacute;rez Ruiz"
+AUTHORS <- "Kevin Munger, Mathieu Dubied, Marcos Echevarria-Eirea, Fabian Pawelczyk, Sebastian Ramirez-Ruiz"
 PDF       <- "paper/durability.pdf"    # the working paper
 THUMB     <- "paper/frontpage.png"     # its first page; made from the PDF if pdftools is installed
 PREPRINT_URL <- ""                     # preprint DOI or URL, if posted
@@ -23,13 +30,8 @@ REPO_URL  <- "https://github.com/kmunger/durability"
 
 # ---- read -------------------------------------------------------------------
 
-read_run <- function(run, file) {
-  d <- read.csv(file.path(RESULTS, run, file), stringsAsFactors = FALSE, na.strings = c("", "NA"))
-  d$run <- run
-  d
-}
-claims    <- do.call(rbind, lapply(RUNS, read_run, file = "claims.csv"))
-screening <- do.call(rbind, lapply(RUNS, read_run, file = "screening.csv"))
+claims    <- read.csv(CLAIMS_FILE, stringsAsFactors = FALSE, na.strings = c("", "NA"))
+screening <- read.csv(SCREENING_FILE, stringsAsFactors = FALSE, na.strings = c("", "NA"))
 studies   <- read.csv(STUDY_LIST, stringsAsFactors = FALSE, na.strings = c("", "NA"))
 
 stopifnot(!anyDuplicated(screening$paper_id), !anyDuplicated(claims$claim_id))
@@ -96,7 +98,7 @@ yn <- function(x) ifelse(is.na(x), "&ndash;", ifelse(x == 1, "yes", "no"))
 claims$key <- code_key(claims$holds_headline, claims$test_type)
 
 # ---- style ------------------------------------------------------------------
-# Early-web plain (as the PING page) with a punch card for a banner and for the register.
+# Early-web plain (as the PING page), with the register drawn on a punch card.
 
 CSS <- r"---(
   body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
@@ -112,7 +114,7 @@ CSS <- r"---(
   .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
   .lede { font-size: 19px; }
   .authors { margin: 0 0 10px; }
-  .banner { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+  .banner { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #000; }
 
   table { border-collapse: collapse; width: 100%; }
   th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
@@ -121,8 +123,12 @@ CSS <- r"---(
   tr.total td { font-weight: bold; }
   table.list { font-size: 15px; line-height: 1.3; }
   table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
-  table.big td { font-size: 30px; font-weight: bold; text-align: center; }
-  table.big th { text-align: center; font-size: 15px; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
   .scroll { overflow-x: auto; }
   .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
   .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
@@ -164,46 +170,31 @@ CSS <- r"---(
   input, select { font-family: inherit; font-size: 16px; }
 
   @media (max-width: 600px) {
-    th, td { padding: 3px 4px; font-size: 14px; }
-    .wp { grid-template-columns: 1fr; } .wp .thumb { max-width: 180px; }
-    .row { grid-template-columns: 110px 1fr; }
-    table.big td { font-size: 22px; }
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
   }
 )---"
 
-# Punch-card banner: an 80-column card with the title punched in Hollerith code and printed along the top.
-punchcard_svg <- function(text) {
-  text <- toupper(substr(text, 1, 80))
-  chars <- strsplit(text, "")[[1]]
-  rows <- c("12", "11", "0", as.character(1:9))
-  holes <- lapply(chars, function(ch) {
-    if (ch %in% LETTERS[1:9])   return(c("12", as.character(match(ch, LETTERS[1:9]))))
-    if (ch %in% LETTERS[10:18]) return(c("11", as.character(match(ch, LETTERS[10:18]))))
-    if (ch %in% LETTERS[19:26]) return(c("0", as.character(match(ch, LETTERS[19:26]) + 1)))
-    if (ch %in% as.character(0:9)) return(ch)
-    if (ch == "-") return("11")
-    if (ch == "/") return(c("0", "1"))
-    if (ch == ".") return(c("12", "3", "8"))
-    character(0)
-  })
-  W <- 738; H <- 325; x0 <- 22; dx <- 8.7; y0 <- 30; dy <- 24.4
-  cx <- x0 + (0:79) * dx
-  ry <- setNames(y0 + (0:11) * dy, rows)
-  out <- c(sprintf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="%s">', W, H, text),
-    sprintf('<path d="M20 0.5 H%.1f V%.1f H0.5 V20 Z" fill="#f3e6c4" stroke="#000" stroke-width="1"/>', W - 0.5, H - 0.5),
-    sprintf('<text x="%s" y="16" font-family="Courier New, monospace" font-size="10" text-anchor="middle" fill="#000">%s</text>',
-            paste(sprintf("%.1f", cx[seq_along(chars)]), collapse = " "), esc(paste(chars, collapse = ""))))
-  for (r in as.character(0:9)) {
-    digs <- vapply(seq_len(80), function(j) if (j <= length(chars) && r %in% holes[[j]]) " " else r, "")
-    out <- c(out, sprintf('<text x="%s" y="%.1f" font-family="Courier New, monospace" font-size="8" text-anchor="middle" fill="#b3261e" xml:space="preserve">%s</text>',
-                          paste(sprintf("%.1f", cx), collapse = " "), ry[[r]] + 3, paste(digs, collapse = "")))
-  }
-  for (j in seq_along(chars)) for (r in holes[[j]])
-    out <- c(out, sprintf('<rect x="%.1f" y="%.1f" width="5" height="12" fill="#000"/>', cx[j] - 2.5, ry[[r]] - 6))
-  c(out, "</svg>")
-}
 dir.create("assets", showWarnings = FALSE)
-writeLines(punchcard_svg("DURABILITY OF ANES FINDINGS 1948-2024"), "assets/punchcard.svg")
+if (file.exists(HEADER_SRC)) invisible(file.copy(HEADER_SRC, "assets/header.png", overwrite = TRUE))
 
 NAV <- function(root) paste0('<p>[ <a href="', root, 'index.html">home</a> | <a href="', root, 'claims.html">claims</a> | <a href="',
   root, 'papers.html">papers</a> | <a href="', root, PDF, '">working paper</a> ]</p>')
@@ -224,6 +215,7 @@ page <- function(path, title, body, root = "", here = "", narrow = FALSE) {
 
 n_screened <- nrow(screening)
 n_papers_c <- length(unique(claims$paper_id))
+n_tech     <- sum(screening$technically_extendable == 1, na.rm = TRUE)
 n_claims   <- nrow(claims)
 n_ext      <- sum(claims$key != "na")
 n_yes      <- sum(claims$key == "yes")
@@ -277,7 +269,8 @@ card_rows <- vapply(ord$paper_id, function(id) {
   paste0('<div class="row"><a class="lab" href="', paper_url(id), '">', short_cite(id), '</a><div class="holes">', holes, '</div></div>')
 }, "")
 
-index <- paste0('<img class="banner" src="assets/punchcard.svg" alt="A punch card reading DURABILITY OF ANES FINDINGS 1948-2024">
+index <- paste0('<a href="', paper_url(HEADER_PAPER), '"><img class="banner" src="assets/header.png" alt="', esc(gsub("&ndash;", "-", HEADER_CAPTION)), '"></a>
+<p class="caption">', HEADER_CAPTION, '</p>
 <center>
 <h1>', TITLE, '</h1>
 <p class="authors">', AUTHORS, '</p>
@@ -295,10 +288,24 @@ Same model, same coding, same weights as the original authors. Only the data are
 </div>
 </div>
 
-<table class="big">
-<tr><th>Papers screened</th><th>Papers extended</th><th>Claims coded</th><th>Extended claims that hold</th></tr>
-<tr><td>', n_screened, '</td><td>', n_papers_c, '</td><td>', fmt(n_claims), '</td><td style="color:#b3261e">', pct(n_yes, n_ext), '</td></tr>
-</table>
+<h2 id="durability">What durability is</h2>
+<p>Put another way: replication is just the special case of durability in which the world is assumed not to move.
+This is a very strong assumption, one that cuts against the &ldquo;agnostic impulse&rdquo; of the causal revolution (Munger, 2023).
+If we prefer not to make this assumption, then finding that a claim is not durable tells us little about the quality or validity of the original study.</p>
+<p>A claim is published on ANES data from a window of waves ending in some year. Its durability at a horizon of <i>h</i> years is the result of
+re-running the published test on the ANES waves released in the <i>h</i> years after, with as much as possible the same population, instrument
+and specification, and comparing the result to the original. The standard is the one the authors set for themselves: a formal claim holds if the
+re-run estimate has the claimed sign and is statistically significant, and a descriptive claim holds if the pattern the authors describe is still there.
+The estimate does not have to match the original in magnitude.</p>
+<p>Durability is defined only for claims that are <i>conceptually extendable</i>, not tied to a one-time event, and <i>technically extendable</i>:
+the later ANES waves still carry the items the test needs. A claim that fails the second test could become extendable again if the ANES brought the items back.</p>
+
+<div class="big">
+<div><b>', n_screened, '</b><span>papers screened</span></div>
+<div><b>', n_tech, '</b><span>papers extendable</span></div>
+<div><b>', fmt(n_claims), '</b><span>claims coded</span></div>
+<div><b style="color:#b3261e">', pct(n_yes, n_ext), '</b><span>of extended claims hold</span></div>
+</div>
 
 <h2 id="register">The register</h2>
 <p class="key"><span><i class="h yes"></i> holds</span><span><i class="h p10"></i> p&lt;.10 only</span><span><i class="h no"></i> does not hold</span><span><i class="h na"></i> not extended</span></p>
@@ -342,12 +349,12 @@ test_line <- function(r) {
 claim_rows <- vapply(seq_len(nrow(claims)), function(i) {
   r <- claims[i, ]
   paste0('<tr data-t="', r$claim_temporality, '" data-h="', r$key, '">',
-    '<td><a href="', paper_url(r$paper_id), '#', esc(r$claim_id), '">', short_cite(r$paper_id), '</a></td>',
-    '<td>', esc(r$anes_claim), '<span class="sub">', test_line(r), '</span></td>',
-    '<td>', TEMPORALITY[[r$claim_temporality]], '<span class="sub">', esc(r$test_type), '</span></td>',
-    '<td class="mono small">', esc(r$paper_waves), '</td>',
-    '<td>', stamp(r$key), '</td>',
-    '<td>', by_wave(r$year_claims, r$test_type), '</td></tr>')
+    '<td class="c"><a href="', paper_url(r$paper_id), '#', esc(r$claim_id), '">', short_cite(r$paper_id), '</a></td>',
+    '<td class="c">', esc(r$anes_claim), '<span class="sub">', test_line(r), '</span></td>',
+    '<td data-l="Type">', TEMPORALITY[[r$claim_temporality]], '<span class="sub">', esc(r$test_type), '</span></td>',
+    '<td class="mono small" data-l="Paper waves">', esc(r$paper_waves), '</td>',
+    '<td data-l="Holds">', stamp(r$key), '</td>',
+    '<td data-l="By wave">', by_wave(r$year_claims, r$test_type), '</td></tr>')
 }, "")
 
 claims_body <- paste0('<p class="kicker">', fmt(n_claims), ' claims &middot; ', n_papers_c, ' papers</p>
@@ -362,20 +369,33 @@ See <a href="index.html">how claims are coded</a>.</p>
   paste0('<option value="', names(LABEL), '">', LABEL, '</option>', collapse = ""), '</select>
 <span><span id="n">', fmt(n_claims), '</span> shown</span>
 </div>
-<div class="scroll"><table class="list" id="claims">
+<div class="scroll"><table class="list stack" id="claims">
 <thead><tr><th>Paper</th><th>Claim</th><th>Type</th><th>Paper waves</th><th>Holds</th><th>By wave</th></tr></thead>
 <tbody>
 ', paste(claim_rows, collapse = "\n"), '
 </tbody></table></div>
 <script>
 var rows = Array.prototype.slice.call(document.querySelectorAll("#claims tbody tr"));
+var cells = [];
+rows.forEach(function (r) {
+  Array.prototype.forEach.call(r.querySelectorAll("td.c"), function (c) { cells.push([r, c, c.innerHTML]); });
+});
+function mk(t, q) {
+  var lt = t.toLowerCase(), out = "", i = 0, j;
+  while ((j = lt.indexOf(q, i)) > -1) { out += t.slice(i, j) + "<mark>" + t.slice(j, j + q.length) + "</mark>"; i = j + q.length; }
+  return out + t.slice(i);
+}
 function f() {
-  var q = document.getElementById("q").value.toLowerCase(),
+  var q = document.getElementById("q").value.toLowerCase().trim(),
       t = document.getElementById("t").value, h = document.getElementById("h").value, n = 0;
   rows.forEach(function (r) {
     var ok = (!q || r.textContent.toLowerCase().indexOf(q) > -1) &&
              (!t || r.getAttribute("data-t") == t) && (!h || r.getAttribute("data-h") == h);
     r.style.display = ok ? "" : "none"; if (ok) n++;
+  });
+  cells.forEach(function (x) {
+    if (q.length < 2 || x[0].style.display == "none") { if (x[1].innerHTML != x[2]) x[1].innerHTML = x[2]; return; }
+    x[1].innerHTML = x[2].split(/(<[^>]*>)/).map(function (p, k) { return k % 2 ? p : mk(p, q); }).join("");
   });
   document.getElementById("n").textContent = n.toLocaleString("en");
 }
@@ -391,15 +411,15 @@ paper_rows <- vapply(screening$paper_id, function(id) {
   cnt <- function(k) sum(d$key == k)
   paste0('<tr><td><a href="', paper_url(id), '">', short_cite(id), '</a></td>',
     '<td>', esc(s$title), '<span class="sub">', esc(s$journal), '</span></td>',
-    '<td class="mono small">', yn(sc$conceptually_extendable), ' / ', yn(sc$technically_extendable), '</td>',
-    '<td class=n>', nrow(d), '</td><td class=n>', cnt("yes"), '</td><td class=n>', cnt("p10"),
-    '</td><td class=n style="color:var(--red)">', cnt("no"), '</td></tr>')
+    '<td class="mono small" data-l="Extendable">', yn(sc$conceptually_extendable), ' / ', yn(sc$technically_extendable), '</td>',
+    '<td class=n data-l="Claims">', nrow(d), '</td><td class=n data-l="Holds">', cnt("yes"), '</td><td class=n data-l="p&lt;.10">', cnt("p10"),
+    '</td><td class=n style="color:#b3261e" data-l="Does not hold">', cnt("no"), '</td></tr>')
 }, "")
 
 papers_body <- paste0('<p class="kicker">', n_screened, ' papers screened</p>
 <h1 class="page">Papers</h1>
 <p>Extendable: conceptually / technically.</p>
-<div class="scroll"><table class="list">
+<div class="scroll"><table class="list stack">
 <thead><tr><th>Paper</th><th>Title</th><th>Extendable</th><th class=n>Claims</th>
 <th class=n>Holds</th><th class=n>p&lt;.10</th><th class=n>Does not hold</th></tr></thead>
 <tbody>

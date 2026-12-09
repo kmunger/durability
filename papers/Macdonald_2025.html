@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macdonald (2026) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
+         max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 30px; margin: 10px 0 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  h3 { font-size: 18px; margin: 28px 0 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  tt, .mono { font-family: "Courier New", Courier, monospace; }
+  .small { font-size: 14px; }
+  .faint { color: #555; }
+  .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
+  .lede { font-size: 19px; }
+  .authors { margin: 0 0 10px; }
+  .banner { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #000; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  tr.total td { font-weight: bold; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
+  .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
+
+  /* working paper box */
+  .wp { display: grid; grid-template-columns: 170px 1fr; gap: 22px; border: 1px solid #000; padding: 14px; margin: 22px 0; }
+  .wp .big { font-size: 28px; font-weight: bold; line-height: 1.2; }
+  .wp .thumb { display: block; border: 1px solid #000; color: #000; text-decoration: none; }
+  .wp .thumb img { display: block; width: 100%; height: auto; }
+  .ph { aspect-ratio: 8.5 / 11; padding: 16px 14px; position: relative; overflow: hidden; background: #fff; }
+  .ph .t { font-weight: bold; font-size: 11px; text-align: center; line-height: 1.2; margin-top: 8px; }
+  .ph .a { font-size: 6px; text-align: center; margin: 4px 0 10px; }
+  .ph i { display: block; height: 3px; background: #ccc; margin: 0 2px 4px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 9px; }
+  .ph .st { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 2px solid #b3261e; color: #b3261e; font-family: "Courier New", Courier, monospace; font-weight: bold;
+            font-size: 11px; padding: 2px 6px; background: #fff; white-space: nowrap; }
+
+  /* the register, drawn on a card */
+  .key { font-size: 15px; }
+  .key span { margin-right: 16px; white-space: nowrap; }
+  .card { background: #f3e6c4; border: 1px solid #000; padding: 12px 14px 10px;
+          clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px); }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: start; }
+  .row .lab { font-family: "Courier New", Courier, monospace; font-size: 12px; text-align: right; white-space: nowrap;
+              overflow: hidden; text-overflow: ellipsis; line-height: 15px; text-decoration: none; }
+  .row .lab:hover { text-decoration: underline; }
+  .holes { display: flex; flex-wrap: wrap; gap: 2px; padding-top: 1px; }
+  .h { display: inline-block; width: 6px; height: 12px; }
+  .h.yes { background: #000; } .h.p10 { background: #888; } .h.no { background: #b3261e; }
+  .h.na { border: 1px solid #b9a77a; box-sizing: border-box; }
+  .caption { font-size: 14px; color: #444; }
+
+  .stamp { display: inline-block; font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: bold;
+           text-transform: uppercase; padding: 0 4px; border: 1px solid currentColor; white-space: nowrap; }
+  .stamp.yes { color: #000; } .stamp.p10 { color: #666; } .stamp.no { color: #b3261e; } .stamp.na { color: #888; border-style: dashed; }
+  .claim-head { display: flex; gap: 10px; align-items: baseline; }
+  .controls { margin: 0 0 14px; }
+  input, select { font-family: inherit; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
+  }
+</style>
+</head>
+<body>
+<p class="kicker"><a href="../index.html">Durability of ANES findings</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../paper/durability.pdf">working paper</a> ]</p><p class="kicker"><a href="../papers.html">Papers</a> / Politics, Groups, and Identities</p><h1 class="page">Macdonald (2026)</h1>
+<p class="lede">&ldquo;The political consequences of public attitudes toward ‘Legal’ vs. ‘Illegal’ immigrants.&rdquo;</p><p class="authors">Macdonald, David. 2026. <i>Politics, Groups, and Identities</i>. <a href="https://doi.org/10.1080/21565503.2025.2481559">doi:10.1080/21565503.2025.2481559</a></p>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (27)</h2>
+<h3 id="Macdonald_2025-1-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-1-1</span></h3>
+<p>Americans feel more warmly toward 'legal' immigrants than toward 'illegal' immigrants.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: difference between weighted mean feeling thermometers toward 'legal' and 'illegal' immigrants (0-100), Form 2 respondents with valid weight; no test printed, the 95% CIs of the two means do not overlap, so a test of the difference is the test (4.9 group means)</td></tr>
+<tr><th>Source</th><td>p. 149; pp. 147; 149; 160</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2025-2-1</span></h3>
+<p>Warmer feelings toward 'illegal' immigrants are associated with more pro-immigration policy preferences.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS with robust SEs, unweighted (do-file has no weight for Table 3), Form 2 respondents with valid weight; DV preferred immigration levels (immignum) (7-point, rescaled 0-1); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls Republican (vs. Democrat/Independent), age, female, White non-Hispanic, college degree; coefficient on FT 'illegal immigrants'</td></tr>
+<tr><th>Source</th><td>Table 3 Model 3; Table B8 Model 3; pp. 148; 154; 155; 157</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-2-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2025-2-2</span></h3>
+<p>Warmer feelings toward 'illegal' immigrants are associated with more pro-immigration policy preferences.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS with robust SEs, unweighted (do-file has no weight for Table 3), Form 2 respondents with valid weight; DV support for allowing refugees (refugees) (7-point, rescaled 0-1); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls Republican (vs. Democrat/Independent), age, female, White non-Hispanic, college degree; coefficient on FT 'illegal immigrants'</td></tr>
+<tr><th>Source</th><td>Table 3 Model 6; Table B8 Model 6; pp. 148; 154; 155; 157</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Extension waves</th><td>2020</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-3-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-3-1</span></h3>
+<p>Feelings toward 'legal' immigrants are not associated with pro-immigration policy preferences once feelings toward 'illegal' immigrants are taken into account.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS with robust SEs, unweighted (do-file has no weight for Table 3), Form 2 respondents with valid weight; DV preferred immigration levels (immignum) (7-point, rescaled 0-1); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls Republican (vs. Democrat/Independent), age, female, White non-Hispanic, college degree; coefficient on FT 'legal immigrants' (null claim)</td></tr>
+<tr><th>Source</th><td>Table 3 Model 3; Table B8 Model 3; pp. 148; 154; 155</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-3-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-3-2</span></h3>
+<p>Feelings toward 'legal' immigrants are not associated with pro-immigration policy preferences once feelings toward 'illegal' immigrants are taken into account.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS with robust SEs, unweighted (do-file has no weight for Table 3), Form 2 respondents with valid weight; DV support for allowing refugees (refugees) (7-point, rescaled 0-1); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls Republican (vs. Democrat/Independent), age, female, White non-Hispanic, college degree; coefficient on FT 'legal immigrants' (null claim)</td></tr>
+<tr><th>Source</th><td>Table 3 Model 6; Table B8 Model 6; pp. 148; 154; 155</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-4-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-4-1</span></h3>
+<p>Feelings toward 'illegal' immigrants are more strongly associated with pro-immigration policy preferences than feelings toward 'legal' immigrants.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS with robust SEs, unweighted (do-file has no weight for Table 3), Form 2 respondents with valid weight; DV preferred immigration levels (immignum) (7-point, rescaled 0-1); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls Republican (vs. Democrat/Independent), age, female, White non-Hispanic, college degree; comparison of the FT 'illegal' and FT 'legal' coefficients from the same model (no test printed; 95% CIs do not overlap, so a test of the difference of coefficients)</td></tr>
+<tr><th>Source</th><td>Table 3 Model 3; Table B8 Model 3; pp. 147; 154; 160</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-4-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-4-2</span></h3>
+<p>Feelings toward 'illegal' immigrants are more strongly associated with pro-immigration policy preferences than feelings toward 'legal' immigrants.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS with robust SEs, unweighted (do-file has no weight for Table 3), Form 2 respondents with valid weight; DV support for allowing refugees (refugees) (7-point, rescaled 0-1); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls Republican (vs. Democrat/Independent), age, female, White non-Hispanic, college degree; comparison of the FT 'illegal' and FT 'legal' coefficients from the same model (no test printed; 95% CIs do not overlap, so a test of the difference of coefficients)</td></tr>
+<tr><th>Source</th><td>Table 3 Model 6; Table B8 Model 6; pp. 147; 154; 160</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-5-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2025-5-1</span></h3>
+<p>Warmer feelings toward 'illegal' immigrants are associated with less favorable evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Biden (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'illegal immigrants' (negative expected)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 1; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-5-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-5-2</span></h3>
+<p>Warmer feelings toward 'illegal' immigrants are associated with less favorable evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Buttigieg (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'illegal immigrants' (negative expected)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 2; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-5-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2025-5-3</span></h3>
+<p>Warmer feelings toward 'illegal' immigrants are associated with less favorable evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Harris (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'illegal immigrants' (negative expected)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 3; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-5-4" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-5-4</span></h3>
+<p>Warmer feelings toward 'illegal' immigrants are associated with less favorable evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Sanders (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'illegal immigrants' (negative expected)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 4; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-5-5" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-5-5</span></h3>
+<p>Warmer feelings toward 'illegal' immigrants are associated with less favorable evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Warren (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'illegal immigrants' (negative expected)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 5; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-6-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-6-1</span></h3>
+<p>Feelings toward 'legal' immigrants are not associated with evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Biden (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'legal immigrants' (null claim)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 1; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-6-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-6-2</span></h3>
+<p>Feelings toward 'legal' immigrants are not associated with evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Buttigieg (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'legal immigrants' (null claim)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 2; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-6-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-6-3</span></h3>
+<p>Feelings toward 'legal' immigrants are not associated with evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Harris (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'legal immigrants' (null claim)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 3; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-6-4" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-6-4</span></h3>
+<p>Feelings toward 'legal' immigrants are not associated with evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Sanders (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'legal immigrants' (null claim)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 4; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-6-5" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-6-5</span></h3>
+<p>Feelings toward 'legal' immigrants are not associated with evaluations of Donald Trump relative to Democratic presidential candidates.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Warren (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); coefficient on FT 'legal immigrants' (null claim)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 5; pp. 148; 155; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-7-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-7-1</span></h3>
+<p>Feelings toward 'illegal' immigrants are more strongly associated with evaluations of Donald Trump relative to Democratic presidential candidates than feelings toward 'legal' immigrants.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Biden (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); comparison of the FT 'illegal' and FT 'legal' coefficients (magnitude) from the same model (no test printed; 95% CIs do not overlap, so a test of the difference of coefficients)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 1; pp. 147; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-7-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-7-2</span></h3>
+<p>Feelings toward 'illegal' immigrants are more strongly associated with evaluations of Donald Trump relative to Democratic presidential candidates than feelings toward 'legal' immigrants.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Buttigieg (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); comparison of the FT 'illegal' and FT 'legal' coefficients (magnitude) from the same model (no test printed; 95% CIs do not overlap, so a test of the difference of coefficients)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 2; pp. 147; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-7-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-7-3</span></h3>
+<p>Feelings toward 'illegal' immigrants are more strongly associated with evaluations of Donald Trump relative to Democratic presidential candidates than feelings toward 'legal' immigrants.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Harris (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); comparison of the FT 'illegal' and FT 'legal' coefficients (magnitude) from the same model (no test printed; 95% CIs do not overlap, so a test of the difference of coefficients)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 3; pp. 147; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-7-4" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-7-4</span></h3>
+<p>Feelings toward 'illegal' immigrants are more strongly associated with evaluations of Donald Trump relative to Democratic presidential candidates than feelings toward 'legal' immigrants.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Sanders (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); comparison of the FT 'illegal' and FT 'legal' coefficients (magnitude) from the same model (no test printed; 95% CIs do not overlap, so a test of the difference of coefficients)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 4; pp. 147; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-7-5" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-7-5</span></h3>
+<p>Feelings toward 'illegal' immigrants are more strongly associated with evaluations of Donald Trump relative to Democratic presidential candidates than feelings toward 'legal' immigrants.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: weighted OLS (pweight = Weight, robust SEs), DV FT Trump minus FT Warren (-100 to +100); IV FT 'illegal immigrants' (0-1) with FT 'legal immigrants' (0-1) in the same model; controls policy conservatism (10-item index), retrospective national economy, 7-point party ID (all 0-1); comparison of the FT 'illegal' and FT 'legal' coefficients (magnitude) from the same model (no test printed; 95% CIs do not overlap, so a test of the difference of coefficients)</td></tr>
+<tr><th>Source</th><td>Table 4 Model 5; pp. 147; 156</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-8-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-8-1</span></h3>
+<p>Feelings toward both 'legal' and 'illegal' immigrants are positively correlated with feelings toward Mexico.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: Pearson correlation (unweighted, Form 2 respondents with valid weight) between FT 'legal immigrants' and FT Mexico, significance at p&lt;0.05</td></tr>
+<tr><th>Source</th><td>Table 6; p. 159</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-8-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-8-2</span></h3>
+<p>Feelings toward both 'legal' and 'illegal' immigrants are positively correlated with feelings toward Mexico.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: Pearson correlation (unweighted, Form 2 respondents with valid weight) between FT 'illegal immigrants' and FT Mexico, significance at p&lt;0.05</td></tr>
+<tr><th>Source</th><td>Table 6; p. 159</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-9-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Macdonald_2025-9-1</span></h3>
+<p>Feelings toward 'illegal' immigrants are more strongly correlated with feelings toward Mexico than feelings toward 'legal' immigrants are.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: comparison of two Pearson correlations with FT Mexico (FT 'illegal immigrants' vs FT 'legal immigrants'), unweighted, Form 2 respondents with valid weight; no test of the difference</td></tr>
+<tr><th>Source</th><td>Table 6; p. 159</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Macdonald_2025-10-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Macdonald_2025-10-1</span></h3>
+<p>The association between feelings toward 'illegal' immigrants and pro-immigration policy preferences is stronger among respondents who are more interested in politics.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS with robust SEs, DV preferred immigration levels (immignum) (0-1); FT 'illegal immigrants' (0-1) x political interest (newsint, 0-1) interaction; controls FT 'legal immigrants', age, female, White, college, Republican and state fixed effects (as stated in the Table B4 note; no code in package; weighting not stated)</td></tr>
+<tr><th>Source</th><td>Table B4 Model 1; pp. 159; 160</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Macdonald_2025-10-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Macdonald_2025-10-2</span></h3>
+<p>The association between feelings toward 'illegal' immigrants and pro-immigration policy preferences is stronger among respondents who are more interested in politics.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: OLS with robust SEs, DV support for allowing refugees (refugees) (0-1); FT 'illegal immigrants' (0-1) x political interest (newsint, 0-1) interaction; controls FT 'legal immigrants', age, female, White, college, Republican and state fixed effects (as stated in the Table B4 note; no code in package; weighting not stated)</td></tr>
+<tr><th>Source</th><td>Table B4 Model 2; pp. 159; 160</td></tr>
+<tr><th>Paper waves</th><td>2019</td></tr>
+<tr><th>Extension waves</th><td>2020</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<hr>
+<p class="small">Built 09 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

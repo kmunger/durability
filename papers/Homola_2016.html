@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homola et al. (2016) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
+         max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 30px; margin: 10px 0 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  h3 { font-size: 18px; margin: 28px 0 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  tt, .mono { font-family: "Courier New", Courier, monospace; }
+  .small { font-size: 14px; }
+  .faint { color: #555; }
+  .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
+  .lede { font-size: 19px; }
+  .authors { margin: 0 0 10px; }
+  .banner { display: block; width: 100%; height: auto; margin: 0 auto; border: 1px solid #000; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  tr.total td { font-weight: bold; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
+  .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
+
+  /* working paper box */
+  .wp { display: grid; grid-template-columns: 170px 1fr; gap: 22px; border: 1px solid #000; padding: 14px; margin: 22px 0; }
+  .wp .big { font-size: 28px; font-weight: bold; line-height: 1.2; }
+  .wp .thumb { display: block; border: 1px solid #000; color: #000; text-decoration: none; }
+  .wp .thumb img { display: block; width: 100%; height: auto; }
+  .ph { aspect-ratio: 8.5 / 11; padding: 16px 14px; position: relative; overflow: hidden; background: #fff; }
+  .ph .t { font-weight: bold; font-size: 11px; text-align: center; line-height: 1.2; margin-top: 8px; }
+  .ph .a { font-size: 6px; text-align: center; margin: 4px 0 10px; }
+  .ph i { display: block; height: 3px; background: #ccc; margin: 0 2px 4px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 9px; }
+  .ph .st { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 2px solid #b3261e; color: #b3261e; font-family: "Courier New", Courier, monospace; font-weight: bold;
+            font-size: 11px; padding: 2px 6px; background: #fff; white-space: nowrap; }
+
+  /* the register, drawn on a card */
+  .key { font-size: 15px; }
+  .key span { margin-right: 16px; white-space: nowrap; }
+  .card { background: #f3e6c4; border: 1px solid #000; padding: 12px 14px 10px;
+          clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px); }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: start; }
+  .row .lab { font-family: "Courier New", Courier, monospace; font-size: 12px; text-align: right; white-space: nowrap;
+              overflow: hidden; text-overflow: ellipsis; line-height: 15px; text-decoration: none; }
+  .row .lab:hover { text-decoration: underline; }
+  .holes { display: flex; flex-wrap: wrap; gap: 2px; padding-top: 1px; }
+  .h { display: inline-block; width: 6px; height: 12px; }
+  .h.yes { background: #000; } .h.p10 { background: #888; } .h.no { background: #b3261e; }
+  .h.na { border: 1px solid #b9a77a; box-sizing: border-box; }
+  .caption { font-size: 14px; color: #444; }
+
+  .stamp { display: inline-block; font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: bold;
+           text-transform: uppercase; padding: 0 4px; border: 1px solid currentColor; white-space: nowrap; }
+  .stamp.yes { color: #000; } .stamp.p10 { color: #666; } .stamp.no { color: #b3261e; } .stamp.na { color: #888; border-style: dashed; }
+  .claim-head { display: flex; gap: 10px; align-items: baseline; }
+  .controls { margin: 0 0 14px; }
+  input, select { font-family: inherit; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
+  }
+</style>
+</head>
+<body>
+<p class="kicker"><a href="../index.html">Durability of ANES findings</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../paper/durability.pdf">working paper</a> ]</p><p class="kicker"><a href="../papers.html">Papers</a> / Electoral Studies</p><h1 class="page">Homola et al. (2016)</h1>
+<p class="lede">&ldquo;A measure of survey mode differences.&rdquo;</p><p class="authors">Homola, Jonathan; Jackson, Natalie; Gill, Jeff. 2016. <i>Electoral Studies</i>. <a href="https://doi.org/10.1016/j.electstud.2016.06.010">doi:10.1016/j.electstud.2016.06.010</a></p>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (18)</h2>
+<h3 id="Homola_2016-1-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-1-1</span></h3>
+<p>Responses to 0-100 feeling thermometer and percentage items are more dispersed (higher Shannon entropy) among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: two-sided Welch t-test of the difference in mean item entropy (Internet vs face-to-face) across the 101-point items (k=49) asked identically in both modes; unweighted item response distributions, missing codes set to NA</td></tr>
+<tr><th>Source</th><td>Table 2; pp. 255; 260; 265; 266</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-1-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-1-2</span></h3>
+<p>Responses to 0-100 feeling thermometer and percentage items are more dispersed (higher Shannon entropy) among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: item-level entropy difference (Internet minus face-to-face) for each 101-point item; pattern holds if the difference is positive for almost all items (2012: all but 2 items) and the distribution of differences is centered above zero</td></tr>
+<tr><th>Source</th><td>Figure 4; Figure 3; Table 5; pp. 255; 260; 265; 266</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Homola_2016-2-1</span></h3>
+<p>Mean response entropy does not differ between Internet and face-to-face respondents for 2-3, 4-5 and 7-11 point Likert items</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>formal: two-sided Welch t-tests of the difference in mean item entropy (Internet vs face-to-face), separately for 2-3 point (k=232), 4-5 point (k=155) and 7-11 point (k=78) items asked identically in both modes; null claim, holds only if no group differs at p&lt;0.10</td></tr>
+<tr><th>Source</th><td>Table 2; p. 260</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-3-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-3-1</span></h3>
+<p>Within each scale-length group of items, the highest item entropies are greater among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: comparison of the maximum item entropy per mode within each scale group (2-3, 4-5, 7-11, 101 points), and of the top-5 ranked item entropies per mode (rank by rank); holds if the Internet value is greater in every group</td></tr>
+<tr><th>Source</th><td>Table 2; Table 3; Table 4; pp. 260; 261</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-4-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Homola_2016-4-1</span></h3>
+<p>Median responses differ only slightly between Internet and face-to-face respondents relative to the length of the response scale</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: bootstrap mean (5000 resamples) of item medians per mode within each scale group (2-3, 4-5, 7-11, 101 points); difference compared with the scale range; Table 1 also reports t-tests of bootstrap means (all p&lt;0.001) that the authors set aside as small in effect size</td></tr>
+<tr><th>Source</th><td>Table 1; pp. 255; 259; 265; 266</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-5-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-5-1</span></h3>
+<p>The largest entropy differences favoring Internet respondents grow relative to those favoring face-to-face respondents as scales become more granular: for 2-5 point items the most extreme difference favors face-to-face, for 7-11 and 101-point items it favors the Internet</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: within each scale group, compare the absolute value of the most negative (F2F-favoring) and most positive (Internet-favoring) item entropy difference (Internet minus F2F)</td></tr>
+<tr><th>Source</th><td>Table 5; p. 261</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-6-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-6-1</span></h3>
+<p>The feeling thermometer for the Democratic presidential candidate shows higher response entropy among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: entropy of the Democratic presidential candidate thermometer (ftpo_pres) in the Internet sample minus the face-to-face sample</td></tr>
+<tr><th>Source</th><td>Table 5; Table 4; p. 256</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-7-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Homola_2016-7-1</span></h3>
+<p>The 0-100 percent-chance-of-voting items show higher response entropy among face-to-face respondents than among Internet respondents</p>
+<table class="kv">
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: entropy of the percent-chance-of-voting items (pctlikely_whatpct2, likelypct_whatpct1) in the Internet sample minus the face-to-face sample; holds if negative for both items</td></tr>
+<tr><th>Source</th><td>Table 5; p. 263</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Homola_2016-8-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Homola_2016-8-1</span></h3>
+<p>Among ordinal (non-0-100) items on controversial issues (support for the Tea Party, laws against gay/lesbian job discrimination, abortion), response entropy is higher among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: entropy (Internet minus face-to-face) of the items named by the authors: tea_suppln, gayrt_discstd_x, abort_sex_x; summary claim read as stated, holds if the difference is positive for most of the named items available</td></tr>
+<tr><th>Source</th><td>Table 5; pp. 262; 263</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-9-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Homola_2016-9-1</span></h3>
+<p>The child-rearing item on considerate vs well-behaved children shows higher response entropy among face-to-face respondents than among Internet respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: entropy of auth_consid (Internet minus face-to-face); holds if negative</td></tr>
+<tr><th>Source</th><td>Table 5; p. 262</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-10-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Homola_2016-10-1</span></h3>
+<p>Preferences on federal spending on public schools show higher response entropy among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: entropy of fedspend_schools (Internet minus face-to-face); holds if positive</td></tr>
+<tr><th>Source</th><td>Table 5; p. 262</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-11-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-11-1</span></h3>
+<p>The negative association between identifying as Black and Republican presidential vote is weaker (smaller in absolute value) among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: weighted logit of Republican (vs Democratic) presidential vote estimated separately for face-to-face (weight_ftf) and Internet (weight_web) samples, multiple imputation (mice, m=10); covariates gender, age, Black, Hispanic, 7-pt party ID, 7-pt ideology, interest (1 always-5 never), FT spouse of Democratic candidate, FT illegal immigrants, egal_worryless; comparison of the dem_racecps_black coefficients across the two mode models (no formal test)</td></tr>
+<tr><th>Source</th><td>Table 6; p. 263</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-12-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-12-1</span></h3>
+<p>The negative association between identifying as Hispanic and Republican presidential vote is weaker (smaller in absolute value) among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: weighted logit of Republican (vs Democratic) presidential vote estimated separately for face-to-face (weight_ftf) and Internet (weight_web) samples, multiple imputation (mice, m=10); covariates gender, age, Black, Hispanic, 7-pt party ID, 7-pt ideology, interest (1 always-5 never), FT spouse of Democratic candidate, FT illegal immigrants, egal_worryless; comparison of the dem_hisp coefficients across the two mode models (no formal test)</td></tr>
+<tr><th>Source</th><td>Table 6; pp. 263; 264</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-13-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-13-1</span></h3>
+<p>The positive association between Republican party identification and Republican presidential vote is stronger among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: weighted logit of Republican (vs Democratic) presidential vote estimated separately for face-to-face (weight_ftf) and Internet (weight_web) samples, multiple imputation (mice, m=10); covariates gender, age, Black, Hispanic, 7-pt party ID, 7-pt ideology, interest (1 always-5 never), FT spouse of Democratic candidate, FT illegal immigrants, egal_worryless; comparison of the pid_x coefficients across the two mode models (no formal test)</td></tr>
+<tr><th>Source</th><td>Table 6; pp. 263; 264</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-14-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Homola_2016-14-1</span></h3>
+<p>The positive association between conservative ideology and Republican presidential vote is weaker among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: weighted logit of Republican (vs Democratic) presidential vote estimated separately for face-to-face (weight_ftf) and Internet (weight_web) samples, multiple imputation (mice, m=10); covariates gender, age, Black, Hispanic, 7-pt party ID, 7-pt ideology, interest (1 always-5 never), FT spouse of Democratic candidate, FT illegal immigrants, egal_worryless; comparison of the libcpre_self coefficients across the two mode models (no formal test)</td></tr>
+<tr><th>Source</th><td>Table 6; p. 264</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-15-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Homola_2016-15-1</span></h3>
+<p>Political interest is significantly associated with presidential vote choice among face-to-face respondents but the association is much smaller and not significant among Internet respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: weighted logit of Republican (vs Democratic) presidential vote estimated separately for face-to-face (weight_ftf) and Internet (weight_web) samples, multiple imputation (mice, m=10); covariates gender, age, Black, Hispanic, 7-pt party ID, 7-pt ideology, interest (1 always-5 never), FT spouse of Democratic candidate, FT illegal immigrants, egal_worryless; interest_attention coefficient significant (p&lt;0.05) in the face-to-face model and smaller in absolute value and not significant (p&gt;=0.10) in the Internet model (no formal test of difference)</td></tr>
+<tr><th>Source</th><td>Table 6; p. 264</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-16-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Homola_2016-16-1</span></h3>
+<p>The negative association between feelings toward illegal immigrants and Republican presidential vote is stronger among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: weighted logit of Republican (vs Democratic) presidential vote estimated separately for face-to-face (weight_ftf) and Internet (weight_web) samples, multiple imputation (mice, m=10); covariates gender, age, Black, Hispanic, 7-pt party ID, 7-pt ideology, interest (1 always-5 never), FT spouse of Democratic candidate, FT illegal immigrants, egal_worryless; comparison of the ftcasi_illegal coefficients across the two mode models (no formal test)</td></tr>
+<tr><th>Source</th><td>Table 6; p. 264</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Homola_2016-17-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Homola_2016-17-1</span></h3>
+<p>The positive association between agreeing that the country would be better off worrying less about equality and Republican presidential vote is stronger among Internet respondents than among face-to-face respondents</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2016</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: weighted logit of Republican (vs Democratic) presidential vote estimated separately for face-to-face (weight_ftf) and Internet (weight_web) samples, multiple imputation (mice, m=10); covariates gender, age, Black, Hispanic, 7-pt party ID, 7-pt ideology, interest (1 always-5 never), FT spouse of Democratic candidate, FT illegal immigrants, egal_worryless; comparison of the egal_worryless coefficients across the two mode models (no formal test)</td></tr>
+<tr><th>Source</th><td>Table 6; pp. 264; 265</td></tr>
+<tr><th>Paper waves</th><td>2012</td></tr>
+<tr><th>Extension waves</th><td>2016; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<hr>
+<p class="small">Built 09 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

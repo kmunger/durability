@@ -90,6 +90,10 @@ for (cc in unique(dup)) {
 }
 short_cite <- function(id) CITE[[id]]
 paper_url <- function(id, root = "") paste0(root, "papers/", utils::URLencode(id), ".html")
+# alphabetical order of the citation shown (accents folded), then claim number
+cite_key <- function(id) tolower(iconv(gsub("<[^>]+>|&[a-z]+;", "", vapply(id, short_cite, "")), "UTF-8", "ASCII//TRANSLIT"))
+claim_num <- function(cid) { m <- regmatches(cid, regexec("-([0-9]+)-([0-9]+)$", cid)); vapply(m, function(x) if (length(x) == 3) as.numeric(x[2]) * 1000 + as.numeric(x[3]) else 0, 0) }
+claims <- claims[order(cite_key(claims$paper_id), claims$paper_id, claim_num(claims$claim_id)), ]
 
 TEMPORALITY <- c(pooled = "pooled", single_year = "single year", temporal = "temporal",
                  temporal_stability = "temporal stability")
@@ -220,18 +224,18 @@ n_papers_c <- length(unique(claims$paper_id))
 n_tech     <- sum(screening$technically_extendable == 1, na.rm = TRUE)
 n_claims   <- nrow(claims)
 n_ext      <- sum(claims$key != "na")
-n_yes      <- sum(claims$key == "yes")
+n_yes      <- sum(claims$key %in% c("yes", "p10"))   # holds = codes 1 and 2, as in the paper
 
 result_row <- function(lab, d, cls = "") {
   e <- sum(d$key != "na")
   paste0('<tr', if (cls != "") paste0(' class="', cls, '"'), '><td>', lab, "</td><td class=n>", fmt(nrow(d)),
          "</td><td class=n>", fmt(e), "</td>",
-         paste0("<td class=n>", vapply(c("yes", "p10", "no"), function(k) {
-           m <- sum(d$key == k); paste0(fmt(m), " (", pct(m, e), ")") }, ""), "</td>", collapse = ""),
+         paste0("<td class=n>", vapply(list(c("yes", "p10"), "p10", "no"), function(k) {
+           m <- sum(d$key %in% k); paste0(fmt(m), " (", pct(m, e), ")") }, ""), "</td>", collapse = ""),
          "</tr>")
 }
 results_tbl <- paste0('<div class="scroll"><table>\n<tr><th>Claim type</th><th class=n>Claims</th><th class=n>Extended</th>',
-  '<th class=n>Holds</th><th class=n>p&lt;.10 only</th><th class=n>Does not hold</th></tr>\n',
+  '<th class=n>Holds</th><th class=n>of which p&lt;.10 only</th><th class=n>Does not hold</th></tr>\n',
   paste(vapply(names(TEMPORALITY), function(t) result_row(TEMPORALITY[[t]],
     claims[claims$claim_temporality %in% t, ]), ""), collapse = "\n"),
   "\n", result_row("All", claims, "total"), "\n</table></div>")
@@ -255,12 +259,8 @@ wp_note <- paste0(
   if (file.exists(PDF)) paste0('Version of ', format(file.mtime(PDF), "%d %B %Y"), '.') else 'PDF not yet uploaded.',
   if (PREPRINT_URL != "") paste0(' Also at <a href="', PREPRINT_URL, '">', esc(PREPRINT_URL), '</a>.') else '')
 
-# the register: papers ordered by share of extended claims that hold, then by number of claims
-ord <- do.call(rbind, lapply(split(claims, claims$paper_id), function(d) {
-  e <- sum(d$key != "na")
-  data.frame(paper_id = d$paper_id[1], share = if (e) sum(d$key == "yes") / e else -1, n = nrow(d))
-}))
-ord <- ord[order(-ord$share, -ord$n, ord$paper_id), ]
+# the register: papers in alphabetical order of the citation shown
+ord <- data.frame(paper_id = unique(claims$paper_id))
 key_order <- c(yes = 1, p10 = 2, no = 3, na = 4)
 
 card_rows <- vapply(ord$paper_id, function(id) {

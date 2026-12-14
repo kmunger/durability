@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhirkov and Valentino (2022) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
+         max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 30px; margin: 10px 0 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  h3 { font-size: 18px; margin: 28px 0 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  blockquote { margin: 0 0 16px 32px; }
+  tt, .mono { font-family: "Courier New", Courier, monospace; }
+  .small { font-size: 14px; }
+  .faint { color: #555; }
+  .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
+  .lede { font-size: 19px; }
+  .authors { margin: 0 0 10px; }
+  .banner { display: block; width: 70%; height: auto; margin: 22px auto 0; border: 1px solid #000; }
+  .headcap { width: 70%; margin: 6px auto 0; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  tr.total td { font-weight: bold; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
+  .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
+
+  /* working paper box */
+  .wp { display: grid; grid-template-columns: 170px 1fr; gap: 22px; border: 1px solid #000; padding: 14px; margin: 22px 0; }
+  .wp .big { font-size: 28px; font-weight: bold; line-height: 1.2; }
+  .wp .thumb { display: block; border: 1px solid #000; color: #000; text-decoration: none; }
+  .wp .thumb img { display: block; width: 100%; height: auto; }
+  .ph { aspect-ratio: 8.5 / 11; padding: 16px 14px; position: relative; overflow: hidden; background: #fff; }
+  .ph .t { font-weight: bold; font-size: 11px; text-align: center; line-height: 1.2; margin-top: 8px; }
+  .ph .a { font-size: 6px; text-align: center; margin: 4px 0 10px; }
+  .ph i { display: block; height: 3px; background: #ccc; margin: 0 2px 4px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 9px; }
+  .ph .st { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 2px solid #b3261e; color: #b3261e; font-family: "Courier New", Courier, monospace; font-weight: bold;
+            font-size: 11px; padding: 2px 6px; background: #fff; white-space: nowrap; }
+
+  /* the register, drawn on a card */
+  .key { font-size: 15px; }
+  .key span { margin-right: 16px; white-space: nowrap; }
+  .card { background: #fff; border: 1px solid #000; padding: 12px 14px 10px; }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: start; }
+  .row .lab { font-family: "Courier New", Courier, monospace; font-size: 12px; text-align: right; white-space: nowrap;
+              overflow: hidden; text-overflow: ellipsis; line-height: 15px; text-decoration: none; }
+  .row .lab:hover { text-decoration: underline; }
+  .holes { display: flex; flex-wrap: wrap; gap: 2px; padding-top: 1px; }
+  .h { display: inline-block; width: 6px; height: 12px; }
+  .h.yes { background: #000; } .h.p10 { background: #888; } .h.no { background: #b3261e; }
+  .h.na { border: 1px solid #999; box-sizing: border-box; }
+  .caption { font-size: 14px; color: #444; }
+
+  .stamp { display: inline-block; font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: bold;
+           text-transform: uppercase; padding: 0 4px; border: 1px solid currentColor; white-space: nowrap; }
+  .stamp.yes { color: #000; } .stamp.p10 { color: #666; } .stamp.no { color: #b3261e; } .stamp.na { color: #888; border-style: dashed; }
+  .claim-head { display: flex; gap: 10px; align-items: baseline; }
+  .controls { margin: 0 0 14px; }
+  input, select { font-family: inherit; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    .banner, .headcap { width: 100%; }
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
+  }
+</style>
+</head>
+<body>
+<p class="kicker"><a href="../index.html">Durability of ANES findings</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../paper/durability.pdf">working paper</a> ]</p><p class="kicker"><a href="../papers.html">Papers</a> / The Journal of Race, Ethnicity, and Politics</p><h1 class="page">Zhirkov and Valentino (2022)</h1>
+<p class="lede">&ldquo;The Origins and Consequences of Racialized Schemas about U.S. Parties.&rdquo;</p><p class="authors">Zhirkov, Kirill; Valentino, Nicholas A.. 2022. <i>The Journal of Race, Ethnicity, and Politics</i>. <a href="https://doi.org/10.1017/rep.2022.4">doi:10.1017/rep.2022.4</a></p>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (30)</h2>
+<h3 id="Zhirkov_2022-1-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-1-1</span></h3>
+<p>The racial composition of Democratic identifiers changed over 1952-2016: the share of whites among Democratic identifiers declined and the share of blacks increased.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: weighted share of whites among Democratic identifiers (strong + weak, leaners excluded) by election year; year estimates with linear fit; operationalization: share of whites; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 1 Panel Democrats; pp. 490; 493</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-1-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-1-2</span></h3>
+<p>The racial composition of Democratic identifiers changed over 1952-2016: the share of whites among Democratic identifiers declined and the share of blacks increased.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: weighted share of blacks among Democratic identifiers (strong + weak, leaners excluded) by election year; year estimates with linear fit; operationalization: share of blacks; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 1 Panel Democrats; pp. 490; 493</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Zhirkov_2022-1-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-1-3</span></h3>
+<p>The racial composition of Democratic identifiers changed over 1952-2016: the share of whites among Democratic identifiers declined and the share of blacks increased.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS on year-level weighted shares (election year x group, n = 87), group-specific linear time trends, time rescaled 0-1 over 1952-2016, no constant; DV share of whites; coefficient for Democrats; operationalization: share of whites</td></tr>
+<tr><th>Source</th><td>Table 1 row Democrats col Share of whites; Figure 1; pp. 490; 493</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-1-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-1-4</span></h3>
+<p>The racial composition of Democratic identifiers changed over 1952-2016: the share of whites among Democratic identifiers declined and the share of blacks increased.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS on year-level weighted shares (election year x group, n = 87), group-specific linear time trends, time rescaled 0-1 over 1952-2016, no constant; DV share of blacks; coefficient for Democrats; operationalization: share of blacks</td></tr>
+<tr><th>Source</th><td>Table 1 row Democrats col Share of blacks; Figure 1; pp. 490; 493</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-2-1</span></h3>
+<p>The racial composition of Republican identifiers changed over 1952-2016: the share of whites among Republican identifiers declined and the share of blacks also declined.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: weighted share of whites among Republican identifiers (strong + weak, leaners excluded) by election year; year estimates with linear fit; operationalization: share of whites; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 1 Panel Republicans; p. 490</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-2-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-2-2</span></h3>
+<p>The racial composition of Republican identifiers changed over 1952-2016: the share of whites among Republican identifiers declined and the share of blacks also declined.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: weighted share of blacks among Republican identifiers (strong + weak, leaners excluded) by election year; year estimates with linear fit; operationalization: share of blacks; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 1 Panel Republicans; p. 490</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Zhirkov_2022-2-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-2-3</span></h3>
+<p>The racial composition of Republican identifiers changed over 1952-2016: the share of whites among Republican identifiers declined and the share of blacks also declined.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS on year-level weighted shares (n = 87), group-specific linear time trends, time 0-1 over 1952-2016, no constant; DV share of whites; coefficient for Republicans; operationalization: share of whites</td></tr>
+<tr><th>Source</th><td>Table 1 row Republicans col Share of whites; Figure 1; p. 490</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-2-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-2-4</span></h3>
+<p>The racial composition of Republican identifiers changed over 1952-2016: the share of whites among Republican identifiers declined and the share of blacks also declined.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS on year-level weighted shares (n = 87), group-specific linear time trends, time 0-1 over 1952-2016, no constant; DV share of blacks; coefficient for Republicans; operationalization: share of blacks</td></tr>
+<tr><th>Source</th><td>Table 1 row Republicans col Share of blacks; Figure 1; p. 490</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-3-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-3-1</span></h3>
+<p>Over 1952-2016 the racial composition of Republican identifiers changed less than that of Democratic identifiers.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: Table 1 within-group trend model (OLS on year-level weighted shares, n = 87); test of difference between Republican and Democratic time coefficients; operationalization: share of whites (Republican decline smaller than Democratic decline)</td></tr>
+<tr><th>Source</th><td>Table 1 rows Democrats and Republicans col Share of whites; p. 490</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-3-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-3-2</span></h3>
+<p>Over 1952-2016 the racial composition of Republican identifiers changed less than that of Democratic identifiers.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: Table 1 within-group trend model (OLS on year-level weighted shares, n = 87); test of difference in absolute size of the Republican and Democratic time coefficients; operationalization: share of blacks (Republican change, negative, smaller in magnitude than Democratic increase)</td></tr>
+<tr><th>Source</th><td>Table 1 rows Democrats and Republicans col Share of blacks; p. 490</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-4-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-4-1</span></h3>
+<p>Over 1952-2016 the share of whites declined more, and the share of blacks increased more, among Democratic identifiers than among all eligible voters.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS on year-level weighted shares (n = 87), time (0-1) x group interaction with all eligible voters as reference; Democrats x time coefficient; operationalization: share of whites</td></tr>
+<tr><th>Source</th><td>Table 1 row Democrats vs. all col Share of whites; pp. 486; 490; 491; 493</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-4-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-4-2</span></h3>
+<p>Over 1952-2016 the share of whites declined more, and the share of blacks increased more, among Democratic identifiers than among all eligible voters.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS on year-level weighted shares (n = 87), time (0-1) x group interaction with all eligible voters as reference; Democrats x time coefficient; operationalization: share of blacks</td></tr>
+<tr><th>Source</th><td>Table 1 row Democrats vs. all col Share of blacks; pp. 486; 490; 491; 493</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-5-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-5-1</span></h3>
+<p>Over 1952-2016 the share of whites declined less, and the share of blacks grew less (declined relative to the electorate), among Republican identifiers than among all eligible voters.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS on year-level weighted shares (n = 87), time (0-1) x group interaction with all eligible voters as reference; Republicans x time coefficient; operationalization: share of whites</td></tr>
+<tr><th>Source</th><td>Table 1 row Republicans vs. all col Share of whites; pp. 490; 494</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-5-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-5-2</span></h3>
+<p>Over 1952-2016 the share of whites declined less, and the share of blacks grew less (declined relative to the electorate), among Republican identifiers than among all eligible voters.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS on year-level weighted shares (n = 87), time (0-1) x group interaction with all eligible voters as reference; Republicans x time coefficient; operationalization: share of blacks</td></tr>
+<tr><th>Source</th><td>Table 1 row Republicans vs. all col Share of blacks; pp. 490; 494</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-6-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-6-1</span></h3>
+<p>A gap in the racial compositions of the two party coalitions grew over 1952-2016, with nonwhites sorting into the Democratic Party and whites into the Republican Party relative to the electorate.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: summary over Table 1 rows 4-5 (OLS on year-level weighted shares, time x group interaction, all eligible voters as reference): holds if Democrats' white share falls more and black share rises more than the electorate's, and Republicans' white share falls less and black share rises less, i.e., all four relative-trend coefficients in the claimed direction</td></tr>
+<tr><th>Source</th><td>Table 1 rows Democrats vs. all and Republicans vs. all; Figure 1; pp. 484; 486; 491</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-7-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-7-1</span></h3>
+<p>The association between warmth toward whites and warmth toward the Democratic Party became more negative over time (1980-2016).</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: OLS coefficients of the white thermometer on the Democratic Party thermometer estimated year by year (both racial thermometers in the model, year intercepts), with 95% CIs and linear trend line; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 2 Panel Democratic FT; pp. 486; 491; 492</td></tr>
+<tr><th>Paper waves</th><td>1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-7-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-7-2</span></h3>
+<p>The association between warmth toward whites and warmth toward the Democratic Party became more negative over time (1980-2016).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS of Democratic Party feeling thermometer on black and white thermometers, time (0-1 over 1980-2016) and thermometer x time interactions, weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs observations clustered by year; coefficient on white thermometer x time; operationalization: white feeling thermometer</td></tr>
+<tr><th>Source</th><td>Table 2 col FT: Democrats; Figure 2; pp. 486; 491; 492</td></tr>
+<tr><th>Paper waves</th><td>1980; 1982; 1984; 1988; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-8-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-8-1</span></h3>
+<p>The association between warmth toward whites and warmth toward the Republican Party became more positive over time (1980-2016).</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: OLS coefficients of the white thermometer on the Republican Party thermometer estimated year by year (both racial thermometers in the model, year intercepts), with 95% CIs and linear trend line; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 2 Panel Republican FT; pp. 491; 492</td></tr>
+<tr><th>Paper waves</th><td>1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-8-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-8-2</span></h3>
+<p>The association between warmth toward whites and warmth toward the Republican Party became more positive over time (1980-2016).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS of Republican Party feeling thermometer on black and white thermometers, time (0-1 over 1980-2016) and thermometer x time interactions, weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs observations clustered by year; coefficient on white thermometer x time; operationalization: white feeling thermometer</td></tr>
+<tr><th>Source</th><td>Table 2 col FT: Republicans; Figure 2; pp. 491; 492</td></tr>
+<tr><th>Paper waves</th><td>1980; 1982; 1984; 1988; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-9-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Zhirkov_2022-9-1</span></h3>
+<p>The association between warmth toward blacks and warmth toward the Democratic Party did not change significantly over time (1980-2016).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS of Democratic Party feeling thermometer on black and white thermometers, time (0-1 over 1980-2016) and thermometer x time interactions, weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs observations clustered by year; coefficient on black thermometer x time; operationalization: black feeling thermometer</td></tr>
+<tr><th>Source</th><td>Table 2 col FT: Democrats; p. 492</td></tr>
+<tr><th>Paper waves</th><td>1980; 1982; 1984; 1988; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Zhirkov_2022-10-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-10-1</span></h3>
+<p>The association between warmth toward blacks and warmth toward the Republican Party became more negative over time (1980-2016).</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: OLS coefficients of the black thermometer on the Republican Party thermometer estimated year by year (both racial thermometers in the model, year intercepts), with 95% CIs and linear trend line; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 2 Panel Republican FT; pp. 491; 492; 493</td></tr>
+<tr><th>Paper waves</th><td>1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-10-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-10-2</span></h3>
+<p>The association between warmth toward blacks and warmth toward the Republican Party became more negative over time (1980-2016).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS of Republican Party feeling thermometer on black and white thermometers, time (0-1 over 1980-2016) and thermometer x time interactions, weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs observations clustered by year; coefficient on black thermometer x time; operationalization: black feeling thermometer</td></tr>
+<tr><th>Source</th><td>Table 2 col FT: Republicans; Figure 2; pp. 491; 492; 493</td></tr>
+<tr><th>Paper waves</th><td>1980; 1982; 1984; 1988; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-11-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-11-1</span></h3>
+<p>Controlling for ideology and its change over time, the negative association between racial resentment and warmth toward the Democratic Party grew stronger over time (1986-2016).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS of Democratic Party feeling thermometer on racial resentment (4-item mean, 0-100), conservative ideology (VCF0803, 0-100, DK coded moderate), time (0-1, (year-1980)/36) and both x time interactions, weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs clustered by year; coefficient on racial resentment x time; authors' coding (VCF0803 code 0 kept as a valid value)</td></tr>
+<tr><th>Source</th><td>Table 3 col FT: Democrats; p. 493</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Zhirkov_2022-11-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-11-2</span></h3>
+<p>Controlling for ideology and its change over time, the negative association between racial resentment and warmth toward the Democratic Party grew stronger over time (1986-2016).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS of Democratic Party feeling thermometer on racial resentment (4-item mean, 0-100), conservative ideology (VCF0803, 0-100, DK coded moderate), time (0-1, (year-1980)/36) and both x time interactions, weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs clustered by year; coefficient on racial resentment x time; corrected coding: VCF0803 code 0 (NA) set to missing</td></tr>
+<tr><th>Source</th><td>Table 3 col FT: Democrats; p. 493</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Zhirkov_2022-12-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-12-1</span></h3>
+<p>Controlling for ideology and its change over time, the positive association between racial resentment and warmth toward the Republican Party grew stronger over time (1986-2016).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS of Republican Party feeling thermometer on racial resentment (4-item mean, 0-100), conservative ideology (VCF0803, 0-100, DK coded moderate), time (0-1, (year-1980)/36) and both x time interactions, weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs clustered by year; coefficient on racial resentment x time; authors' coding (VCF0803 code 0 kept as a valid value)</td></tr>
+<tr><th>Source</th><td>Table 3 col FT: Republicans; p. 493</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-12-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-12-2</span></h3>
+<p>Controlling for ideology and its change over time, the positive association between racial resentment and warmth toward the Republican Party grew stronger over time (1986-2016).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS of Republican Party feeling thermometer on racial resentment (4-item mean, 0-100), conservative ideology (VCF0803, 0-100, DK coded moderate), time (0-1, (year-1980)/36) and both x time interactions, weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs clustered by year; coefficient on racial resentment x time; corrected coding: VCF0803 code 0 (NA) set to missing</td></tr>
+<tr><th>Source</th><td>Table 3 col FT: Republicans; p. 493</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Zhirkov_2022-13-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-13-1</span></h3>
+<p>The racial gap in partisanship, the difference between the white share of Republican identifiers and the white share of Democratic identifiers, was greatest in 2012.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: weighted share of whites among Republican identifiers minus share among Democratic identifiers (leaners excluded) by election year; year with the largest gap; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 1; p. 494; p. 494</td></tr>
+<tr><th>Paper waves</th><td>1952; 1956; 1958; 1960; 1962; 1964; 1966; 1968; 1970; 1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2002; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Zhirkov_2022-14-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-14-1</span></h3>
+<p>Racial attitudes became more strongly linked to partisan affect over time.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: summary over Table 2: pooled OLS of party thermometers on racial thermometers x time (0-1), weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs clustered by year; holds if most of the four thermometer x time interactions are significant in the strengthening direction; operationalization: black and white feeling thermometers</td></tr>
+<tr><th>Source</th><td>Table 2; Figure 2; pp. 484; 486; 494</td></tr>
+<tr><th>Paper waves</th><td>1980; 1982; 1984; 1988; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Zhirkov_2022-14-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-14-2</span></h3>
+<p>Racial attitudes became more strongly linked to partisan affect over time.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: summary over Table 3: pooled OLS of party thermometers on racial resentment and ideology x time (0-1), weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped, SEs clustered by year; holds if both racial resentment x time interactions are significant in the strengthening direction; operationalization: racial resentment, controlling for ideology</td></tr>
+<tr><th>Source</th><td>Table 3; pp. 484; 486; 494</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Zhirkov_2022-15-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Zhirkov_2022-15-1</span></h3>
+<p>Whites make up a majority of both Democratic and Republican identifiers.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>single year</td></tr>
+<tr><th>Test</th><td>descriptive: weighted share of whites among Democratic identifiers and among Republican identifiers (leaners excluded), latest wave; holds if both shares exceed 50%; weighted with VCF0009x, Internet-mode cases (VCF0017=4) dropped</td></tr>
+<tr><th>Source</th><td>Figure 1; pp. 494; 501</td></tr>
+<tr><th>Paper waves</th><td>2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<hr>
+<p class="small">Built 14 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

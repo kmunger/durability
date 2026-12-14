@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishwanath (2025) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
+         max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 30px; margin: 10px 0 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  h3 { font-size: 18px; margin: 28px 0 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  blockquote { margin: 0 0 16px 32px; }
+  tt, .mono { font-family: "Courier New", Courier, monospace; }
+  .small { font-size: 14px; }
+  .faint { color: #555; }
+  .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
+  .lede { font-size: 19px; }
+  .authors { margin: 0 0 10px; }
+  .banner { display: block; width: 70%; height: auto; margin: 22px auto 0; border: 1px solid #000; }
+  .headcap { width: 70%; margin: 6px auto 0; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  tr.total td { font-weight: bold; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
+  .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
+
+  /* working paper box */
+  .wp { display: grid; grid-template-columns: 170px 1fr; gap: 22px; border: 1px solid #000; padding: 14px; margin: 22px 0; }
+  .wp .big { font-size: 28px; font-weight: bold; line-height: 1.2; }
+  .wp .thumb { display: block; border: 1px solid #000; color: #000; text-decoration: none; }
+  .wp .thumb img { display: block; width: 100%; height: auto; }
+  .ph { aspect-ratio: 8.5 / 11; padding: 16px 14px; position: relative; overflow: hidden; background: #fff; }
+  .ph .t { font-weight: bold; font-size: 11px; text-align: center; line-height: 1.2; margin-top: 8px; }
+  .ph .a { font-size: 6px; text-align: center; margin: 4px 0 10px; }
+  .ph i { display: block; height: 3px; background: #ccc; margin: 0 2px 4px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 9px; }
+  .ph .st { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 2px solid #b3261e; color: #b3261e; font-family: "Courier New", Courier, monospace; font-weight: bold;
+            font-size: 11px; padding: 2px 6px; background: #fff; white-space: nowrap; }
+
+  /* the register, drawn on a card */
+  .key { font-size: 15px; }
+  .key span { margin-right: 16px; white-space: nowrap; }
+  .card { background: #fff; border: 1px solid #000; padding: 12px 14px 10px; }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: start; }
+  .row .lab { font-family: "Courier New", Courier, monospace; font-size: 12px; text-align: right; white-space: nowrap;
+              overflow: hidden; text-overflow: ellipsis; line-height: 15px; text-decoration: none; }
+  .row .lab:hover { text-decoration: underline; }
+  .holes { display: flex; flex-wrap: wrap; gap: 2px; padding-top: 1px; }
+  .h { display: inline-block; width: 6px; height: 12px; }
+  .h.yes { background: #000; } .h.p10 { background: #888; } .h.no { background: #b3261e; }
+  .h.na { border: 1px solid #999; box-sizing: border-box; }
+  .caption { font-size: 14px; color: #444; }
+
+  .stamp { display: inline-block; font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: bold;
+           text-transform: uppercase; padding: 0 4px; border: 1px solid currentColor; white-space: nowrap; }
+  .stamp.yes { color: #000; } .stamp.p10 { color: #666; } .stamp.no { color: #b3261e; } .stamp.na { color: #888; border-style: dashed; }
+  .claim-head { display: flex; gap: 10px; align-items: baseline; }
+  .controls { margin: 0 0 14px; }
+  input, select { font-family: inherit; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    .banner, .headcap { width: 100%; }
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
+  }
+</style>
+</head>
+<body>
+<p class="kicker"><a href="../index.html">Durability of ANES findings</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../paper/durability.pdf">working paper</a> ]</p><p class="kicker"><a href="../papers.html">Papers</a> / British Journal of Political Science</p><h1 class="page">Vishwanath (2025)</h1>
+<p class="lede">&ldquo;The Impact of Values on Issue Stances: Evidence from Panel Studies.&rdquo;</p><p class="authors">Vishwanath, Arjun. 2025. <i>British Journal of Political Science</i>. <a href="https://doi.org/10.1017/s0007123425000183">doi:10.1017/s0007123425000183</a></p>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (60)</h2>
+<h3 id="Vishwanath_2025-1-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-1-1</span></h3>
+<p>Political values are positively associated with value-congruent domain-specific policy attitudes across voters, net of symbolic ideology, partisanship and demographics</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS (felm) on stacked ANES panel respondents, wave fixed effects, controls race, education, sex, income; weights giving each wave equal weight; SEs clustered by respondent; IV traditional values (ANES 4-item scale), DV cultural orthodoxy policy index</td></tr>
+<tr><th>Source</th><td>Table 1 Model 1; pp. 8; 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-1-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-1-2</span></h3>
+<p>Political values are positively associated with value-congruent domain-specific policy attitudes across voters, net of symbolic ideology, partisanship and demographics</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS (felm) on stacked ANES panel respondents, wave fixed effects, controls race, education, sex, income; weights giving each wave equal weight; SEs clustered by respondent; IV egalitarian values (ANES 5-item scale), DV opportunity policy index; ideology and partisanship coded liberal/Democratic high</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; pp. 8; 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-2-1</span></h3>
+<p>Across voters, the association of political values with value-congruent policy attitudes is larger than that of symbolic ideology</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS (felm) on stacked ANES panel respondents, wave fixed effects, controls race, education, sex, income; weights giving each wave equal weight; SEs clustered by respondent; IV traditional values (ANES 4-item scale), DV cultural orthodoxy policy index; values vs ideology coefficients, test of equal coefficients on the standardized-variable model (difftest_felm / linearHypothesis)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 1; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-2-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-2-2</span></h3>
+<p>Across voters, the association of political values with value-congruent policy attitudes is larger than that of symbolic ideology</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: pooled OLS (felm) on stacked ANES panel respondents, wave fixed effects, controls race, education, sex, income; weights giving each wave equal weight; SEs clustered by respondent; IV egalitarian values (ANES 5-item scale), DV opportunity policy index; comparison of the values and ideology coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-3-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-3-1</span></h3>
+<p>Across voters, the association of political values with value-congruent policy attitudes is larger than that of partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS (felm) on stacked ANES panel respondents, wave fixed effects, controls race, education, sex, income; weights giving each wave equal weight; SEs clustered by respondent; IV traditional values (ANES 4-item scale), DV cultural orthodoxy policy index; values vs partisanship coefficients, test of equal coefficients on the standardized-variable model (difftest_felm / linearHypothesis)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 1; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-3-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-3-2</span></h3>
+<p>Across voters, the association of political values with value-congruent policy attitudes is larger than that of partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: pooled OLS (felm) on stacked ANES panel respondents, wave fixed effects, controls race, education, sex, income; weights giving each wave equal weight; SEs clustered by respondent; IV egalitarian values (ANES 5-item scale), DV opportunity policy index; values vs partisanship coefficients, test of equal coefficients on the standardized-variable model (difftest_felm / linearHypothesis)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 3; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-4-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-4-1</span></h3>
+<p>Within individual voters, political values are positively associated with value-congruent domain-specific policy attitudes, net of symbolic ideology and partisanship (H1)</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV traditional values (ANES 4-item scale), DV cultural orthodoxy policy index</td></tr>
+<tr><th>Source</th><td>Table 1 Model 2; pp. 5; 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-4-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-4-2</span></h3>
+<p>Within individual voters, political values are positively associated with value-congruent domain-specific policy attitudes, net of symbolic ideology and partisanship (H1)</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV egalitarian values (ANES 5-item scale), DV opportunity policy index; ideology and partisanship coded liberal/Democratic high</td></tr>
+<tr><th>Source</th><td>Table 1 Model 4; pp. 5; 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-5-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-5-1</span></h3>
+<p>Within individual voters, the association of political values with value-congruent policy attitudes is larger than that of symbolic ideology</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV traditional values (ANES 4-item scale), DV cultural orthodoxy policy index; comparison of the values and ideology coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 2; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-5-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-5-2</span></h3>
+<p>Within individual voters, the association of political values with value-congruent policy attitudes is larger than that of symbolic ideology</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV egalitarian values (ANES 5-item scale), DV opportunity policy index; comparison of the values and ideology coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 4; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-6-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-6-1</span></h3>
+<p>Within individual voters, the association of political values with value-congruent policy attitudes is larger than that of partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV traditional values (ANES 4-item scale), DV cultural orthodoxy policy index; values vs partisanship coefficients, test of equal coefficients on the standardized-variable model (difftest_felm / linearHypothesis)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 2; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-6-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-6-2</span></h3>
+<p>Within individual voters, the association of political values with value-congruent policy attitudes is larger than that of partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV egalitarian values (ANES 5-item scale), DV opportunity policy index; comparison of the values and partisanship coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 4; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-7-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-7-1</span></h3>
+<p>Within individual voters, net of traditional values, symbolic ideology and partisanship are not significantly associated with culturally orthodox policy attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV traditional values (ANES 4-item scale), DV cultural orthodoxy policy index; coefficient on ideology (conservative/Republican high); null claim</td></tr>
+<tr><th>Source</th><td>Table 1 Model 2; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-7-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-7-2</span></h3>
+<p>Within individual voters, net of traditional values, symbolic ideology and partisanship are not significantly associated with culturally orthodox policy attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV traditional values (ANES 4-item scale), DV cultural orthodoxy policy index; coefficient on partisanship (conservative/Republican high); null claim</td></tr>
+<tr><th>Source</th><td>Table 1 Model 2; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-8-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-8-1</span></h3>
+<p>Within individual voters, net of egalitarian values, more liberal ideology and more Democratic partisanship are associated with more pro-opportunity policy attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV egalitarian values (ANES 5-item scale), DV opportunity policy index; coefficient on ideology (liberal/Democratic high)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 4; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-8-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-8-2</span></h3>
+<p>Within individual voters, net of egalitarian values, more liberal ideology and more Democratic partisanship are associated with more pro-opportunity policy attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: OLS (felm) with respondent and wave fixed effects on stacked ANES panel respondents, controls race, education, sex, income; equal-wave weights; SEs clustered by respondent; IV egalitarian values (ANES 5-item scale), DV opportunity policy index; coefficient on partisanship (liberal/Democratic high)</td></tr>
+<tr><th>Source</th><td>Table 1 Model 4; p. 9</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-9-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-9-1</span></h3>
+<p>Political values predict later value-congruent domain-specific policy attitudes, net of lagged policy attitudes, symbolic ideology and partisanship (H2)</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; traditional values -&gt; cultural orthodoxy index two years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 1; pp. 9; 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-9-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-9-2</span></h3>
+<p>Political values predict later value-congruent domain-specific policy attitudes, net of lagged policy attitudes, symbolic ideology and partisanship (H2)</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; traditional values -&gt; cultural orthodoxy index four years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 2; pp. 9; 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-9-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-9-3</span></h3>
+<p>Political values predict later value-congruent domain-specific policy attitudes, net of lagged policy attitudes, symbolic ideology and partisanship (H2)</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; egalitarian values -&gt; opportunity index two years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 3; pp. 9; 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-9-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-9-4</span></h3>
+<p>Political values predict later value-congruent domain-specific policy attitudes, net of lagged policy attitudes, symbolic ideology and partisanship (H2)</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; egalitarian values -&gt; opportunity index four years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 4; pp. 9; 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-10-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-10-1</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes is larger than that of symbolic ideology</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; traditional values -&gt; cultural orthodoxy index two years later; comparison of values and ideology coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table 2 Model 1; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-10-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-10-2</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes is larger than that of symbolic ideology</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; traditional values -&gt; cultural orthodoxy index four years later; comparison of values and ideology coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table 2 Model 2; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-10-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-10-3</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes is larger than that of symbolic ideology</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; egalitarian values -&gt; opportunity index two years later; comparison of values and ideology coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table 2 Model 3; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-10-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-10-4</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes is larger than that of symbolic ideology</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; egalitarian values -&gt; opportunity index four years later; comparison of values and ideology coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table 2 Model 4; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-11-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-11-1</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes is larger than that of partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; traditional values -&gt; cultural orthodoxy index two years later; values vs partisanship coefficients, test of equal coefficients on the standardized-variable model (difftest_felm / linearHypothesis)</td></tr>
+<tr><th>Source</th><td>Table 2 Model 1; pp. 10; 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-11-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-11-2</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes is larger than that of partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; traditional values -&gt; cultural orthodoxy index four years later; values vs partisanship coefficients, test of equal coefficients on the standardized-variable model (difftest_felm / linearHypothesis)</td></tr>
+<tr><th>Source</th><td>Table 2 Model 2; pp. 10; 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-11-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-11-3</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes is larger than that of partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; egalitarian values -&gt; opportunity index two years later; comparison of values and partisanship coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table 2 Model 3; pp. 10; 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-11-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-11-4</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes is larger than that of partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; egalitarian values -&gt; opportunity index four years later; values vs partisanship coefficients, test of equal coefficients on the standardized-variable model (difftest_felm / linearHypothesis)</td></tr>
+<tr><th>Source</th><td>Table 2 Model 4; pp. 10; 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-12-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-12-1</span></h3>
+<p>Symbolic ideology predicts later shifts in domain-specific policy attitudes toward the ideologically congruent position, net of values, partisanship and lagged attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; coefficient on ideology at t; DV cultural orthodoxy index two years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 1; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-12-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-12-2</span></h3>
+<p>Symbolic ideology predicts later shifts in domain-specific policy attitudes toward the ideologically congruent position, net of values, partisanship and lagged attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; coefficient on ideology at t; DV cultural orthodoxy index four years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 2; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-12-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-12-3</span></h3>
+<p>Symbolic ideology predicts later shifts in domain-specific policy attitudes toward the ideologically congruent position, net of values, partisanship and lagged attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; coefficient on ideology at t; DV opportunity index two years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 3; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-12-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-12-4</span></h3>
+<p>Symbolic ideology predicts later shifts in domain-specific policy attitudes toward the ideologically congruent position, net of values, partisanship and lagged attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; coefficient on ideology at t; DV opportunity index four years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 4; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-13-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-13-1</span></h3>
+<p>Net of values and ideology, partisanship does not predict later shifts in culturally orthodox policy attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; coefficient on partisanship at t (Republican high); DV cultural orthodoxy index two years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 1; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-13-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-13-2</span></h3>
+<p>Net of values and ideology, partisanship does not predict later shifts in culturally orthodox policy attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; coefficient on partisanship at t (Republican high); DV cultural orthodoxy index four years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 2; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-14-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-14-1</span></h3>
+<p>Net of values and ideology, more Democratic partisanship predicts later shifts toward more pro-opportunity policy attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; coefficient on partisanship at t (Democratic high); DV opportunity index two years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 3; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-14-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-14-2</span></h3>
+<p>Net of values and ideology, more Democratic partisanship predicts later shifts toward more pro-opportunity policy attitudes</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: lagged-DV OLS (felm), policy index at t+k on values, ideology, partisanship and policy index at t, wave fixed effects, equal-wave weights, SEs clustered by respondent; pooled panel pairs; coefficient on partisanship at t (Democratic high); DV opportunity index four years later</td></tr>
+<tr><th>Source</th><td>Table 2 Model 4; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-15-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-15-1</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes remains larger than that of symbolic ideology in each separate ANES panel, i.e., values have not been supplanted over time</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS per panel, traditional values -&gt; cultural orthodoxy index two years later, separate model per panel pair (1992-94, 1994-96); values vs symbolic ideology coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table D1 Models 1-2; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-15-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-15-2</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes remains larger than that of symbolic ideology in each separate ANES panel, i.e., values have not been supplanted over time</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS per panel, traditional values -&gt; cultural orthodoxy index four years later, separate model per panel (1992-96, 2000-04, 2016-20); values vs symbolic ideology coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table D3 Models 1-3; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-15-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-15-3</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes remains larger than that of symbolic ideology in each separate ANES panel, i.e., values have not been supplanted over time</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS per panel, egalitarian values -&gt; opportunity index two years later, separate model per panel pair (1992-94, 1994-96, 2000-02); values vs symbolic ideology coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table D1 Models 3-5; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-15-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-15-4</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes remains larger than that of symbolic ideology in each separate ANES panel, i.e., values have not been supplanted over time</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS per panel, egalitarian values -&gt; opportunity index four years later, separate model per panel (1992-96, 2000-04, 2016-20); values vs symbolic ideology coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table D3 Models 4-6; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-16-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-16-1</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes remains larger than that of partisanship in each separate ANES panel, i.e., values have not been supplanted over time</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS per panel, traditional values -&gt; cultural orthodoxy index two years later, separate model per panel pair (1992-94, 1994-96); values vs partisanship coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table D1 Models 1-2; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-16-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-16-2</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes remains larger than that of partisanship in each separate ANES panel, i.e., values have not been supplanted over time</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS per panel, traditional values -&gt; cultural orthodoxy index four years later, separate model per panel (1992-96, 2000-04, 2016-20); values vs partisanship coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table D3 Models 1-3; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-16-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Vishwanath_2025-16-3</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes remains larger than that of partisanship in each separate ANES panel, i.e., values have not been supplanted over time</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS per panel, egalitarian values -&gt; opportunity index two years later, separate model per panel pair (1992-94, 1994-96, 2000-02); values vs partisanship coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table D1 Models 3-5; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-16-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-16-4</span></h3>
+<p>The effect of political values on later value-congruent policy attitudes remains larger than that of partisanship in each separate ANES panel, i.e., values have not been supplanted over time</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>descriptive: lagged-DV OLS per panel, egalitarian values -&gt; opportunity index four years later, separate model per panel (1992-96, 2000-04, 2016-20); values vs partisanship coefficient magnitudes</td></tr>
+<tr><th>Source</th><td>Table D3 Models 4-6; p. 10</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1996_p; 2000_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-17-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-17-1</span></h3>
+<p>Shifts in political values between two panel waves drive subsequent shifts in value-congruent policy attitudes in the next wave, net of shifts in ideology and partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS of wave-3 (1996) policy index on change in values (w2-w1), change in ideology and partisanship (w2-w1), change in policy index (w2-w1) and wave-1 levels, 1992-1994-1996 ANES panel; traditional values, cultural orthodoxy index</td></tr>
+<tr><th>Source</th><td>Table E1 Model 2; p. 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-17-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-17-2</span></h3>
+<p>Shifts in political values between two panel waves drive subsequent shifts in value-congruent policy attitudes in the next wave, net of shifts in ideology and partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS of wave-3 (1996) policy index on change in values (w2-w1), change in ideology and partisanship (w2-w1), change in policy index (w2-w1) and wave-1 levels, 1992-1994-1996 ANES panel; egalitarian values, opportunity index</td></tr>
+<tr><th>Source</th><td>Table E1 Model 4; p. 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-18-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-18-1</span></h3>
+<p>The effect of shifts in political values on subsequent policy attitudes is larger than that of equivalent shifts in ideology</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: OLS of wave-3 (1996) policy index on change in values (w2-w1), change in ideology and partisanship (w2-w1), change in policy index (w2-w1) and wave-1 levels, 1992-1994-1996 ANES panel; traditional values, cultural orthodoxy index; comparison of values-shift and ideology-shift coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table E1 Model 2; p. 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-18-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-18-2</span></h3>
+<p>The effect of shifts in political values on subsequent policy attitudes is larger than that of equivalent shifts in ideology</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: OLS of wave-3 (1996) policy index on change in values (w2-w1), change in ideology and partisanship (w2-w1), change in policy index (w2-w1) and wave-1 levels, 1992-1994-1996 ANES panel; egalitarian values, opportunity index; comparison of values-shift and ideology-shift coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table E1 Model 4; p. 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-19-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-19-1</span></h3>
+<p>The effect of shifts in political values on subsequent policy attitudes is larger than that of equivalent shifts in partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: OLS of wave-3 (1996) policy index on change in values (w2-w1), change in ideology and partisanship (w2-w1), change in policy index (w2-w1) and wave-1 levels, 1992-1994-1996 ANES panel; traditional values, cultural orthodoxy index; comparison of values-shift and partisanship-shift coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table E1 Model 2; p. 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-19-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-19-2</span></h3>
+<p>The effect of shifts in political values on subsequent policy attitudes is larger than that of equivalent shifts in partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: OLS of wave-3 (1996) policy index on change in values (w2-w1), change in ideology and partisanship (w2-w1), change in policy index (w2-w1) and wave-1 levels, 1992-1994-1996 ANES panel; egalitarian values, opportunity index; comparison of values-shift and partisanship-shift coefficient magnitudes (authors' test not significant)</td></tr>
+<tr><th>Source</th><td>Table E1 Model 4; p. 11</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-20-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-20-1</span></h3>
+<p>Earlier traditional values predict later transgender policy attitudes (more traditional, more opposed), net of egalitarian values, ideology, partisanship and lagged transgender bathroom attitudes</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS (unweighted lm) of 2020 transgender policy index (bathroom + military items) on 2016 traditional values, 2016 egalitarian values (reversed), 2016 ideology, 2016 partisanship and 2016 bathroom attitude, 2016-2020 ANES panel; coefficient on traditional values</td></tr>
+<tr><th>Source</th><td>Table 4; p. 15</td></tr>
+<tr><th>Paper waves</th><td>2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-21-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-21-1</span></h3>
+<p>Earlier traditional values have a larger effect on later transgender policy attitudes than egalitarian values, symbolic ideology and partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS (unweighted lm) of 2020 transgender policy index (bathroom + military items) on 2016 traditional values, 2016 egalitarian values (reversed), 2016 ideology, 2016 partisanship and 2016 bathroom attitude, 2016-2020 ANES panel; traditional vs (reversed) egalitarian values coefficients, test of equal coefficients</td></tr>
+<tr><th>Source</th><td>Table 4; p. 15</td></tr>
+<tr><th>Paper waves</th><td>2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-21-2" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-21-2</span></h3>
+<p>Earlier traditional values have a larger effect on later transgender policy attitudes than egalitarian values, symbolic ideology and partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS (unweighted lm) of 2020 transgender policy index (bathroom + military items) on 2016 traditional values, 2016 egalitarian values (reversed), 2016 ideology, 2016 partisanship and 2016 bathroom attitude, 2016-2020 ANES panel; traditional values vs ideology coefficients, linearHypothesis on standardized model</td></tr>
+<tr><th>Source</th><td>Table 4; p. 15</td></tr>
+<tr><th>Paper waves</th><td>2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-21-3" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-21-3</span></h3>
+<p>Earlier traditional values have a larger effect on later transgender policy attitudes than egalitarian values, symbolic ideology and partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS (unweighted lm) of 2020 transgender policy index (bathroom + military items) on 2016 traditional values, 2016 egalitarian values (reversed), 2016 ideology, 2016 partisanship and 2016 bathroom attitude, 2016-2020 ANES panel; traditional values vs partisanship coefficients, linearHypothesis on standardized model</td></tr>
+<tr><th>Source</th><td>Table 4; p. 15</td></tr>
+<tr><th>Paper waves</th><td>2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-22-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-22-1</span></h3>
+<p>Earlier egalitarian values predict later transgender policy attitudes (less egalitarian, more opposed), net of traditional values, ideology, partisanship and lagged transgender bathroom attitudes</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS (unweighted lm) of 2020 transgender policy index (bathroom + military items) on 2016 traditional values, 2016 egalitarian values (reversed), 2016 ideology, 2016 partisanship and 2016 bathroom attitude, 2016-2020 ANES panel; coefficient on reversed egalitarian values</td></tr>
+<tr><th>Source</th><td>Table 4; p. 15</td></tr>
+<tr><th>Paper waves</th><td>2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-23-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-23-1</span></h3>
+<p>The effect of earlier egalitarian values on later transgender policy attitudes does not differ from those of symbolic ideology and partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS (unweighted lm) of 2020 transgender policy index (bathroom + military items) on 2016 traditional values, 2016 egalitarian values (reversed), 2016 ideology, 2016 partisanship and 2016 bathroom attitude, 2016-2020 ANES panel; reversed egalitarian values vs ideology coefficients, linearHypothesis on standardized model; null claim</td></tr>
+<tr><th>Source</th><td>Table 4; p. 15</td></tr>
+<tr><th>Paper waves</th><td>2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-23-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-23-2</span></h3>
+<p>The effect of earlier egalitarian values on later transgender policy attitudes does not differ from those of symbolic ideology and partisanship</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>formal: OLS (unweighted lm) of 2020 transgender policy index (bathroom + military items) on 2016 traditional values, 2016 egalitarian values (reversed), 2016 ideology, 2016 partisanship and 2016 bathroom attitude, 2016-2020 ANES panel; reversed egalitarian values vs partisanship coefficients, linearHypothesis on standardized model; null claim</td></tr>
+<tr><th>Source</th><td>Table 4; p. 15</td></tr>
+<tr><th>Paper waves</th><td>2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-24-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Vishwanath_2025-24-1</span></h3>
+<p>Earlier domain-specific policy attitudes do not predict later political values, net of partisanship and ideology (no reverse causality)</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: cross-lagged structural equation models of values and policy indices with partisanship and ideology controls, estimated separately for each of the eight ANES cross-lagged panel/value combinations; null claim (sign of lagged policy -&gt; future values)</td></tr>
+<tr><th>Source</th><td>Footnote 13; p. 16</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-25-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-25-1</span></h3>
+<p>Affect toward value-relevant social groups is positively related to domain-specific policy attitudes, net of values, ideology and partisanship</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: group-thermometer scales (trad: women's movement, feminists, homosexuals (reversed), Christian fundamentalists; egal: unions, poor people, blacks, homosexuals) added to the Table 1, Table 2 and H3 models; holds if the group coefficient is significant in most specifications</td></tr>
+<tr><th>Source</th><td>Table F3; Table F4; Table F5; p. 16</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Vishwanath_2025-26-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Vishwanath_2025-26-1</span></h3>
+<p>The coefficient on affect toward value-relevant groups is larger than that of political values in most specifications</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: comparison of group-affect and values coefficient magnitudes across the ANES models of Tables F.3-F.5; holds if group coefficient larger in most specifications</td></tr>
+<tr><th>Source</th><td>Table F3; Table F4; Table F5; p. 16</td></tr>
+<tr><th>Paper waves</th><td>1992_p; 1994_p; 1996_p; 2000_p; 2002_p; 2004_p; 2016_p; 2020_p</td></tr>
+<tr><th>Extension waves</th><td>2024_p</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<hr>
+<p class="small">Built 14 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

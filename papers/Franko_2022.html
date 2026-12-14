@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Franko and Witko (2022) | Durability of ANES findings</title>
+<style>
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.4;
+         max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  a:link { color: #0000ee; } a:visited { color: #551a8b; }
+  h1 { font-size: 30px; margin: 10px 0 4px; }
+  h2 { font-size: 21px; margin-top: 36px; }
+  h3 { font-size: 18px; margin: 28px 0 4px; }
+  hr { border: 0; border-top: 1px solid #000; }
+  blockquote { margin: 0 0 16px 32px; }
+  tt, .mono { font-family: "Courier New", Courier, monospace; }
+  .small { font-size: 14px; }
+  .faint { color: #555; }
+  .kicker { font-family: "Courier New", Courier, monospace; font-size: 14px; margin: 0; }
+  .lede { font-size: 19px; }
+  .authors { margin: 0 0 10px; }
+  .banner { display: block; width: 70%; height: auto; margin: 22px auto 0; border: 1px solid #000; }
+  .headcap { width: 70%; margin: 6px auto 0; }
+
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #c0c0c0; }
+  td.n, th.n { text-align: right; }
+  tr.total td { font-weight: bold; }
+  table.list { font-size: 15px; line-height: 1.3; }
+  table.kv th { width: 12em; background: #e6e6e6; font-weight: normal; }
+  div.big { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #000; margin: 24px 0; }
+  div.big div { border-left: 1px solid #000; text-align: center; padding: 8px 4px; }
+  div.big div:first-child { border-left: 0; }
+  div.big b { display: block; font-size: 30px; }
+  div.big span { font-size: 15px; }
+  mark { background: #ffff00; color: inherit; padding: 0; }
+  .scroll { overflow-x: auto; }
+  .sub { display: block; font-size: 13px; color: #444; margin-top: 2px; }
+  .wave { font-family: "Courier New", Courier, monospace; font-size: 13px; margin-right: 4px; }
+
+  /* working paper box */
+  .wp { display: grid; grid-template-columns: 170px 1fr; gap: 22px; border: 1px solid #000; padding: 14px; margin: 22px 0; }
+  .wp .big { font-size: 28px; font-weight: bold; line-height: 1.2; }
+  .wp .thumb { display: block; border: 1px solid #000; color: #000; text-decoration: none; }
+  .wp .thumb img { display: block; width: 100%; height: auto; }
+  .ph { aspect-ratio: 8.5 / 11; padding: 16px 14px; position: relative; overflow: hidden; background: #fff; }
+  .ph .t { font-weight: bold; font-size: 11px; text-align: center; line-height: 1.2; margin-top: 8px; }
+  .ph .a { font-size: 6px; text-align: center; margin: 4px 0 10px; }
+  .ph i { display: block; height: 3px; background: #ccc; margin: 0 2px 4px; }
+  .ph i.s { margin-right: 40%; } .ph i.g { height: 0; margin-bottom: 9px; }
+  .ph .st { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+            border: 2px solid #b3261e; color: #b3261e; font-family: "Courier New", Courier, monospace; font-weight: bold;
+            font-size: 11px; padding: 2px 6px; background: #fff; white-space: nowrap; }
+
+  /* the register, drawn on a card */
+  .key { font-size: 15px; }
+  .key span { margin-right: 16px; white-space: nowrap; }
+  .card { background: #fff; border: 1px solid #000; padding: 12px 14px 10px; }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 10px; align-items: start; }
+  .row .lab { font-family: "Courier New", Courier, monospace; font-size: 12px; text-align: right; white-space: nowrap;
+              overflow: hidden; text-overflow: ellipsis; line-height: 15px; text-decoration: none; }
+  .row .lab:hover { text-decoration: underline; }
+  .holes { display: flex; flex-wrap: wrap; gap: 2px; padding-top: 1px; }
+  .h { display: inline-block; width: 6px; height: 12px; }
+  .h.yes { background: #000; } .h.p10 { background: #888; } .h.no { background: #b3261e; }
+  .h.na { border: 1px solid #999; box-sizing: border-box; }
+  .caption { font-size: 14px; color: #444; }
+
+  .stamp { display: inline-block; font-family: "Courier New", Courier, monospace; font-size: 12px; font-weight: bold;
+           text-transform: uppercase; padding: 0 4px; border: 1px solid currentColor; white-space: nowrap; }
+  .stamp.yes { color: #000; } .stamp.p10 { color: #666; } .stamp.no { color: #b3261e; } .stamp.na { color: #888; border-style: dashed; }
+  .claim-head { display: flex; gap: 10px; align-items: baseline; }
+  .controls { margin: 0 0 14px; }
+  input, select { font-family: inherit; font-size: 16px; }
+
+  @media (max-width: 600px) {
+    .banner, .headcap { width: 100%; }
+    body { font-size: 17px; padding: 14px 12px 40px; }
+    h1 { font-size: 25px; }
+    th, td { padding: 3px 5px; font-size: 14px; }
+    .wp { grid-template-columns: 1fr; } .wp > div { order: -1; } .wp .thumb { max-width: 150px; } .wp .big { font-size: 24px; margin-top: 0; }
+    div.big { grid-template-columns: 1fr 1fr; }
+    div.big div:nth-child(3) { border-left: 0; }
+    div.big div:nth-child(n+3) { border-top: 1px solid #000; }
+    div.big b { font-size: 24px; }
+    .card { padding: 10px 8px; }
+    .row { grid-template-columns: 1fr; gap: 1px; margin-bottom: 5px; }
+    .row .lab { text-align: left; }
+    /* tables of claims and papers become one block per row */
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+    table.stack tr { border: 1px solid #000; margin-bottom: 10px; }
+    table.stack td { border: 0; border-bottom: 1px solid #ddd; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-l]::before { content: attr(data-l) ": "; font-weight: bold; }
+    table.stack td.n { display: inline-block; width: auto; text-align: left; border: 0; padding-right: 14px; }
+    table.kv th { width: 7em; }
+  }
+</style>
+</head>
+<body>
+<p class="kicker"><a href="../index.html">Durability of ANES findings</a></p>
+<p>[ <a href="../index.html">home</a> | <a href="../claims.html">claims</a> | <a href="../papers.html">papers</a> | <a href="../paper/durability.pdf">working paper</a> ]</p><p class="kicker"><a href="../papers.html">Papers</a> / Political Research Quarterly</p><h1 class="page">Franko and Witko (2022)</h1>
+<p class="lede">&ldquo;Class, Policy Attitudes, and U.S. Presidential Voting in the Post-Industrial Era: The Importance of Issue Salience.&rdquo;</p><p class="authors">Franko, William W.; Witko, Christopher. 2022. <i>Political Research Quarterly</i>. <a href="https://doi.org/10.1177/10659129221120226">doi:10.1177/10659129221120226</a></p>
+<table class="kv">
+<tr><th>Conceptually extendable</th><td>yes</td></tr>
+<tr><th>Technically extendable</th><td>yes</td></tr>
+</table>
+<h2>Claims (49)</h2>
+<h3 id="Franko_2022-1-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-1-1</span></h3>
+<p>Class is inconsistently associated with Democratic presidential vote: the class estimates are significant for some class measures and samples and not for others.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic presidential vote with random year intercepts, unweighted; each class measure (subjective class, EGP dummies, income quintile, education) in a separate model; all, white and nonwhite samples; controls party ID (7-pt), ideology (7-pt), age, female, South, white (white dropped in subsamples); effect = change in predicted probability from 5th to 95th percentile (EGP: upper / upper-middle vs working class); summary reading: holds if the class estimates are not uniformly significant in one direction across measures and samples</td></tr>
+<tr><th>Source</th><td>Figure 1; Table E4; Table E5; Table E6; pp. 883; 890; 891; 895</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-2-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-2-1</span></h3>
+<p>Among white respondents, higher class is associated with a higher probability of voting for the Democratic presidential candidate (the opposite of the Industrial-Era expectation).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic vote, random year intercepts, unweighted, white respondents only; IV subjective class (VCF0148, 0-7); controls party ID (7-pt), ideology (7-pt), age, female, South</td></tr>
+<tr><th>Source</th><td>Figure 1; Table E5 Model 1; p. 890</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-2-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-2-2</span></h3>
+<p>Among white respondents, higher class is associated with a higher probability of voting for the Democratic presidential candidate (the opposite of the Industrial-Era expectation).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic vote, random year intercepts, unweighted, white respondents only; IV EGP class dummies (working class reference), coefficient on upper class vs working class; controls party ID (7-pt), ideology (7-pt), age, female, South</td></tr>
+<tr><th>Source</th><td>Figure 1; Table E5 Model 2; p. 890</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-2-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-2-3</span></h3>
+<p>Among white respondents, higher class is associated with a higher probability of voting for the Democratic presidential candidate (the opposite of the Industrial-Era expectation).</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic vote, random year intercepts, unweighted, white respondents only; IV education (5 categories from VCF0140); controls party ID (7-pt), ideology (7-pt), age, female, South</td></tr>
+<tr><th>Source</th><td>Figure 1; Table E5 Model 4; p. 890</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-3-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Franko_2022-3-1</span></h3>
+<p>Higher family income is associated with a lower probability of voting for the Democratic presidential candidate.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic vote, random year intercepts, unweighted, all respondents; IV family income quintile (VCF0114); controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change in predicted probability</td></tr>
+<tr><th>Source</th><td>Figure 1; Table E4 Model 3; p. 890</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-4-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Franko_2022-4-1</span></h3>
+<p>Among white respondents, family income is not associated with Democratic presidential vote.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic vote, random year intercepts, unweighted, white respondents only; IV family income quintile (VCF0114); controls party ID (7-pt), ideology (7-pt), age, female, South</td></tr>
+<tr><th>Source</th><td>Figure 1; Table E5 Model 3; p. 890</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-5-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Franko_2022-5-1</span></h3>
+<p>The association between class and Democratic presidential vote shows no clear upward or downward trend over time.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: multilevel logit of Democratic vote with random year intercepts and a random coefficient by year on subjective class (VCF0148), all respondents, unweighted; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficients with 95% CIs plotted; trend judged visually</td></tr>
+<tr><th>Source</th><td>Figure 2; Table E8; p. 890</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-5-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-5-2</span></h3>
+<p>The association between class and Democratic presidential vote shows no clear upward or downward trend over time.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: multilevel logit of Democratic vote with random year intercepts and a random coefficient by year on EGP upper class dummy (working class reference; random coefficients on upper and upper-middle class in one model), all respondents, unweighted; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficients with 95% CIs plotted; trend judged visually</td></tr>
+<tr><th>Source</th><td>Figure 2; Table E8 EGP (1); p. 890</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-5-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-5-3</span></h3>
+<p>The association between class and Democratic presidential vote shows no clear upward or downward trend over time.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: multilevel logit of Democratic vote with random year intercepts and a random coefficient by year on EGP upper-middle class dummy (working class reference; random coefficients on upper and upper-middle class in one model), all respondents, unweighted; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficients with 95% CIs plotted; trend judged visually</td></tr>
+<tr><th>Source</th><td>Figure 2; Table E8 EGP (1); p. 890</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-5-4" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Franko_2022-5-4</span></h3>
+<p>The association between class and Democratic presidential vote shows no clear upward or downward trend over time.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: multilevel logit of Democratic vote with random year intercepts and a random coefficient by year on family income quintile (VCF0114), all respondents, unweighted; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficients with 95% CIs plotted; trend judged visually</td></tr>
+<tr><th>Source</th><td>Figure 2; Table E8; p. 890</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-5-5" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Franko_2022-5-5</span></h3>
+<p>The association between class and Democratic presidential vote shows no clear upward or downward trend over time.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: multilevel logit of Democratic vote with random year intercepts and a random coefficient by year on education (5 categories), all respondents, unweighted; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficients with 95% CIs plotted; trend judged visually</td></tr>
+<tr><th>Source</th><td>Figure 2; Table E8; p. 890</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-6-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-6-1</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (VCF0809, rescaled 0-1, higher = more support) with random year intercepts, unweighted, all respondents; IV subjective class (VCF0148) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E12 Model 1; pp. 883; 891; 895</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1988; 1990; 1992; 1994; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-6-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-6-2</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (VCF0809, rescaled 0-1, higher = more support) with random year intercepts, unweighted, all respondents; IV EGP class dummies, upper class vs working class entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E12 Model 2; pp. 883; 891; 895</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-6-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-6-3</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (VCF0809, rescaled 0-1, higher = more support) with random year intercepts, unweighted, all respondents; IV EGP class dummies, upper-middle class vs working class entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E12 Model 2; pp. 883; 891; 895</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-6-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-6-4</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (VCF0809, rescaled 0-1, higher = more support) with random year intercepts, unweighted, all respondents; IV family income quintile (VCF0114) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E12 Model 3; pp. 883; 891; 895</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-6-5" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-6-5</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (VCF0809, rescaled 0-1, higher = more support) with random year intercepts, unweighted, all respondents; IV education (5 categories) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E12 Model 4; pp. 883; 891; 895</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-6-6" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-6-6</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (0-1) with random year intercepts and a random coefficient by year on subjective class (VCF0148), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 4; Table E24; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1988; 1990; 1992; 1994; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-6-7" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-6-7</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (0-1) with random year intercepts and a random coefficient by year on EGP upper class dummy (working class reference; random coefficients on all four EGP dummies), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 4; Table E24; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-6-8" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-6-8</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (0-1) with random year intercepts and a random coefficient by year on EGP upper-middle class dummy (working class reference; random coefficients on all four EGP dummies), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 4; Table E24; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-6-9" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-6-9</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (0-1) with random year intercepts and a random coefficient by year on family income quintile (VCF0114), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 4; Table E24; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-6-10" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-6-10</span></h3>
+<p>Lower-class respondents are more supportive of the government guaranteeing jobs and a good standard of living than higher-class respondents.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of guaranteed jobs and income (0-1) with random year intercepts and a random coefficient by year on education (5 categories), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 4; Table E24; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-7-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-7-1</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (mean of abortion VCF0838 and gay job-discrimination law VCF0876, 0-1, higher = more liberal) with random year intercepts, unweighted, all respondents; IV subjective class (VCF0148) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E18 Model 1; pp. 883; 891; 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-7-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-7-2</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (mean of abortion VCF0838 and gay job-discrimination law VCF0876, 0-1, higher = more liberal) with random year intercepts, unweighted, all respondents; IV EGP class dummies, upper class vs working class entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E18 Model 2; pp. 883; 891; 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-7-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-7-3</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (mean of abortion VCF0838 and gay job-discrimination law VCF0876, 0-1, higher = more liberal) with random year intercepts, unweighted, all respondents; IV EGP class dummies, upper-middle class vs working class entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E18 Model 2; pp. 883; 891; 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-7-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-7-4</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (mean of abortion VCF0838 and gay job-discrimination law VCF0876, 0-1, higher = more liberal) with random year intercepts, unweighted, all respondents; IV family income quintile (VCF0114) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E18 Model 3; pp. 883; 891; 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-7-5" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-7-5</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (mean of abortion VCF0838 and gay job-discrimination law VCF0876, 0-1, higher = more liberal) with random year intercepts, unweighted, all respondents; IV education (5 categories) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South, white; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E18 Model 4; pp. 883; 891; 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-7-6" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-7-6</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (0-1) with random year intercepts and a random coefficient by year on subjective class (VCF0148), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 5; Table E26; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-7-7" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-7-7</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (0-1) with random year intercepts and a random coefficient by year on EGP upper class dummy (working class reference; random coefficients on all four EGP dummies), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 5; Table E26; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-7-8" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-7-8</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (0-1) with random year intercepts and a random coefficient by year on EGP upper-middle class dummy (working class reference; random coefficients on all four EGP dummies), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 5; Table E26; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-7-9" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-7-9</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (0-1) with random year intercepts and a random coefficient by year on family income quintile (VCF0114), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 5; Table E26; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-7-10" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-7-10</span></h3>
+<p>Higher-class respondents hold more liberal culture policy attitudes (abortion and gay rights) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of culture policy index (0-1) with random year intercepts and a random coefficient by year on education (5 categories), unweighted, all respondents; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 5; Table E26; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-8-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-8-1</span></h3>
+<p>Among white respondents, higher-class respondents hold more liberal race policy attitudes (support for government help to Blacks) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks VCF0830, reversed and rescaled 0-1, higher = more liberal) with random year intercepts, unweighted, white respondents; IV subjective class (VCF0148) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E22 Model 1; pp. 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1988; 1990; 1992; 1994; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-8-2" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-8-2</span></h3>
+<p>Among white respondents, higher-class respondents hold more liberal race policy attitudes (support for government help to Blacks) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks VCF0830, reversed and rescaled 0-1, higher = more liberal) with random year intercepts, unweighted, white respondents; IV EGP class dummies, upper class vs working class entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E22 Model 2; pp. 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-8-3" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-8-3</span></h3>
+<p>Among white respondents, higher-class respondents hold more liberal race policy attitudes (support for government help to Blacks) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks VCF0830, reversed and rescaled 0-1, higher = more liberal) with random year intercepts, unweighted, white respondents; IV EGP class dummies, upper-middle class vs working class entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E22 Model 2; pp. 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-8-4" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-8-4</span></h3>
+<p>Among white respondents, higher-class respondents hold more liberal race policy attitudes (support for government help to Blacks) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks VCF0830, reversed and rescaled 0-1, higher = more liberal) with random year intercepts, unweighted, white respondents; IV education (5 categories) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South; effect plotted as 5th-95th percentile change (EGP: category vs working class)</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E22 Model 4; pp. 892; 895</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-8-5" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-8-5</span></h3>
+<p>Among white respondents, higher-class respondents hold more liberal race policy attitudes (support for government help to Blacks) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks, 0-1) with random year intercepts and a random coefficient by year on subjective class (VCF0148), unweighted, white respondents; controls party ID (7-pt), ideology (7-pt), age, female, South; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 6; Table E28; p. 893</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1988; 1990; 1992; 1994; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-8-6" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-8-6</span></h3>
+<p>Among white respondents, higher-class respondents hold more liberal race policy attitudes (support for government help to Blacks) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks, 0-1) with random year intercepts and a random coefficient by year on EGP upper class dummy (working class reference; random coefficients on all four EGP dummies), unweighted, white respondents; controls party ID (7-pt), ideology (7-pt), age, female, South; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 6; Table E28; p. 893</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-8-7" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-8-7</span></h3>
+<p>Among white respondents, higher-class respondents hold more liberal race policy attitudes (support for government help to Blacks) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks, 0-1) with random year intercepts and a random coefficient by year on EGP upper-middle class dummy (working class reference; random coefficients on all four EGP dummies), unweighted, white respondents; controls party ID (7-pt), ideology (7-pt), age, female, South; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 6; Table E28; p. 893</td></tr>
+<tr><th>Paper waves</th><td>1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-8-8" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-8-8</span></h3>
+<p>Among white respondents, higher-class respondents hold more liberal race policy attitudes (support for government help to Blacks) than lower-class respondents.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks, 0-1) with random year intercepts and a random coefficient by year on education (5 categories), unweighted, white respondents; controls party ID (7-pt), ideology (7-pt), age, female, South; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; holds in a wave if the coefficient is significant in the claimed direction</td></tr>
+<tr><th>Source</th><td>Figure 6; Table E28; p. 893</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-9-1" class="claim-head"><span class="stamp no">does not hold</span><span class="mono small faint">Franko_2022-9-1</span></h3>
+<p>Among white respondents, family income is not associated with race policy attitudes.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks, 0-1) with random year intercepts, unweighted, white respondents; IV family income quintile (VCF0114) entered alone; controls party ID (7-pt), ideology (7-pt), age, female, South</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E22 Model 3; pp. 892; 893</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-9-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-9-2</span></h3>
+<p>Among white respondents, family income is not associated with race policy attitudes.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp no">no</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel linear regression (REML) of race policy (aid to Blacks, 0-1) with random year intercepts and a random coefficient by year on family income quintile (VCF0114), unweighted, white respondents; controls party ID (7-pt), ideology (7-pt), age, female, South; year-specific coefficient = fixed effect + predicted random effect, 95% CI from combined SE; null holds in a wave if the coefficient is not significant</td></tr>
+<tr><th>Source</th><td>Figure 6; Table E28; p. 893</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-10-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-10-1</span></h3>
+<p>The effects of class on race policy attitudes are smaller than its effects on redistribution and culture policy attitudes.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>descriptive: comparison of the magnitudes of the 5th-95th percentile class effects (pooled multilevel linear models, each class measure separately) on race policy (white respondents) versus guaranteed jobs and culture policy (all respondents), without a formal test of difference</td></tr>
+<tr><th>Source</th><td>Figure 3; Table E12; Table E18; Table E22; p. 892</td></tr>
+<tr><th>Paper waves</th><td>1972; 1974; 1976; 1978; 1980; 1982; 1984; 1986; 1988; 1990; 1992; 1994; 1996; 1998; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-11-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-11-1</span></h3>
+<p>More liberal policy attitudes are associated with a higher probability of voting for the Democratic presidential candidate, consistently over time.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic presidential vote with random year intercepts and a random coefficient by year on guaranteed jobs and income (0-1), all respondents, unweighted; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI; holds in a wave if the coefficient is positive and significant</td></tr>
+<tr><th>Source</th><td>Figure 7; Table E30 Model 1; pp. 883; 894</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-11-2" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-11-2</span></h3>
+<p>More liberal policy attitudes are associated with a higher probability of voting for the Democratic presidential candidate, consistently over time.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic presidential vote with random year intercepts and a random coefficient by year on culture policy index (0-1), all respondents, unweighted; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI; holds in a wave if the coefficient is positive and significant</td></tr>
+<tr><th>Source</th><td>Figure 7; Table E30 Model 2; pp. 883; 894</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-11-3" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-11-3</span></h3>
+<p>More liberal policy attitudes are associated with a higher probability of voting for the Democratic presidential candidate, consistently over time.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp yes">yes</span></td></tr>
+<tr><th>Claim type</th><td>temporal stability</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic presidential vote with random year intercepts and a random coefficient by year on race policy (aid to Blacks, 0-1), all respondents, unweighted; controls party ID (7-pt), ideology (7-pt), age, female, South, white; year-specific coefficient = fixed effect + predicted random effect, 95% CI; holds in a wave if the coefficient is positive and significant</td></tr>
+<tr><th>Source</th><td>Figure 7; Table E30 Model 3; pp. 883; 894</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-12-1" class="claim-head"><span class="stamp yes">holds</span><span class="mono small faint">Franko_2022-12-1</span></h3>
+<p>The association between race policy attitudes and Democratic presidential vote has increased over time.</p>
+<table class="kv">
+<tr><th>By wave</th><td><span class="wave">2020</span><span class="stamp yes">yes</span><br><span class="wave">2024</span><span class="stamp no">no</span></td></tr>
+<tr><th>Claim type</th><td>temporal</td></tr>
+<tr><th>Test</th><td>descriptive: year-specific coefficients of race policy (aid to Blacks, 0-1) on Democratic vote from the multilevel logit with random year intercepts and a random coefficient by year, all respondents, unweighted, controls party ID (7-pt), ideology (7-pt), age, female, South, white; trend judged visually without a formal trend test</td></tr>
+<tr><th>Source</th><td>Figure 7; Table E30 Model 3; p. 894</td></tr>
+<tr><th>Paper waves</th><td>1972; 1976; 1980; 1984; 1988; 1992; 1996; 2000; 2004; 2008; 2012; 2016</td></tr>
+<tr><th>Extension waves</th><td>2020; 2024</td></tr>
+<tr><th>Coder confidence</th><td>low</td></tr>
+</table>
+<h3 id="Franko_2022-13-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-13-1</span></h3>
+<p>The association between support for guaranteed jobs and income and Democratic presidential vote is stronger among respondents for whom redistribution issues are salient than among those for whom they are not.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic presidential vote with random year intercepts, unweighted, all respondents; guaranteed jobs, culture and race policy attitudes with redistribution, culture and race salience dummies (any first like/dislike mention of the issue for parties/candidates) and the three policy x salience interactions in one model; controls party ID (7-pt), ideology (7-pt), age, female, South, white; guaranteed jobs x redistribution salience interaction and difference in the marginal effect of guaranteed jobs by salience</td></tr>
+<tr><th>Source</th><td>Figure 8; Table E31 All Respondents; pp. 894; 895</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-14-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-14-1</span></h3>
+<p>The association between liberal culture policy attitudes and Democratic presidential vote is stronger among respondents for whom cultural issues are salient than among those for whom they are not.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic presidential vote with random year intercepts, unweighted, all respondents; guaranteed jobs, culture and race policy attitudes with redistribution, culture and race salience dummies (any first like/dislike mention of the issue for parties/candidates) and the three policy x salience interactions in one model; controls party ID (7-pt), ideology (7-pt), age, female, South, white; culture policy x culture salience interaction and difference in the marginal effect of culture policy by salience</td></tr>
+<tr><th>Source</th><td>Figure 8; Table E31 All Respondents; pp. 894; 895</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<h3 id="Franko_2022-15-1" class="claim-head"><span class="stamp na">not extended</span><span class="mono small faint">Franko_2022-15-1</span></h3>
+<p>The association between race policy attitudes and Democratic presidential vote does not differ between respondents for whom race issues are salient and those for whom they are not.</p>
+<table class="kv">
+<tr><th>Claim type</th><td>pooled</td></tr>
+<tr><th>Test</th><td>formal: multilevel logit of Democratic presidential vote with random year intercepts, unweighted, all respondents; guaranteed jobs, culture and race policy attitudes with redistribution, culture and race salience dummies (any first like/dislike mention of the issue for parties/candidates) and the three policy x salience interactions in one model; controls party ID (7-pt), ideology (7-pt), age, female, South, white; race policy x race salience interaction</td></tr>
+<tr><th>Source</th><td>Table E31 All Respondents; p. 895</td></tr>
+<tr><th>Paper waves</th><td>1988; 1992; 1996; 2000; 2004</td></tr>
+<tr><th>Coder confidence</th><td>high</td></tr>
+</table>
+<hr>
+<p class="small">Built 14 December 2026. <a href="https://github.com/kmunger/durability">Source</a>.</p>
+</body>
+</html>
+

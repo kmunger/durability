@@ -26,6 +26,7 @@ AUTHORS <- "Kevin Munger, Mathieu Dubied, Marcos Echevarria-Eirea, Fabian Pawelc
 PDF       <- "paper/durability.pdf"    # the working paper
 THUMB     <- "paper/frontpage.png"     # its first page; made from the PDF if pdftools is installed
 PREPRINT_URL <- ""                     # preprint DOI or URL, if posted
+GOATCOUNTER <- ""                      # GoatCounter code (the part before .goatcounter.com); "" = no counter
 REPO_URL  <- "https://github.com/kmunger/durability"
 
 # ---- read -------------------------------------------------------------------
@@ -202,14 +203,20 @@ CSS <- r"---(
 dir.create("assets", showWarnings = FALSE)
 if (file.exists(HEADER_SRC)) invisible(file.copy(HEADER_SRC, "assets/header.png", overwrite = TRUE))
 
+# GoatCounter counts clicks on links carrying this attribute as the event "durability-pdf"
+PDF_CLICK <- ' data-goatcounter-click="durability-pdf" data-goatcounter-title="Working paper PDF"'
+
 NAV <- function(root) paste0('<p>[ <a href="', root, 'index.html">home</a> | <a href="', root, 'claims.html">claims</a> | <a href="',
-  root, 'papers.html">papers</a> | <a href="', root, PDF, '">working paper</a> ]</p>')
+  root, 'papers.html">papers</a> | <a href="', root, PDF, '"', PDF_CLICK, '>working paper</a> ]</p>')
 
 page <- function(path, title, body, root = "", here = "", narrow = FALSE) {
   dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)
   html <- paste0('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n',
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n',
-    '<title>', title, '</title>\n<style>', CSS, '</style>\n</head>\n<body>\n',
+    '<title>', title, '</title>\n<style>', CSS, '</style>\n',
+    if (GOATCOUNTER == "") "" else paste0('<script data-goatcounter="https://', GOATCOUNTER,
+      '.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'),
+    '</head>\n<body>\n',
     if (root == "" && here == "") "" else paste0('<p class="kicker"><a href="', root, 'index.html">', TITLE, '</a></p>\n'),
     if (root == "" && here == "") "" else NAV(root),
     body, '\n<hr>\n<p class="small">Built ', format(Sys.Date(), "%d %B %Y"), '. <a href="', REPO_URL, '">Source</a>.</p>\n',
@@ -279,9 +286,9 @@ index <- paste0('<center>
 <hr>
 
 <div class="wp">
-<a class="thumb" href="', PDF, '">', thumb_inner, '</a>
+<a class="thumb" href="', PDF, '"', PDF_CLICK, '>', thumb_inner, '</a>
 <div>
-<p class="big"><a href="', PDF, '">Working paper (PDF)</a></p>
+<p class="big"><a href="', PDF, '"', PDF_CLICK, '>Working paper (PDF)</a></p>
 <p class="small faint">', wp_note, '</p>
 <p class="lede">Findings published with American National Election Studies data, re-tested on the ANES waves released after publication.
 Same model, same coding, same weights as the original authors. Only the data are new.</p>

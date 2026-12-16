@@ -11,9 +11,9 @@ if (Sys.getenv("DURABILITY_GITHUB") != "") GITHUB <- Sys.getenv("DURABILITY_GITH
 RESULTS <- file.path(GITHUB, "anes-durability-cleanroom_PRIVATE/results")
 STUDY_LIST <- file.path(GITHUB, "anes-durability-cleanroom/01_study_list/study_list.csv")
 
-# The combined agent codes for 282 papers (eleven A0min runs, codebook 1.3; combined 13 Dec 2026)
-CLAIMS_FILE    <- file.path(RESULTS, "p282_combined/claims_all.csv")
-SCREENING_FILE <- file.path(RESULTS, "p282_combined/screening_all.csv")
+# The combined agent codes for 283 papers (eleven A0min runs, codebook 1.3; combined 13 Dec 2026; Bolstad_2024 run, extension not finished)
+CLAIMS_FILE    <- file.path(RESULTS, "p283_combined/claims_all.csv")
+SCREENING_FILE <- file.path(RESULTS, "p283_combined/screening_all.csv")
 # Example figure (shown in the durability section), copied into assets/ on each build
 HEADER_SRC <- file.path(RESULTS, "wp_running_examples/fowler_nonvoter_gap.png")
 HEADER_CAPTION <- paste("Fowler (2015). Democratic share among non-voters minus voters, by ANES wave, unweighted, with 95% intervals.",

@@ -290,8 +290,6 @@ index <- paste0('<center>
 <div>
 <p class="big"><a href="', PDF, '"', PDF_CLICK, '>Working paper (PDF)</a></p>
 <p class="small faint">', wp_note, '</p>
-<p class="lede">Findings published with American National Election Studies data, re-tested on the ANES waves released after publication.
-Same model, same coding, same weights as the original authors. Only the data are new.</p>
 </div>
 </div>
 

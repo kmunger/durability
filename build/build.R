@@ -26,6 +26,7 @@ AUTHORS <- "Kevin Munger, Mathieu Dubied, Marcos Echevarria-Eirea, Fabian Pawelc
 PDF       <- "paper/durability.pdf"    # the working paper
 THUMB     <- "paper/frontpage.png"     # its first page; made from the PDF if pdftools is installed
 PREPRINT_URL <- ""                     # preprint DOI or URL, if posted
+PAPER_URL <- "https://osf.io/preprints/socarxiv/73dz6_v1"   # where the working-paper links point
 GOATCOUNTER <- ""                      # GoatCounter code (the part before .goatcounter.com); "" = no counter
 REPO_URL  <- "https://github.com/kmunger/durability"
 
@@ -207,7 +208,7 @@ if (file.exists(HEADER_SRC)) invisible(file.copy(HEADER_SRC, "assets/header.png"
 PDF_CLICK <- ' data-goatcounter-click="durability-pdf" data-goatcounter-title="Working paper PDF"'
 
 NAV <- function(root) paste0('<p>[ <a href="', root, 'index.html">home</a> | <a href="', root, 'claims.html">claims</a> | <a href="',
-  root, 'papers.html">papers</a> | <a href="', root, PDF, '"', PDF_CLICK, '>working paper</a> ]</p>')
+  root, 'papers.html">papers</a> | <a href="', PAPER_URL, '"', PDF_CLICK, '>working paper</a> ]</p>')
 
 page <- function(path, title, body, root = "", here = "", narrow = FALSE) {
   dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)
@@ -286,9 +287,9 @@ index <- paste0('<center>
 <hr>
 
 <div class="wp">
-<a class="thumb" href="', PDF, '"', PDF_CLICK, '>', thumb_inner, '</a>
+<a class="thumb" href="', PAPER_URL, '"', PDF_CLICK, '>', thumb_inner, '</a>
 <div>
-<p class="big"><a href="', PDF, '"', PDF_CLICK, '>Working paper (PDF)</a></p>
+<p class="big"><a href="', PAPER_URL, '"', PDF_CLICK, '>Working paper (SocArXiv)</a></p>
 <p class="small faint">', wp_note, '</p>
 </div>
 </div>
